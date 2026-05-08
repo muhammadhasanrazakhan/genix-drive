@@ -1,4 +1,4 @@
-import frame from "../../assets/fframe.png";
+// import frame from "../../assets/fframe.png";
 import SubHeading from "../../components/sharedui/SubHeading";
 import Paragraph from "../../components/sharedui/Paragraph";
 import { CircleCheck } from "lucide-react";
