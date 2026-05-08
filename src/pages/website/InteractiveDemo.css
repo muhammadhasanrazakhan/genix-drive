@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.interactive-demo-app {
+  min-height: 100vh;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  overflow-x: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.interactive-demo-header {
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem 0;
+}
+
+.interactive-demo-title {
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-weight: 800;
+  margin: 0 auto;
+  color: #1d1d1f;
+  line-height: 1.25;
+  max-width: 500px;
+}
+
+.interactive-demo-main {
+  padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 5vw, 3rem);
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.interactive-demo-content {
+  display: flex;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  justify-content: center;
+}
+
+.interactive-emulator-section {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.interactive-guidance-section {
+  flex: 1 1 380px;
+  min-width: 0;
+  max-width: 500px;
+}
+
+@media (max-width: 1024px) {
+  .interactive-demo-content {
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .interactive-demo-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+  .interactive-emulator-section {
+    max-width: 100%;
+    width: 100%;
+    overflow: visible;
+  }
+  .interactive-guidance-section {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .interactive-demo-content {
+    gap: 1.5rem;
+  }
+}
