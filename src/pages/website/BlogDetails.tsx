@@ -32,9 +32,9 @@ const BlogsRecords = [
   {
     blogImg: blog2,
     category: "Safety & Protection",
-    title: "what makes Genix Drive Different",
+    title: "What makes Genix Drive Different",
     description:
-      "At first, it was just an idea of Erşad. Then we combined our skills and shaped AlignUI Design System over approximately 250 days. When I look back, I see nothing but hard work and dedication. That's the main reason why I wanted to write this blog, to inspire and inform.",
+      "What truly sets GenixDrive apart is our relentless commitment to merging cutting-edge AI technology with real-world safety needs. While many apps provide basic tracking, we dive deeper into driver behavior analytics, risk assessment, and proactive protection.",
     user: {
       userName: "Umar Riaz",
       userImg:
@@ -47,7 +47,7 @@ const BlogsRecords = [
     category: "Driving Insights",
     title: "GPS Tracking: Keeping Families & Fleets Safe on Every Journey",
     description:
-      "GPS tracking helps monitor vehicle location and ensures safety for families and fleet managers alike.",
+      "GPS tracking has become an essential tool in modern transportation, offering far more than just location tracking. It provides real-time monitoring, geofencing capabilities, and detailed route history, ensuring maximum safety for families and optimized operations for fleet managers.",
     user: {
       userName: "Saad Rasheed",
       userImg:
@@ -71,7 +71,7 @@ const BlogsRecords = [
   {
     blogImg: blog5,
     category: "Social & Family Connect",
-    title: "Plan Smarter Road Trips with Connected Vehicle Data",
+    title: "Plan Smarter Trips with Connected Vehicle Data",
     description:
       "Use connected apps and vehicle data to plan efficient and enjoyable road trips with your loved ones.",
     user: {
@@ -152,21 +152,24 @@ const BlogDetails = () => {
 
             {/* Key Highlights */}
             <div>
-              <SubHeading size="xl" color="dark" weight="bold" className="mb-4">
+              {/* <SubHeading size="xl" color="dark" weight="bold" className="mb-4">
                 Key Highlights
-              </SubHeading>
+              </SubHeading> */}
               <div className="space-y-5">
                 <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
-                    1. Family Safety at the Core
+                    Advanced Protection & Family Safety at the Core
                   </SubHeading>
                   <Paragraph color="default" size="sm" weight="medium" className="leading-relaxed">
                     Stay connected with real-time location sharing, trip history, and place notifications.
                     Parents can relax knowing their kids are safe on the road, while drivers can easily
                     coordinate meetups or track their loved ones' journeys.
+                    <br />
+                    From crash detection and geo-fencing to anti-theft alerts and driving behavior monitoring,
+                    GenixDrive ensures complete safety coverage for drivers and vehicles.
                   </Paragraph>
                 </div>
-                <div>
+                {/* <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
                     2. Advanced Safety &amp; Protection
                   </SubHeading>
@@ -174,10 +177,10 @@ const BlogDetails = () => {
                     From crash detection and geo-fencing to anti-theft alerts and driving behavior monitoring,
                     GenixDrive ensures complete safety coverage for drivers and vehicles.
                   </Paragraph>
-                </div>
+                </div> */}
                 <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
-                    3. Driving Insights that Matter
+                    Driving Insights that Matter
                   </SubHeading>
                   <Paragraph color="default" size="sm" weight="medium" className="leading-relaxed">
                     Every trip is analyzed using AI and telematics, turning your driving habits — like speed,
@@ -187,7 +190,7 @@ const BlogDetails = () => {
                 </div>
                 <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
-                    4. Smart Vehicle Care
+                    Smart Vehicle Care
                   </SubHeading>
                   <Paragraph color="default" size="sm" weight="medium" className="leading-relaxed">
                     Your vehicle is an investment — protect it. GenixDrive's Smart Vehicle Care monitors
@@ -197,7 +200,7 @@ const BlogDetails = () => {
                 </div>
                 <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
-                    5. Gamification &amp; Rewards
+                    Gamification &amp; Rewards
                   </SubHeading>
                   <Paragraph color="default" size="sm" weight="medium" className="leading-relaxed">
                     Safe driving pays off — literally. Earn points for responsible driving behavior and
@@ -255,7 +258,7 @@ const BlogDetails = () => {
             <div
               onClick={() => navigate(`/blogs/${index}`)}
               key={index}
-              className="blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl"
+              className="blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl flex flex-col"
             >
               <div className="blog-img mb-4">
                 <img
@@ -264,7 +267,7 @@ const BlogDetails = () => {
                   alt=""
                 />
               </div>
-              <div className="blog-deta">
+              <div className="blog-deta flex-grow blogsrecords">
                 {/* <strong className="text-primary leading-5 mb-3 block">
                   {blog.category}
                 </strong> */}

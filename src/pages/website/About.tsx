@@ -65,8 +65,8 @@ const About = () => {
               src={ab1}
               alt=""
             />
-            <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
-            <div className="absolute bottom-0 left-0 w-full  p-5  z-10">
+            <div className="absolute top-0 left-0 w-full h-full bg-black/0 z-10"></div>
+            {/* <div className="absolute bottom-0 left-0 w-full  p-5  z-10">
               <SubHeading size="lg" color="white" weight="medium">
                 About AiGenix (Private) Limited
               </SubHeading>
@@ -80,7 +80,7 @@ const About = () => {
                 solutions like GenixDrive to make mobility smarter, safer, and
                 more connected.
               </Paragraph>
-            </div>
+            </div> */}
           </div>
           <div className="md:col-span-2 p-5 md:p-10 bg-light-green rounded-2xl flex items-center justify-center">
             <div>
@@ -249,7 +249,7 @@ const About = () => {
               color="dark"
               className="p-1 px-4 pt-5"
             >
-              Safety & Security
+              Live Monitoring
             </SubHeading>
             <Paragraph
               size="base"
@@ -257,8 +257,8 @@ const About = () => {
               weight="medium"
               className="leading-5 keyfeaturetext px-5"
             >
-              Plan meetups, chat instantly, and track your group together with
-              the shared live race screen.
+              See real‑time movement, monitor trips, and know where your loved
+              ones are — instantly and effortlessly.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
               <img className="m-auto block h-[300px]" src={kf5} alt="" />
@@ -271,7 +271,7 @@ const About = () => {
               color="dark"
               className="p-1 px-4 pt-5"
             >
-              Live Monitoring
+              GenixMeet
             </SubHeading>
             <Paragraph
               size="base"
@@ -279,8 +279,8 @@ const About = () => {
               weight="medium"
               className="leading-5 keyfeaturetext px-5"
             >
-              See real‑time movement, monitor trips, and know where your loved
-              ones are — instantly and effortlessly.
+              Plan meetups, chat instantly, and track your group together with
+              the shared live race screen.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
               <img className="m-auto block h-[300px]" src={kf4} alt="" />

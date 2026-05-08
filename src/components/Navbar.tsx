@@ -14,14 +14,13 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const getLinkClasses = (active: boolean) =>
-    `transition-colors ${
-      isHome
-        ? active
-          ? "text-light-green"
-          : "text-white hover:text-light-green"
-        : active
-          ? "text-primary"
-          : "text-gray-700 hover:text-primary"
+    `transition-colors ${isHome
+      ? active
+        ? "text-light-green"
+        : "text-white hover:text-light-green"
+      : active
+        ? "text-primary"
+        : "text-gray-700 hover:text-primary"
     }`;
   useEffect(() => {
     setOpen(false);
@@ -35,9 +34,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`w-full z-40 py-6 px-8 flex items-center justify-between font-cairo transition-colors duration-300 ${
-        isHome ? "bg-primary text-white" : "bg-white text-black shadow-sm"
-      }`}
+      className={`w-full z-40 py-6 px-8 flex items-center justify-between font-cairo transition-colors duration-300 ${isHome ? "bg-primary text-white" : "bg-white text-black shadow-sm"
+        }`}
     >
       {/* Logo Placeholder */}
       <div className="flex items-center gap-2">
@@ -67,11 +65,10 @@ const Navbar = () => {
 
         <div className="relative group">
           <button
-            className={`transition-colors ${
-              isHome
+            className={`transition-colors ${isHome
                 ? "text-white hover:text-light-green"
                 : "text-gray-700 hover:text-primary"
-            } inline-flex items-center gap-1`}
+              } inline-flex items-center gap-1`}
           >
             Features
             <ChevronRight className="w-4 h-4" />
@@ -80,25 +77,25 @@ const Navbar = () => {
             <div className="grid grid-cols-1 gap-4">
               <div className="rounded-lg w-full ">
                 <NavLink
-                  to="/features"
+                  to="/features-social"
                   className="block px-4 py-2 text-sm hover:text-primary transition-colors duration-150"
                 >
                   Social & Family Connect
                 </NavLink>
                 <NavLink
-                  to="/features1"
+                  to="/features-safety"
                   className="block px-4 py-2 text-sm hover:text-primary transition-colors duration-150"
                 >
                   Safety & Protection
                 </NavLink>
                 <NavLink
-                  to="/features2"
+                  to="/features-insights"
                   className="block px-4 py-2 text-sm hover:text-primary transition-colors duration-150"
                 >
                   Driving Insights
                 </NavLink>
                 <NavLink
-                  to="/features3"
+                  to="/features-rewards"
                   className="block px-4 py-2 text-sm hover:text-primary transition-colors duration-150"
                 >
                   Gamification & Rewards
@@ -145,26 +142,22 @@ const Navbar = () => {
       </div>
       <button
         aria-label="Open menu"
-        className={`md:hidden inline-flex items-center justify-center rounded-lg p-2 ${
-          isHome ? "text-white" : "text-black"
-        }`}
+        className={`md:hidden inline-flex items-center justify-center rounded-lg p-2 ${isHome ? "text-white" : "text-black"
+          }`}
         onClick={() => setOpen(true)}
       >
         <Menu className="w-7 h-7" />
       </button>
       <div
-        className={`fixed inset-0 z-50 transition-opacity duration-300 ${
-          open ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
+        className={`fixed inset-0 z-50 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
         onClick={() => setOpen(false)}
       >
         <div className="absolute inset-0 bg-black/40"></div>
         <div
-          className={`absolute inset-y-0 right-0 w-full max-w-sm ${
-            isHome ? "bg-primary" : "bg-white"
-          } shadow-xl rounded-l-2xl transform transition-transform duration-300 ease-out ${
-            open ? "translate-x-0" : "translate-x-full"
-          }`}
+          className={`absolute inset-y-0 right-0 w-full max-w-sm ${isHome ? "bg-primary" : "bg-white"
+            } shadow-xl rounded-l-2xl transform transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"
+            }`}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between px-6 py-5">
@@ -176,9 +169,8 @@ const Navbar = () => {
             />
             <button
               aria-label="Close menu"
-              className={`rounded-lg p-2 ${
-                isHome ? "text-white" : "text-black"
-              }`}
+              className={`rounded-lg p-2 ${isHome ? "text-white" : "text-black"
+                }`}
               onClick={() => setOpen(false)}
             >
               <X className="w-7 h-7" />
@@ -186,9 +178,8 @@ const Navbar = () => {
           </div>
           <div className="px-6">
             <div
-              className={`flex flex-col items-start gap-6 text-lg ${
-                isHome ? "text-white" : "text-black"
-              }`}
+              className={`flex flex-col items-start gap-6 text-lg ${isHome ? "text-white" : "text-black"
+                }`}
             >
               <NavLink
                 to="/"
@@ -206,43 +197,41 @@ const Navbar = () => {
               </NavLink>
 
               <button
-                className={`transition-colors !text-base flex items-center justify-between ${
-                  isHome ? "text-white" : "text-black"
-                }`}
+                className={`transition-colors !text-base flex items-center justify-between ${isHome ? "text-white" : "text-black"
+                  }`}
                 onClick={() => setFeaturesOpen((v) => !v)}
               >
                 Features
                 <ChevronRight
-                  className={`w-4 h-4 transition-transform ${
-                    featuresOpen ? "rotate-90" : ""
-                  }`}
+                  className={`w-4 h-4 transition-transform ${featuresOpen ? "rotate-90" : ""
+                    }`}
                 />
               </button>
               {featuresOpen && (
                 <div className="mobileMenu pl-3 border-l border-black/10 space-y-2">
                   <NavLink
-                    to="/features"
+                    to="/features-social"
                     className={({ isActive }) => getLinkClasses(isActive)}
                     onClick={() => setOpen(false)}
                   >
                     Social & Family Connect
                   </NavLink>
                   <NavLink
-                    to="/features1"
+                    to="/features-safety"
                     className={({ isActive }) => getLinkClasses(isActive)}
                     onClick={() => setOpen(false)}
                   >
                     Safety & Protection
                   </NavLink>
                   <NavLink
-                    to="/features2"
+                    to="/features-insights"
                     className={({ isActive }) => getLinkClasses(isActive)}
                     onClick={() => setOpen(false)}
                   >
                     Driving Insights
                   </NavLink>
                   <NavLink
-                    to="/features3"
+                    to="/features-rewards"
                     className={({ isActive }) => getLinkClasses(isActive)}
                     onClick={() => setOpen(false)}
                   >

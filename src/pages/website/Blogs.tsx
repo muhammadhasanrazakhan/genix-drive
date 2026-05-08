@@ -38,9 +38,9 @@ const BlogsRecords = [
   {
     blogImg: blog2,
     category: "Safety & Protection",
-    title: "what makes Genix Drive Different",
+    title: "What makes Genix Drive Different",
     description:
-      "At first, it was just an idea of Erşad. Then we combined our skills and shaped AlignUI Design System over approximately 250 days. When I look back, I see nothing but hard work and dedication. That's the main reason why I wanted to write this blog, to inspire and inform.",
+      "What truly sets GenixDrive apart is our relentless commitment to merging cutting-edge AI technology with real-world safety needs. While many apps provide basic tracking, we dive deeper into driver behavior analytics, risk assessment, and proactive protection.",
     user: {
       userName: "Umar Riaz",
       userImg:
@@ -53,7 +53,7 @@ const BlogsRecords = [
     category: "Driving Insights",
     title: "GPS Tracking: Keeping Families & Fleets Safe on Every Journey",
     description:
-      "GPS tracking helps monitor vehicle location and ensures safety for families and fleet managers alike.",
+      "GPS tracking has become an essential tool in modern transportation, offering far more than just location tracking. It provides real-time monitoring, geofencing capabilities, and detailed route history, ensuring maximum safety for families and optimized operations for fleet managers.",
     user: {
       userName: "Saad Rasheed",
       userImg:
@@ -77,7 +77,7 @@ const BlogsRecords = [
   {
     blogImg: blog5,
     category: "Social & Family Connect",
-    title: "Plan Smarter Road Trips with Connected Vehicle Data",
+    title: "Plan Smarter Trips with Connected Vehicle Data",
     description:
       "Use connected apps and vehicle data to plan efficient and enjoyable road trips with your loved ones.",
     user: {
@@ -163,7 +163,7 @@ const Blogs = () => {
             <div
               onClick={() => navigate(`/blogs/${index}`)}
               key={index}
-              className="blog-card-container cursor-pointer bg-white p-5  shadow-2xl"
+              className="blog-card-container cursor-pointer bg-white p-5  shadow-2xl flex flex-col"
             >
               <div className="blog-img mb-4">
                 <img
@@ -172,7 +172,7 @@ const Blogs = () => {
                   alt=""
                 />
               </div>
-              <div className="blog-deta blogsrecords">
+              <div className="blog-deta blogsrecords flex-grow">
                 {/* <strong className="text-primary leading-5 mb-3 block">
                   {blog.category}
                 </strong> */}

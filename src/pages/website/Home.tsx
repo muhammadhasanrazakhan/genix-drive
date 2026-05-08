@@ -36,9 +36,9 @@ const Home = () => {
     {
       blogImg: blog2,
       category: "Maintenance",
-      title: "what makes Genix Drive Different",
+      title: "What makes Genix Drive Different",
       description:
-        "At first, it was just an idea of Erşad. Then we combined our skills and shaped AlignUI Design System over approximately 250 days. When I look back, I see nothing but hard work and dedication. That's the main reason why I wanted to write this blog, to inspire and inform.",
+        "What truly sets GenixDrive apart is our relentless commitment to merging cutting-edge AI technology with real-world safety needs. While many apps provide basic tracking, we dive deeper into driver behavior analytics, risk assessment, and proactive protection.",
       user: {
         userName: "Umar Riaz",
         userImg: user2,
@@ -76,12 +76,12 @@ const Home = () => {
             </div>
           </SectionHeading>
 
-          <div className="flex flex-wrap justify-center gap-5  items-stretch">
+          <div className="flex flex-col md:flex-row justify-center gap-5 items-center md:items-stretch">
             {BlogsRecords.map((blog, index) => (
               <div
                 onClick={() => navigate(`/blogs/${index}`)}
                 key={index}
-                className="w-full h-[670px] flex-1 max-w-sm blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl"
+                className="w-full md:flex-1 max-w-sm blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl flex flex-col"
               >
                 <div className="blog-img mb-4">
                   <img
@@ -90,7 +90,7 @@ const Home = () => {
                     alt=""
                   />
                 </div>
-                <div className="blog-deta">
+                <div className="blog-deta flex-grow">
                   {/* <strong className="text-primary leading-5 mb-3 block blog-category">
                     {blog.category}
                   </strong> */}
@@ -101,7 +101,7 @@ const Home = () => {
                     {blog.description}
                   </Paragraph>
                 </div>
-                <div className="user-details mt-5">
+                <div className="user-details mt-8">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center">
                       <img

@@ -106,7 +106,7 @@ const Footer = () => {
             <li>
               <a
                 className="hover:opacity-90 cursor-pointer"
-                onClick={() => { navigate("../features"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate("../features-social"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               >
                 Social & Family Connect
               </a>
@@ -114,7 +114,7 @@ const Footer = () => {
             <li>
               <a
                 className="hover:opacity-90 cursor-pointer"
-                onClick={() => { navigate("../features1"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate("../features-safety"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               >
                 Safety & Protection
               </a>
@@ -122,7 +122,7 @@ const Footer = () => {
             <li>
               <a
                 className="hover:opacity-90 cursor-pointer"
-                onClick={() => { navigate("../features2"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate("../features-insights"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               >
                 Driving Insights
               </a>
@@ -130,7 +130,7 @@ const Footer = () => {
             <li>
               <a
                 className="hover:opacity-90 cursor-pointer"
-                onClick={() => { navigate("../features3"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate("../features-rewards"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
               >
                 Gamification & Rewards
               </a>

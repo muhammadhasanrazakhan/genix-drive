@@ -63,7 +63,7 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features");
+                navigate("../features-social");
                 window.scrollTo(0, 0);
               }}
               size="lg"
@@ -115,7 +115,7 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                (navigate("../features3"), window.scrollTo(0, 0));
+                (navigate("../features-rewards"), window.scrollTo(0, 0));
               }}
               size="lg"
             >
@@ -146,7 +146,7 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features2");
+                navigate("../features-insights");
                 setTimeout(() => {
                   const element = document.getElementById("saftyScoring");
                   if (element) {
@@ -195,14 +195,14 @@ const FeaturesBuild = () => {
               Organize meetups
             </SubHeading>
             <Paragraph size="sm" color="white">
-              It’s connection, coordination, and adventure—all in one place.
+              Connection, coordination, and adventure—all in one place.
               Turn plans into experiences with GenixMeet—create a meetup, bring
               everyone together in one chat, and watch the group’s movement
               unfold in real time with the race screen.
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features");
+                navigate("../features-social");
                 setTimeout(() => {
                   const element = document.getElementById("genixsmart");
                   if (element) {
@@ -241,7 +241,7 @@ const FeaturesBuild = () => {
 
             <Button
               onClick={() => {
-                navigate("../features1");
+                navigate("../features-safety");
                 setTimeout(() => {
                   const element = document.getElementById("geofencing");
                   if (element) {
@@ -294,7 +294,7 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features2");
+                navigate("../features-insights");
                 setTimeout(() => {
                   const element = document.getElementById("insightForEvery");
                   if (element) {
@@ -324,7 +324,7 @@ const FeaturesBuild = () => {
               Driving Insights
             </SubHeading>
             <Paragraph size="sm" color="white">
-              Every journey reveals a pattern GenixDrive turns it into smart,
+              Every journey reveals a pattern, GenixDrive turns it into smart,
               meaningful insights. GenixDrive transforms raw trip data into
               easy‑to‑understand safety scores and actionable insights. It’s
               your personal driving coach, helping you drive smarter and safer
@@ -332,7 +332,7 @@ const FeaturesBuild = () => {
 
             <Button
               onClick={() => {
-                (navigate("../features2"), window.scrollTo(0, 0));
+                (navigate("../features-insights"), window.scrollTo(0, 0));
               }}
               size="lg"
             >
@@ -378,7 +378,7 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features");
+                navigate("../features-social");
                 setTimeout(() => {
                   const element = document.getElementById("deviceMonitoring");
                   if (element) {

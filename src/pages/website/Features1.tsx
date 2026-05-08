@@ -141,7 +141,7 @@ const Features1 = () => {
         <FeatureSplitCard
           title=" 4. Device-Based Safety Monitoring"
           image={kf4}
-          description="GenixDrive supports driving safety monitoring through the in-vehicle device, ensuring every trip is tracked with accuracy and consistency. It analyzes key driving behaviors to promote safer driving habits. By translating raw driving data into meaningful insights, GenixDrive helps improve driving awareness and enhance overall road safety for every trip."
+          description="GenixDrive supports driving safety monitoring through the in-vehicle device, ensuring every trip is monitored with accuracy and consistency. It analyzes key driving behaviors to promote safer driving habits. By translating raw driving data into meaningful insights, GenixDrive helps improve driving awareness and enhance overall road safety for every trip."
           reverse
           containerBg="bg-light-green"
           textColor="text-dark"
