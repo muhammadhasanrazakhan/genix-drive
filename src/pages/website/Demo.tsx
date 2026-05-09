@@ -4,7 +4,7 @@ import ReadytoDrive from "../../components/web/ReadytoDrive";
 import { useNavigate } from "react-router-dom";
 
 import demoMobile from "../../assets/demoMobile.png";
-import demoDesktop from "../../assets/demoDesktop111.png";
+import demoDesktop from "../../assets/demoDesktop11.png";
 
 import { motion } from "framer-motion";
 

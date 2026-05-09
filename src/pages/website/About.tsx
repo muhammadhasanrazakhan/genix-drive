@@ -271,7 +271,7 @@ const About = () => {
               color="dark"
               className="p-1 px-4 pt-5"
             >
-              GenixMeet
+              Organize Meetups
             </SubHeading>
             <Paragraph
               size="base"

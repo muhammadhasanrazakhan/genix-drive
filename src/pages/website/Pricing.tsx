@@ -6,7 +6,7 @@ import Button from "../../components/Button";
 import ReadytoDrive from "../../components/web/ReadytoDrive";
 
 import grnstr from "../../assets/grnstr.png";
-import riskfree from "../../assets/riskfreestar.jpeg";
+import riskfree from "../../assets/riskfreestar1.png";
 import SectionHeading from "../../components/web/SectionHeading";
 
 import cash from "../../assets/icons/cash.jpeg";
@@ -180,7 +180,7 @@ const Pricing = () => {
       <section className="bg-surface-light  px-[56px] py-[120px] padding-50">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center">
           <div className="relative order-1 lg:order-none">
-            <div className="rounded-2xl  w-full h-[220px] md:w-[539px] md:h-[440px] overflow-hidden ">
+            <div className="rounded-2xl  w-full h-[200px] md:w-[539px] md:h-[440px] overflow-hidden mt-[0px] md:mt-[80px]">
               <img
                 src={riskfree}
                 alt="Drive & Earn"

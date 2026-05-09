@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import frame from "../../assets/featursabot/b22.png";
+import frame from "../../assets/featursabot/banner2.png";
 import frameMobile from "../../assets/FrameMobile.png";
 
 import SubHeading from "../../components/sharedui/SubHeading";
@@ -114,7 +114,7 @@ const Features2 = () => {
 
         {/* .............. */}
         <FeatureSplitCard
-          title="2. Safety Scoring on Every Trip"
+          title="2. Driving Score for Every Trip"
           image={kf2}
           description="Every journey is tracked and scored with safety as the priority. The score reflects how responsibly you handle your vehicle, showing where you’re doing well and where improvement is needed. Over time, these scores encourage safer driving and reduce the risk of accidents."
           reverse
@@ -146,8 +146,8 @@ const Features2 = () => {
         />
       </motion.section>
 
-      <motion.section className="bg-white pt-[50px]  px-[56px] py-[120px] padding-50">
-        <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center">
+      <motion.section className="bg-white px-[56px] pb-[120px] padding-50">
+        <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="content">
             <SubHeading
               size="4xl"
