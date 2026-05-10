@@ -17,7 +17,7 @@ const SignupFlow = () => {
     setData(data);
   };
   return (
-    <section className="bg-white text-black font-cairo p-[70px] md:p-[135px] padding-50 ">
+    <section className="bg-white text-black font-cairo py-16 px-6 md:py-24 md:px-12 lg:py-16 lg:px-20 padding-50 ">
       <SectionHeading
         className="paratExt w-full md:w-[560px]"
         paraText="Get started in minutes download the app or use our optional device,
@@ -34,14 +34,14 @@ const SignupFlow = () => {
           />
         </div>
       </SectionHeading>
-      <div className="mt-[50px] max-w-8xl  m-auto">
+      <div className="mt-[30px] max-w-8xl  m-auto">
         <Switch onClick={handleChildClick} />
 
-        <div className="steps sigup-flows flex items-center flex-wrap justify-center gap-10 mt-[76px]">
+        <div className="steps sigup-flows flex items-center flex-wrap justify-center gap-10 mt-[40px]">
           {data === "with" ? (
             <>
               {/* STEP1 */}
-              <div className="w-[400px] h-full  step-container relative p-10 rounded-2xl bg-surface-light border overflow-hidden">
+              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px] h-full  step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
                 <div className="step-details text-left">
                   <SubHeading
                     size="2xl"
@@ -70,7 +70,7 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP2 */}
-              <div className="w-[400px] h-full step-container relative p-10 rounded-2xl bg-surface-light border">
+              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px] h-full step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border">
                 <div className="step-details text-left">
                   <SubHeading
                     size="2xl"
@@ -102,7 +102,7 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP3 */}
-              <div className="w-[400px]  step-container relative   p-10 rounded-2xl bg-surface-light border">
+              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px]  step-container relative   p-8 lg:p-10 rounded-2xl bg-surface-light border">
                 <div className="step-details text-left">
                   <SubHeading
                     size="2xl"
@@ -130,7 +130,7 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP4 */}
-              <div className="w-[400px]  step-container p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
+              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px]  step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
                 <div className="step-details text-left">
                   <SubHeading
                     size="2xl"
@@ -162,7 +162,7 @@ const SignupFlow = () => {
           ) : (
             <>
               {/* STEP1 */}
-              <div className="w-[400px] h-full  step-container relative p-10 rounded-2xl bg-surface-light border overflow-hidden">
+              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px] h-full  step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
                 <div className="step-details text-left">
                   <SubHeading
                     size="2xl"
@@ -191,7 +191,7 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP4 */}
-              <div className="w-[400px]  step-container p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
+              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px]  step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
                 <div className="step-details text-left">
                   <SubHeading
                     size="2xl"

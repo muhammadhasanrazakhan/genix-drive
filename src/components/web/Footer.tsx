@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 const Footer = () => {
   const navigate = useNavigate();
   return (
-    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white px-[58px] py-12 rounded-t-[50px]">
+    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white px-[100px] py-12 rounded-t-[50px]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 justify-between">
         <div className="space-y-4 md:col-span-2">
           <div className=" rounded flex items-center ">
@@ -45,7 +45,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footerdivs">
+        <div className="footerdivs lg:px-[15px]">
           <SubHeading
             color="white"
             weight="medium"
@@ -94,7 +94,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="footerdivs">
+        <div className="footerdivs lg:px-[15px]">
           <SubHeading
             color="white"
             weight="medium"
@@ -138,11 +138,11 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="footerdivs">
+        <div className="footerdivs lg:px-[15px]">
           <SubHeading
             color="white"
             weight="medium"
-            className="mb-4 text-[28px]"
+            className="mb-0 text-[28px]"
           >
             Download Now
           </SubHeading>

@@ -36,7 +36,7 @@ const Home = () => {
     {
       blogImg: blog2,
       category: "Maintenance",
-      title: "What makes Genix Drive Different",
+      title: "What Makes Genix Drive Different",
       description:
         "What truly sets GenixDrive apart is our relentless commitment to merging cutting-edge AI technology with real-world safety needs. While many apps provide basic tracking, we dive deeper into driver behavior analytics, risk assessment, and proactive protection.",
       user: {
@@ -59,10 +59,10 @@ const Home = () => {
       <FeaturesBuild />
       <SignupFlow />
       {/* BLOGS */}
-      <section className="px-[56px] py-[120px] bg-surface-light padding-50">
+      <section className="px-6 py-16 md:px-12 md:py-24 lg:px-20 lg:py-16 bg-surface-light padding-50">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
-            className="mb-20 paratExt"
+            className="mb-10 md:mb-12 lg:mb-12 paratExt"
             paraText="Stay updated with the latest tips, insights, and stories on safe driving, family protection, and smart vehicle care. Our blog is designed to help drivers and families make every journey smarter, safer, and more rewarding."
           >
             From the GenixDrive

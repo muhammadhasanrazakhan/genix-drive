@@ -34,7 +34,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`w-full z-40 py-6 px-8 flex items-center justify-between font-cairo transition-colors duration-300 ${isHome ? "bg-primary text-white" : "bg-white text-black shadow-sm"
+      className={`w-full z-40 py-6 px-[10px] md:px-[100px] flex items-center justify-between font-cairo transition-colors duration-300 ${isHome ? "bg-primary text-white" : "bg-white text-black shadow-sm"
         }`}
     >
       {/* Logo Placeholder */}
@@ -44,7 +44,7 @@ const Navbar = () => {
           className=" rounded flex items-center justify-center text-sm font-bold tracking-wider"
         >
           <img
-            className="max-w-[124px] md:max-w-[220px]"
+            className="max-w-[118px] md:max-w-[208px]"
             src={isHome ? logo : logo2}
             alt="Genix Drive Logo"
           />
@@ -66,8 +66,8 @@ const Navbar = () => {
         <div className="relative group">
           <button
             className={`transition-colors ${isHome
-                ? "text-white hover:text-light-green"
-                : "text-gray-700 hover:text-primary"
+              ? "text-white hover:text-light-green"
+              : "text-gray-700 hover:text-primary"
               } inline-flex items-center gap-1`}
           >
             Features

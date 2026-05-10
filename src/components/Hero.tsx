@@ -19,40 +19,40 @@ const Hero = () => {
   const item = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
   return (
     <motion.section
-      className="bg-primary min-h-[calc(100vh+40px)] w-full text-white font-cairo overflow-hidden relative flex items-center"
+      className="bg-primary min-h-[calc(100vh-100px)] w-full text-white font-cairo overflow-hidden relative flex items-center py-0 lg:py-0"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Center Image (Absolute Positioned) */}
-      <div className="absolute -left-[150px] -bottom-2 sm:-bottom-6 inset-0 z-0 hidden md:flex items-center justify-center pointer-events-none">
+      <div className="absolute -left-[5%] xl:-left-[150px] -bottom-2 sm:-bottom-6 inset-0 z-0 hidden md:flex items-center justify-center pointer-events-none">
         <motion.img
           src={centerMobile}
           alt="App Mockup"
-          className="h-[65vh] lg:h-[100%] object-contain drop-shadow-2xl relative z-10 -bottom-[20px]"
+          className="h-[50vh] lg:h-[80vh] xl:h-[85vh] object-contain drop-shadow-2xl relative z-10 -bottom-[0px] lg:-bottom-[20px] xl:-bottom-[20px]"
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
       <motion.div
-        className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start w-full relative z-30"
+        className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 md:items-center w-full relative z-30"
         variants={container}
         initial="hidden"
         animate="visible"
       >
         {/* Left Content */}
         <motion.div
-          className="md:col-span-4 flex flex-col gap-5 relative z-10"
+          className="md:col-span-4 flex flex-col gap-5 relative z-10 left-0 md:left-15"
           variants={item}
         >
           <motion.h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight md:leading-[1.1] text-center md:text-left main-heading"
+            className="text-4xl sm:text-4xl lg:text-5xl xl:text-[48px] font-bold leading-tight md:leading-[1.1] text-center md:text-left main-heading"
             variants={item}
           >
             <p className="relative inline-block text-white/60">
               Drive Smart
               <img
-                className="absolute left-full bottom-[70px]"
+                className="absolute left-[300px] bottom-[20px] xl:bottom-[20px] "
                 src={grenStr}
                 alt=""
               />
@@ -106,34 +106,34 @@ const Hero = () => {
         </motion.div>
 
         {/* Spacer for Center Image */}
-        <div className="hidden lg:block md:col-span-4"></div>
+        <div className="hidden lg:block md:col-span-4 -left-[20px]"></div>
 
         {/* Right Content */}
         <motion.div
-          className="md:col-span-4 text-center md:text-left  md:flex flex-col gap-5 lg:pl-10 mt-8 md:mt-0"
+          className="md:col-span-4 text-center md:text-left md:flex flex-col gap-5 lg:pr-16  mt-12 md:mt-0"
           variants={item}
         >
           <motion.div
-            className="flex items-center hero-banner-right justify-center md:justify-start gap-12 lg:gap-16"
+            className="flex items-center hero-banner-right justify-center md:justify-start gap-8 lg:gap-12 xl:gap-16"
             variants={item}
           >
             <div>
-              <p className="text-xs label md:text-sm text-light-purple mb-1">
+              <p className="text-[10px] label md:text-xs xl:text-sm text-light-purple mb-1">
                 Active Users
               </p>
-              <p className="text-2xl value md:text-3xl font-bold">10K+</p>
+              <p className="text-xl value md:text-2xl xl:text-3xl font-bold">10K+</p>
             </div>
             <div className="divider"></div>
             <div>
-              <p className="text-xs label md:text-sm text-light-purple mb-1">
+              <p className="text-[10px] label md:text-xs xl:text-sm text-light-purple mb-1">
                 Downloads
               </p>
-              <p className="text-2xl value md:text-3xl font-bold">50K+</p>
+              <p className="text-xl value md:text-2xl xl:text-3xl font-bold">50K+</p>
             </div>
           </motion.div>
 
           <motion.p
-            className="text-xs  md:text-[20px] text-white/90 leading-relaxed font-light"
+            className="text-sm lg:text-base xl:text-[18px] text-white/90 leading-relaxed font-light"
             variants={item}
           >
             From real-time safety alerts to family location sharing and exciting
@@ -141,7 +141,7 @@ const Hero = () => {
           </motion.p>
 
           <motion.div className="mb-[24px] md:mb-auto" variants={item}>
-            <p className="text-xs md:text-[20px] font-bold uppercase mb-4 tracking-widest text-white">
+            <p className="text-xs lg:text-sm xl:text-[22px] font-bold uppercase mb-4 tracking-widest text-white">
               Download Now On:
             </p>
             <StoreActionsButtons className="!mt-0" />

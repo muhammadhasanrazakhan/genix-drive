@@ -42,7 +42,7 @@ const Features = () => {
   return (
     <div>
       {/* BANNER */}
-      <section className="banner h-screen md:h[900px] overflow-hidden relative">
+      <section className="banner min-h-screen md:min-h-[calc(110vh-100px)] overflow-hidden relative">
         {/* Desktop Image */}
         <motion.img
           src={frame}
@@ -63,7 +63,7 @@ const Features = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
         />
         <motion.div
-          className="content absolute md:w-1/3 top-5 md:top-1/2 p-2 md:p-0 text-center md:text-left md:left-[58px] transform md:-translate-y-1/2  text-white"
+          className="content absolute md:w-1/3 top-5 md:top-1/2 p-2 md:p-0 text-center md:text-left md:left-[100px] transform md:-translate-y-1/2 text-white"
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -73,7 +73,7 @@ const Features = () => {
             <p className="text-secondary">Connect</p>
           </SubHeading>
 
-          <Paragraph className="featuerHerText" size="sm">
+          <Paragraph className="featuerHerText2" size="xs">
             Stay close to what matters most — your loved ones. With Genixdrive, you can track, share, and ensure your family’s safety in real time, no matter where life takes you.
           </Paragraph>
 
@@ -91,7 +91,7 @@ const Features = () => {
 
       {/* FEATURE */}
       <motion.section
-        className="features px-[56px] py-[120px] bg-white padding-50"
+        className="features px-[100px] py-[70px] bg-white padding-50"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
@@ -101,7 +101,7 @@ const Features = () => {
           className="mb-10 uppercase !w-full"
           paraText="GenixDrive by AiGenix (Private) Limited is a smart telematics solution designed to make driving safer and more intelligent. It monitors driving habits, provides safety scores."
         >
-          SOCIAL AND FAMILY CONNECT <p className="text-secondary inline">- KEY HIGHLIGHTS</p>
+          SOCIAL AND FAMILY CONNECT <p className="text-secondary">- KEY HIGHLIGHTS</p>
         </SectionHeading>
 
         {/* ......... */}
@@ -112,7 +112,7 @@ const Features = () => {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="md:col-span-3 p-5 min-h-[404px] md:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative">
+          <div className="md:col-span-3 p-5 min-h-[364px] md:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative">
             <img
               className="absolute top-0 left-0 w-full h-full object-cover"
               src={ab1}
@@ -192,7 +192,7 @@ const Features = () => {
               </Paragraph>
             </div>
           </div>
-          <div className="md:col-span-3 min-h-[404px] md:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
+          <div className="md:col-span-3 min-h-[364px] md:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
             <img
               className="absolute top-0 left-0 w-full h-full object-cover"
               src={ab2}
@@ -209,7 +209,7 @@ const Features = () => {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="md:col-span-3 p-5 min-h-[404px] md:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative">
+          <div className="md:col-span-3 p-5 min-h-[364px] md:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative">
             <img
               className="absolute top-0 left-0 w-full h-full object-cover"
               src={ab3}
@@ -286,7 +286,7 @@ const Features = () => {
               </Paragraph>
             </div>
           </div>
-          <div className="md:col-span-3 min-h-[404px] md:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
+          <div className="md:col-span-3 min-h-[364px] md:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
             <img
               className="absolute top-0 left-0 w-full h-full object-cover"
               src={ab4}
@@ -296,18 +296,18 @@ const Features = () => {
         </motion.div>
       </motion.section>
 
-      <motion.section className="bg-white  px-[56px] pb-[120px] padding-50">
+      <motion.section className="bg-white  px-[100px] py-[25px] pb-[90px] padding-50">
         <motion.div className="grid grid-cols-1 lg:grid-cols-2 gap-12  items-center">
           <div className="content">
             <SubHeading
               size="4xl"
               color="dark"
-              className="mainheading mb-[70px]"
+              className="mainheading mb-[50px]"
             >
               Smart <span className="text-secondary">Location Updates</span> & Safety Insights
             </SubHeading>
             <div className="featureabout">
-              <p className="flex items-center gap-4 mb-5">
+              <p className="flex items-center gap-4 mb-3">
                 <span className="flex justify-center max-w-[70px] h-[70px] flex-1 items-center bg-light-green rounded-2xl">
                   <img src={icon1} alt="" />
                 </span>
@@ -354,11 +354,11 @@ const Features = () => {
               </p>
             </div>
           </div>
-          <div className="img">
+          <div className="img flex justify-end">
             <img
               src={riskfree}
               alt="Drive & Earn"
-              className="w-full h-full  rounded-xl"
+              className="w-full md:w-[85%] h-full md:h-[85%] rounded-xl"
             />
           </div>
         </motion.div>
@@ -366,7 +366,7 @@ const Features = () => {
 
       {/* FAQs */}
       <motion.section
-        className="faqs bg-surface-light pt-[50px] px-[56px] py-[120px] padding-50"
+        className="faqs bg-surface-light px-[100px] pt-[70px] pb-[90px] padding-50"
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}

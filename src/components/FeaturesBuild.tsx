@@ -1,12 +1,11 @@
 import doodle from "../assets/Doodle.png";
-
 import feature1 from "../assets/fs/f11.png";
 import feature2 from "../assets/features/22.png";
 import feature3 from "../assets/fs/3.png";
 import feature4 from "../assets/fs/44.png";
 import feature5 from "../assets/fs/f5.png";
 import feature6 from "../assets/fs/61.png";
-import feature7 from "../assets/fs/77.png";
+import feature7 from "../assets/fs/f7.png";
 import feature8 from "../assets/fs/f8.png";
 import path from "../assets/path.png";
 import grystr from "../assets/grystr.png";
@@ -18,19 +17,19 @@ import { useNavigate } from "react-router-dom";
 const FeaturesBuild = () => {
   const navigate = useNavigate();
   return (
-    <section className="bg-secondary text-white font-cairo padding-50 py-[116px] px-[58px] relative overflow-hidden">
+    <section className="bg-secondary text-white font-cairo padding-50 py-16 px-6 md:py-24 md:px-12 lg:py-24 lg:px-28 relative overflow-hidden">
       <img
         src={path}
         className="absolute top-0 right-0 opacity-50 h-[200px]"
         alt=""
       />
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col items-center text-center mb:[50px] md:mb-[150px]">
+        <div className="flex flex-col items-center text-center mb-12 md:mb-12 lg:mb-20">
           <SubHeading
             color="white"
             weight="bold"
-            size="4xl"
-            className="text-center mainheading"
+            size="3xl"
+            className="text-center mainheading lg:text-4xl xl:text-5xl"
           >
             <div className="relative z-10">
               <p>Features Build for your</p>
@@ -73,7 +72,7 @@ const FeaturesBuild = () => {
           </div>
           <div className="relative order-0 md:order-1   lg:order-none">
             {/* <img src={grystr} className="absolute -left-20" alt="" /> */}
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature1}
                 alt="Drive & Earn"
@@ -85,8 +84,8 @@ const FeaturesBuild = () => {
         {/* Feature2 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
           <div className="relative order-0 md:order-1 lg:order-0">
-            <div className=" w-full h-[220px]  md:w-[539px] md:h-[440px] bg-transparent md-bg-white/50 rounded-2xl"></div>
-            <div className="rounded-2xl w-full h-[220px]  absolute top-0 left-0 md:w-[539px] md:h-[440px] overflow-hidden ">
+            <div className=" w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[440px] bg-transparent md-bg-white/50 rounded-2xl"></div>
+            <div className="rounded-2xl w-full h-[220px] absolute top-0 left-0 md:h-[300px] lg:h-[400px] xl:h-[400px] overflow-hidden ">
               <img
                 src={feature2}
                 alt="Drive & Earn"
@@ -165,7 +164,7 @@ const FeaturesBuild = () => {
           </div>
           <div className="relative  lg:order-none">
             <img className="absolute -right-10 -top-10" src={grystr} />
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature3}
                 alt="Drive & Earn"
@@ -177,7 +176,7 @@ const FeaturesBuild = () => {
         {/* Feature4 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
           <div className="relative order-0 md:order-1 lg:order-none">
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature4}
                 alt="Drive & Earn"
@@ -192,7 +191,7 @@ const FeaturesBuild = () => {
               weight="bold"
               size="3xl"
             >
-              Organize meetups
+              Organize Meetups
             </SubHeading>
             <Paragraph size="sm" color="white">
               Connection, coordination, and adventure—all in one place.
@@ -229,7 +228,7 @@ const FeaturesBuild = () => {
               weight="bold"
               size="3xl"
             >
-              Place notifications
+              Place Notifications
             </SubHeading>
             <Paragraph size="sm" color="white">
               GenixDrive keeps you informed with real-time alerts about the
@@ -259,7 +258,7 @@ const FeaturesBuild = () => {
             </Button>
           </div>
           <div className="relative  lg:order-none">
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature5}
                 alt="Drive & Earn"
@@ -272,7 +271,7 @@ const FeaturesBuild = () => {
         {/* Feature6 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
           <div className="relative order-0 md:order-1 lg:order-none">
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature6}
                 alt="Drive & Earn"
@@ -340,7 +339,7 @@ const FeaturesBuild = () => {
             </Button>
           </div>
           <div className="relative  lg:order-none">
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature7}
                 alt="Drive & Earn"
@@ -350,9 +349,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature8 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-0">
           <div className="relative order-0 md:order-1 lg:order-none">
-            <div className="w-full h-[220px]  md:w-[539px] md:h-[440px]  rounded-2xl">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature8}
                 alt="Drive & Earn"

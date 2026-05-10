@@ -38,7 +38,7 @@ const BlogsRecords = [
   {
     blogImg: blog2,
     category: "Safety & Protection",
-    title: "What makes Genix Drive Different",
+    title: "What Makes Genix Drive Different",
     description:
       "What truly sets GenixDrive apart is our relentless commitment to merging cutting-edge AI technology with real-world safety needs. While many apps provide basic tracking, we dive deeper into driver behavior analytics, risk assessment, and proactive protection.",
     user: {
@@ -121,7 +121,7 @@ const Blogs = () => {
       </div> */}
 
       {/* BLOGS SECTION */}
-      <section className="bg-white price-cards px-[56px] padding-50">
+      <section className="bg-white price-cards px-[0px] padding-50">
         <div className="col-span-3 p-5  bg-secondary  overflow-hidden z-10 relative h-[490px] mb-10 blog-banner-details">
           <img
             className="absolute top-0 left-0 w-full h-full object-cover"
@@ -129,7 +129,7 @@ const Blogs = () => {
             alt=""
           />
           <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
-          <div className="absolute bottom-0 left-0 w-full  p-10  z-10">
+          <div className="absolute bottom-0 left-0 w-full px-[105px] p-10 z-10">
             <span className="inline-block bg-blue-500 text-white p-1 rounded-sm text-sm">
               Technology
             </span>
@@ -158,7 +158,7 @@ const Blogs = () => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:px-[100px]">
           {BlogsRecords.map((blog, index) => (
             <div
               onClick={() => navigate(`/blogs/${index}`)}
@@ -176,10 +176,10 @@ const Blogs = () => {
                 {/* <strong className="text-primary leading-5 mb-3 block">
                   {blog.category}
                 </strong> */}
-                <SubHeading className="mb-5" size="2xl">
+                <SubHeading className="mb-5" size="3xl">
                   {blog.title}
                 </SubHeading>
-                <Paragraph color="muted" size="sm" className="text-gray-600">
+                <Paragraph color="muted" size="xs" className="text-gray-600">
                   {blog.description}
                 </Paragraph>
               </div>

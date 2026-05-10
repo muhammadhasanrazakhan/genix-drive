@@ -32,7 +32,7 @@ const BlogsRecords = [
   {
     blogImg: blog2,
     category: "Safety & Protection",
-    title: "What makes Genix Drive Different",
+    title: "What Makes Genix Drive Different",
     description:
       "What truly sets GenixDrive apart is our relentless commitment to merging cutting-edge AI technology with real-world safety needs. While many apps provide basic tracking, we dive deeper into driver behavior analytics, risk assessment, and proactive protection.",
     user: {
@@ -100,7 +100,7 @@ const BlogDetails = () => {
   const navigate = useNavigate();
   return (
     <div>
-      <section className="blog-details px-[56px] py-[20px] padding-50">
+      <section className="blog-details px-[105px] py-[10px] padding-50">
         <div className="blog-details-container mt-8 max-w-6xl mx-auto">
           <SubHeading size="2xl" color="dark" className="mb-1 mainheading">
             How GenixDrive is Redefining Family Safety and Smarter Driving in
@@ -180,15 +180,19 @@ const BlogDetails = () => {
                 </div> */}
                 <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
-                    Driving Insights that Matter
+                    Driving Insights & Smart Vehicle Care
                   </SubHeading>
                   <Paragraph color="default" size="sm" weight="medium" className="leading-relaxed">
                     Every trip is analyzed using AI and telematics, turning your driving habits — like speed,
                     acceleration, and braking — into clear scores and insights. It's like having a personal
                     safety coach with you every time you drive.
+                    < br />
+                    Your vehicle is an investment — protect it. GenixDrive's Smart Vehicle Care monitors
+                    your car's health, detects potential issues early, and helps you maintain it for
+                    long-term reliability.
                   </Paragraph>
                 </div>
-                <div>
+                {/* <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
                     Smart Vehicle Care
                   </SubHeading>
@@ -197,7 +201,7 @@ const BlogDetails = () => {
                     your car's health, detects potential issues early, and helps you maintain it for
                     long-term reliability.
                   </Paragraph>
-                </div>
+                </div> */}
                 <div>
                   <SubHeading size="lg" color="dark" weight="semibold" className="mb-1">
                     Gamification &amp; Rewards
@@ -249,8 +253,8 @@ const BlogDetails = () => {
         </div>
       </section>
 
-      <section className="px-[56px] py-[30px] padding-50">
-        <SubHeading size="2xl" color="dark" className="mb-5">
+      <section className="px-[105px] py-[30px] pb-[80px] padding-50">
+        <SubHeading size="4xl" color="dark" className="mb-5">
           Related Blogs
         </SubHeading>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

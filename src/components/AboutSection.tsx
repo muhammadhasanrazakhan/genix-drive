@@ -15,14 +15,14 @@ const AboutSection = ({ bg }: { bg: string }) => {
   const navigate = useNavigate();
   return (
     <motion.section
-      className={`bg-${bg} text-black font-cairo p-[70px] md:p-[135px] padding-50`}
+      className={`bg-${bg} text-black font-cairo pt-16 px-6 py-0 md:py-24 md:px-12 lg:py-24 lg:px-28 padding-0`}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
-        className="flex  items-center max-w-7xl m-auto"
+        className="flex flex-col md:flex-row gap-12 md:gap-8 items-center max-w-7xl m-auto"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
@@ -32,7 +32,7 @@ const AboutSection = ({ bg }: { bg: string }) => {
         }}
       >
         <motion.div
-          className="lg:col-span-6 flex-1"
+          className="lg:col-span-6 flex-1 text-center md:text-left"
           variants={{
             hidden: { opacity: 0, x: -24 },
             visible: { opacity: 1, x: 0 },
@@ -48,7 +48,7 @@ const AboutSection = ({ bg }: { bg: string }) => {
               style={{ top: -24, right: 32, width: 18, opacity: 0.5 }} />
             <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
               style={{ top: 18, left: -22, width: 12, opacity: 0.8 }} />
-            <SubHeading color="dark" weight="bold" size="4xl">
+            <SubHeading color="dark" weight="semibold" size="4xl" className="text-3xl md:text-3xl lg:text-4xl xl:text-5xl">
               What is GenixDrive?
             </SubHeading>
           </div>
@@ -56,7 +56,7 @@ const AboutSection = ({ bg }: { bg: string }) => {
             color="default"
             weight="light"
             size="base"
-            className="leading-8 !text-justify"
+            className="leading-8 md:!text-justify"
           >
             GenixDrive is a smart driving companion designed to make every
             journey safer, smarter, and more rewarding. It uses advanced
@@ -67,10 +67,11 @@ const AboutSection = ({ bg }: { bg: string }) => {
             Additionally, GenixDrive makes safe driving a rewarding experience
             with points, vouchers, and other incentives.
           </Paragraph>
-
-          <Button variant="primary" className="mt-[27px]" size="md" onClick={() => { navigate("../about"); window.scrollTo(0, 0); }}>
-            Learn More
-          </Button>
+          <div className="flex justify-center md:justify-start">
+            <Button variant="primary" className="mt-[27px]" size="md" onClick={() => { navigate("../about"); window.scrollTo(0, 0); }}>
+              Learn More
+            </Button>
+          </div>
         </motion.div>
         <motion.div
           className="lg:col-span-6 flex-1"
@@ -84,7 +85,7 @@ const AboutSection = ({ bg }: { bg: string }) => {
             <motion.img
               src={ill}
               alt="GenixDrive app"
-              className="h-full w-auto object-contain drop-shadow-xl  m-auto block"
+              className="h-[80%] w-[85%] object-contain drop-shadow-xl  m-auto block"
               style={{ marginRight: "0px" }}
             />
           </motion.div>

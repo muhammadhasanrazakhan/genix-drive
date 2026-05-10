@@ -36,7 +36,7 @@ const BenefitsSection = () => {
 
   return (
     <motion.section
-      className="bg-surface-light text-black font-cairo padding-50 py-[116px] px-[58px] mb-[50px]"
+      className="bg-surface-light text-black font-cairo padding-50 py-[70px] px-[100px] mb-[25px]"
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -105,7 +105,7 @@ const BenefitsSection = () => {
               </div>
 
               {/* ✅ Content */}
-              <div className="p-6 flex flex-col flex-1">
+              <div className="py-6 px-1 flex flex-col flex-1">
                 <SubHeading
                   color="dark"
                   weight="semibold"
