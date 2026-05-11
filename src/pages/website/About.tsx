@@ -192,7 +192,7 @@ const About = () => {
               turns.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
-              <img className="m-auto block h-[300px]" src={kf1} alt="" />
+              <img className="m-auto block h-[230px]" src={kf1} alt="" />
             </div>
           </div>
           <div className="key-feature-container flex flex-col text-center bg-surface-light rounded-2xl px-5 border border-gray-200">
@@ -214,7 +214,7 @@ const About = () => {
               stay connected and ensure loved ones’ safety.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
-              <img className="m-auto block h-[300px]" src={kf2} alt="" />
+              <img className="m-auto block h-[230px]" src={kf2} alt="" />
             </div>
           </div>
           <div className="key-feature-container flex flex-col text-center bg-surface-light rounded-2xl px-5 border border-gray-200">
@@ -236,7 +236,7 @@ const About = () => {
               vouchers, or gift-based incentives.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
-              <img className="m-auto block h-[300px]" src={kf3} alt="" />
+              <img className="m-auto block h-[230px]" src={kf3} alt="" />
             </div>
           </div>
         </div>
@@ -261,7 +261,7 @@ const About = () => {
               ones are — instantly and effortlessly.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
-              <img className="m-auto block h-[300px]" src={kf5} alt="" />
+              <img className="m-auto block h-[230px]" src={kf5} alt="" />
             </div>
           </div>
           <div className="key-feature-container col-span-2 flex flex-col text-center bg-surface-light rounded-2xl px-5 border border-gray-200">
@@ -283,7 +283,7 @@ const About = () => {
               the shared live race screen.
             </Paragraph>
             <div className="mt-auto pt-7 text-center">
-              <img className="m-auto block h-[300px]" src={kf4} alt="" />
+              <img className="m-auto block h-[230px]" src={kf4} alt="" />
             </div>
           </div>
           <div className="hidden md:block"></div>

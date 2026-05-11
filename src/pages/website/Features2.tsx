@@ -43,7 +43,7 @@ const Features2 = () => {
     <div>
       {/* BANNER */}
       <motion.section
-        className="banner min-h-screen md:min-h-[800px] overflow-hidden relative"
+        className="banner min-h-[calc(100vh-80px)] md:min-h-[calc(90vh-0px)] overflow-hidden relative"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -52,7 +52,7 @@ const Features2 = () => {
         <motion.img
           src={frame}
           alt="Features banner"
-          className="hidden md:block absolute top-[-120px] left-0 h-full w-full object-cover"
+          className="hidden md:block absolute top-0 left-0 h-full w-full object-cover"
           initial={{ scale: 1.08, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -62,13 +62,13 @@ const Features2 = () => {
         <motion.img
           src={frameMobile}
           alt="Features banner"
-          className="block md:hidden absolute top-[-80px] left-0 h-full w-full object-cover featurebanner"
+          className="block md:hidden absolute top-[-120px] left-0 h-full w-full object-cover featurebanner"
           initial={{ scale: 1.1, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         />
         <motion.div
-          className="content absolute md:w-1/3 top-25 md:top-[300px] p-2 md:p-0 text-center md:text-left md:left-[100px] transform md:-translate-y-1/2  text-white"
+          className="content absolute md:w-1/3 top-25 md:top-1/2 p-2 md:p-0 text-center md:text-left md:left-[100px] transform md:-translate-y-1/2  text-white"
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
