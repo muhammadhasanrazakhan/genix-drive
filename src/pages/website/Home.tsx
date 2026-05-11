@@ -59,19 +59,19 @@ const Home = () => {
       <FeaturesBuild />
       <SignupFlow />
       {/* BLOGS */}
-      <section className="px-6 py-16 md:px-12 md:py-24 lg:px-20 lg:py-16 bg-surface-light padding-50">
+      <section className="px-6 py-0 md:px-12 md:py-24 lg:px-20 lg:py-16 bg-surface-light padding-50">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             className="mb-10 md:mb-12 lg:mb-12 paratExt"
             paraText="Stay updated with the latest tips, insights, and stories on safe driving, family protection, and smart vehicle care. Our blog is designed to help drivers and families make every journey smarter, safer, and more rewarding."
           >
             From the GenixDrive
-            <div className="inline-block relative ml-5 p-2">
+            <div className="inline-block relative ml-5 p-0">
               <p>Blog</p>
               <img
                 src={cric}
                 alt="circle"
-                className="absolute left-[70px] blogdoodle top-1/2 -translate-1/2 max-w-[193px] h-[112px]"
+                className="absolute left-[65px] blogdoodle top-65/100 -translate-1/2 max-w-[193px] h-[112px]"
               />
             </div>
           </SectionHeading>
@@ -81,7 +81,7 @@ const Home = () => {
               <div
                 onClick={() => navigate(`/blogs/${index}`)}
                 key={index}
-                className="w-full md:flex-1 max-w-sm blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl flex flex-col"
+                className="w-full md:flex-1 max-w-[450px] blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl flex flex-col"
               >
                 <div className="blog-img mb-4">
                   <img

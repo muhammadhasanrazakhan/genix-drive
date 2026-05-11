@@ -8,7 +8,7 @@ import { useNavigate } from "react-router-dom";
 const Footer = () => {
   const navigate = useNavigate();
   return (
-    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white px-[100px] py-12 rounded-t-[50px]">
+    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white px-[100px] pt-12 pb-5 rounded-t-[50px]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 justify-between">
         <div className="space-y-4 md:col-span-2">
           <div className=" rounded flex items-center ">
@@ -148,6 +148,25 @@ const Footer = () => {
           </SubHeading>
           <StoreActionsButtons className="!block footer0actions" />
         </div>
+      </div>
+      <div className="pt-7"></div>
+
+      {/* FOOTER BOTTOM */}
+      <div className="max-w-6xl mx-auto border-t border-white/10 pt-5 text-center">
+        <Paragraph size="sm" color="white" className="opacity-80">
+          © 2026 Genix Drive. All Rights Reserved. Powered by AiGenix.
+        </Paragraph>
+        <Paragraph size="sm" color="white" className="mt-2 opacity-80">
+          Managed by{" "}
+          <a
+            href="https://www.markition.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold hover:text-white transition-colors"
+          >
+            Markition
+          </a>
+        </Paragraph>
       </div>
     </footer>
   );

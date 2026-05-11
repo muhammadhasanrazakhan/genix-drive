@@ -23,7 +23,7 @@ const FeaturesBuild = () => {
         className="absolute top-0 right-0 opacity-50 h-[200px]"
         alt=""
       />
-      <div className="max-w-7xl mx-auto">
+      <div className="w-full px-6 md:px-[6%]">
         <div className="flex flex-col items-center text-center mb-12 md:mb-12 lg:mb-20">
           <SubHeading
             color="white"
@@ -53,12 +53,13 @@ const FeaturesBuild = () => {
             <Paragraph color="white">
               <span className="block">
                 Feel peace of mind, stay protected, and keep your loved ones
-                just a tap away.
-              </span>
-              <span className="block">
-                GenixDrive gives you the confidence of knowing your loved ones
+                just a tap away. GenixDrive gives you the confidence of knowing your loved ones
                 are safe.
               </span>
+              {/* <span className="block">
+                GenixDrive gives you the confidence of knowing your loved ones
+                are safe.
+              </span> */}
             </Paragraph>
             <Button
               onClick={() => {
@@ -76,7 +77,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature1}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
           </div>
@@ -89,7 +90,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature2}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
           </div>
@@ -168,7 +169,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature3}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
           </div>
@@ -180,7 +181,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature4}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
           </div>
@@ -262,7 +263,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature5}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
           </div>
@@ -275,7 +276,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature6}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
           </div>
@@ -343,7 +344,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature7}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
           </div>
@@ -355,7 +356,7 @@ const FeaturesBuild = () => {
               <img
                 src={feature8}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
           </div>

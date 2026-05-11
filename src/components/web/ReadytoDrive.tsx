@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 const ReadytoDrive = () => {
   const navigate = useNavigate();
   return (
-    <section className="bg-white text-black font-cairo py-16 px-6 md:py-24 md:px-12 lg:py-32 lg:px-28 lg:pt-40 padding-50">
+    <section className="bg-white text-black font-cairo pt-16 py-0 px-6 md:py-24 md:px-12 lg:py-32 lg:px-28 lg:pt-40 padding-50">
       <div className="bg-secondary mb-[130px] md:mb-0 rounded-2xl relative h-[670px] md:h-[400px] lg:h-[400px] xl:h-[400px] z-10 flex items-start md:items-center ready-to-driver-cotnainer max-w-7xl m-auto">
         <img
           src={vector}
@@ -27,7 +27,7 @@ const ReadytoDrive = () => {
           alt=""
           className="hidden md:block absolute right-[15px] bottom-[1px]   "
         />
-        <div className="content w-full md:w-1/2 p-5 z-10 text-center md:text-left md:px-12 lg:px-20 xl:px-[80px]">
+        <div className="content w-full md:w-1/2 p-5 z-10 text-center md:text-left md:px-12 lg:px-20 xl:px-[80px] py-[25%] md:py-5">
           <SubHeading className="mb-4" weight="medium" size="4xl" color="white">
             Ready to Drive <p>Smarter?</p>
           </SubHeading>
@@ -55,12 +55,14 @@ const ReadytoDrive = () => {
             md:top-1/2
             md:left-auto
             md:right-3
-            md:-translate-x-0
+            md:-translate-x-[5%]
+            lg:-translate-x-[15%]
+            xl:-translate-x-[30%]
             -translate-y-1/2
 
             w-[240px]
             md:w-[300px]
-            lg:w-[460px]
+            lg:w-[350px]
             xl:w-[350px]
             h-auto
             object-contain

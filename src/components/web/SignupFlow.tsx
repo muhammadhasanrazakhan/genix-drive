@@ -37,12 +37,12 @@ const SignupFlow = () => {
       <div className="mt-[30px] max-w-8xl  m-auto">
         <Switch onClick={handleChildClick} />
 
-        <div className="steps sigup-flows flex items-center flex-wrap justify-center gap-10 mt-[40px]">
+        <div className="steps sigup-flows grid grid-cols-1 md:grid-cols-2 gap-10 mt-[40px] place-items-center">
           {data === "with" ? (
             <>
               {/* STEP1 */}
-              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px] h-full  step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
-                <div className="step-details text-left">
+              <div className="w-full max-w-[450px] h-full justify-self-center md:justify-self-end step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
+                <div className="step-details text-center md:text-left">
                   <SubHeading
                     size="2xl"
                     weight="black"
@@ -70,8 +70,8 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP2 */}
-              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px] h-full step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border">
-                <div className="step-details text-left">
+              <div className="w-full max-w-[450px] h-full justify-self-center md:justify-self-start step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border">
+                <div className="step-details text-center md:text-left">
                   <SubHeading
                     size="2xl"
                     weight="black"
@@ -102,8 +102,8 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP3 */}
-              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px]  step-container relative   p-8 lg:p-10 rounded-2xl bg-surface-light border">
-                <div className="step-details text-left">
+              <div className="w-full max-w-[450px] justify-self-center md:justify-self-end step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border">
+                <div className="step-details text-center md:text-left">
                   <SubHeading
                     size="2xl"
                     weight="black"
@@ -130,8 +130,8 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP4 */}
-              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px]  step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
-                <div className="step-details text-left">
+              <div className="w-full max-w-[450px] justify-self-center md:justify-self-start step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
+                <div className="step-details text-center md:text-left">
                   <SubHeading
                     size="2xl"
                     weight="black"
@@ -162,8 +162,8 @@ const SignupFlow = () => {
           ) : (
             <>
               {/* STEP1 */}
-              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px] h-full  step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
-                <div className="step-details text-left">
+              <div className="w-full max-w-[450px] h-full justify-self-center md:justify-self-end step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
+                <div className="step-details text-center md:text-left">
                   <SubHeading
                     size="2xl"
                     weight="black"
@@ -191,8 +191,8 @@ const SignupFlow = () => {
                 </div>
               </div>
               {/* STEP4 */}
-              <div className="w-full sm:w-[350px] lg:w-[300px] xl:w-[400px]  step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
-                <div className="step-details text-left">
+              <div className="w-full max-w-[450px] justify-self-center md:justify-self-start step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
+                <div className="step-details text-center md:text-left">
                   <SubHeading
                     size="2xl"
                     weight="black"

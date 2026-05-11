@@ -100,7 +100,7 @@ const BlogDetails = () => {
   const navigate = useNavigate();
   return (
     <div>
-      <section className="blog-details px-[105px] py-[10px] padding-50">
+      <section className="blog-details px-[22px] md:px-[105px] py-[10px]">
         <div className="blog-details-container mt-8 max-w-6xl mx-auto">
           <SubHeading size="2xl" color="dark" className="mb-1 mainheading">
             How GenixDrive is Redefining Family Safety and Smarter Driving in

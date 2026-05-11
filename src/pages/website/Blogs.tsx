@@ -121,7 +121,7 @@ const Blogs = () => {
       </div> */}
 
       {/* BLOGS SECTION */}
-      <section className="bg-white price-cards px-[0px] padding-50">
+      <section className="bg-white price-cards px-[0px] padding-20">
         <div className="col-span-3 p-5  bg-secondary  overflow-hidden z-10 relative h-[490px] mb-10 blog-banner-details">
           <img
             className="absolute top-0 left-0 w-full h-full object-cover"

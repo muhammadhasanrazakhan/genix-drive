@@ -35,14 +35,14 @@ const Hero = () => {
       </div>
 
       <motion.div
-        className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 md:items-center w-full relative z-30"
+        className="w-full px-6 md:px-[105px] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 md:items-center relative z-30"
         variants={container}
         initial="hidden"
         animate="visible"
       >
         {/* Left Content */}
         <motion.div
-          className="md:col-span-4 flex flex-col gap-5 relative z-10 left-0 md:left-15"
+          className="md:col-span-4 flex flex-col gap-5 relative z-10 left-0 md:left-0"
           variants={item}
         >
           <motion.h1
@@ -52,7 +52,7 @@ const Hero = () => {
             <p className="relative inline-block text-white/60">
               Drive Smart
               <img
-                className="absolute left-[300px] bottom-[20px] xl:bottom-[20px] "
+                className="absolute left-[-30px] md:left-[300px] bottom-[-180px] md:bottom-[20px] xl:bottom-[20px] "
                 src={grenStr}
                 alt=""
               />
@@ -110,7 +110,7 @@ const Hero = () => {
 
         {/* Right Content */}
         <motion.div
-          className="md:col-span-4 text-center md:text-left md:flex flex-col gap-5 lg:pr-16  mt-12 md:mt-0"
+          className="md:col-span-4 text-center md:text-left md:flex flex-col items-center md:items-start gap-5 mt-12 md:mt-0 md:pl-[50px]"
           variants={item}
         >
           <motion.div
