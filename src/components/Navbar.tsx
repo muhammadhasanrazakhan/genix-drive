@@ -34,9 +34,10 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`w-full z-40 py-6 px-[10px] md:px-[100px] flex items-center justify-between font-cairo transition-colors duration-300 ${isHome ? "bg-primary text-white" : "bg-white text-black shadow-sm"
+      className={`w-full z-40 py-6 transition-colors duration-300 ${isHome ? "bg-primary text-white" : "bg-white text-black shadow-sm"
         }`}
     >
+      <div className="w-full max-w-[1450px] mx-auto px-[10px] md:px-[100px] flex items-center justify-between font-cairo">
       {/* Logo Placeholder */}
       <div className="flex items-center gap-2">
         <div
@@ -277,6 +278,7 @@ const Navbar = () => {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </nav>
   );

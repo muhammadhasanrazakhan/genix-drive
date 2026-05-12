@@ -9,6 +9,8 @@ import feature7 from "../assets/fs/f7.png";
 import feature8 from "../assets/fs/f8.png";
 import path from "../assets/path.png";
 import grystr from "../assets/grystr.png";
+import grnstr from "../assets/grnstr.png";
+import bluestr from "../assets/bluestr.png";
 import Button from "./Button";
 import Paragraph from "./sharedui/Paragraph";
 import SubHeading from "./sharedui/SubHeading";
@@ -17,13 +19,13 @@ import { useNavigate } from "react-router-dom";
 const FeaturesBuild = () => {
   const navigate = useNavigate();
   return (
-    <section className="bg-secondary text-white font-cairo padding-50 py-16 px-6 md:py-24 md:px-12 lg:py-24 lg:px-28 relative overflow-hidden">
+    <section className="bg-secondary text-white font-cairo padding-50 py-16 px-6 md:py-24 md:px-12 lg:py-24 lg:px-[100px] relative overflow-hidden">
       <img
         src={path}
         className="absolute top-0 right-0 opacity-50 h-[200px]"
         alt=""
       />
-      <div className="w-full px-6 md:px-[6%]">
+      <div className="w-full max-w-[1200px] mx-auto px-6 md:px-[6%]">
         <div className="flex flex-col items-center text-center mb-12 md:mb-12 lg:mb-20">
           <SubHeading
             color="white"
@@ -93,6 +95,8 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
+            <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 15, left: 30, width: 52, opacity: 0.8 }} />
           </div>
           <div className="build-container text-center md:text-left flex flex-col gap-4">
             <SubHeading
@@ -266,6 +270,8 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
+            <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 35, right: 70, width: 42, opacity: 0.7 }} />
           </div>
         </div>
 
@@ -347,6 +353,8 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
+            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: -15, right: -25, width: 38, opacity: 1 }} />
           </div>
         </div>
         {/* Feature8 */}
@@ -359,6 +367,8 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
+            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: -15, left: -35, width: 38, opacity: 0.8 }} />
           </div>
           <div className="build-container text-center md:text-left flex flex-col gap-4">
             <SubHeading

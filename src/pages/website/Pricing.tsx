@@ -6,6 +6,8 @@ import Button from "../../components/Button";
 import ReadytoDrive from "../../components/web/ReadytoDrive";
 
 import grnstr from "../../assets/grnstr.png";
+import bluestr from "../../assets/bluestr.png";
+import grystr from "../../assets/grystr.png";
 import riskfree from "../../assets/riskFreeStar1.png";
 import SectionHeading from "../../components/web/SectionHeading";
 
@@ -32,21 +34,22 @@ const Pricing = () => {
       </div> */}
 
       {/* PRICE CARDS SECTION */}
-      <section className="bg-white price-cards px-[100px] pt-[60px] pb-[80px] padding-50">
+      <section className="bg-white price-cards px-[10px] md:px-[100px] pt-[40px] pb-[80px] padding-40">
+        <div className="max-w-[1240px] mx-auto">
         <SectionHeading
-          className="relative paratExt !mb-[60px]"
+          className="relative paratExt !mb-[40px]"
           paraText="Choose a plan that fits your driving lifestyle and enjoy all the
             safety, connectivity, and performance features GenixDrive has to
             offer."
         >
           <img
-            className="absolute left-0 top-0 translate-y-1/2"
+            className="absolute left-30 top-0 translate-y-1/2"
             src={grnstr}
             alt=""
           />
           <h2
             className="font-semibold leading-tight tracking-tight text-black"
-            style={{ fontSize: "clamp(2.2rem, 4vw, 3.2rem)" }}
+            style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
           >
             Explore Our{" "}
 
@@ -60,7 +63,7 @@ const Pricing = () => {
             </span>
           </h2>
           <img
-            className="absolute right-0 top-0 translate-y-1/2"
+            className="absolute right-30 top-0 translate-y-1/2"
             src={grnstr}
             alt=""
           />
@@ -71,12 +74,12 @@ const Pricing = () => {
           {/* FREE PLAN */}
           <div className="card-container w-full relative bg-primary p-7 rounded-3xl text-white flex flex-col h-full shadow-xl">
             <div className="text-right">
-              <div className="price bg-white/20 backdrop-blur-md inline-block p-2 px-4 rounded-full mb-3">
+              <div className="price bg-white/20 backdrop-blur-md inline-block p-2 px-4 rounded-full mb-1">
                 <span className="text-white text-sm font-medium">$0/month</span>
               </div>
             </div>
 
-            <SubHeading weight="semibold" size="4xl" color="white" className="mb-3 !text-white">
+            <SubHeading weight="semibold" size="4xl" color="white" className="mb-2 !text-white">
               Free Plan
             </SubHeading>
             <SubHeading weight="semibold" size="xl" color="white" className="mb-2 !text-white">
@@ -86,13 +89,13 @@ const Pricing = () => {
               size="base"
               color="white"
               weight="medium"
-              className="leading-5 !text-white opacity-90 mb-5"
+              className="leading-5 !text-white opacity-90 mb-3"
             >
               Perfect for new users who want to explore GenixDrive’s core
               features before upgrading.
             </Paragraph>
 
-            <div className="benefits mb-7 flex-grow">
+            <div className="benefits mb-4 flex-grow">
               <SubHeading weight="semibold" size="xl" color="white" className="mb-5 !text-white">
                 Includes :
               </SubHeading>
@@ -115,7 +118,7 @@ const Pricing = () => {
               <Button
                 size="lg"
                 isFullBtn={true}
-                className="!rounded-full w-full bg-white !text-primary hover:bg-gray-100 border-none py-4 font-bold"
+                className="!rounded-full w-full bg-white !text-primary hover:bg-gray-100 border-none py-0 font-bold"
               >
                 Start for free
               </Button>
@@ -125,12 +128,12 @@ const Pricing = () => {
           {/* PREMIUM PLAN */}
           <div className="card-container w-full relative bg-light-green p-7 rounded-3xl flex flex-col h-full shadow-xl">
             <div className="text-right">
-              <div className="price bg-gray-700 inline-block p-2 px-4 rounded-full mb-3">
+              <div className="price bg-gray-700 inline-block p-2 px-4 rounded-full mb-1">
                 <span className="text-white text-sm">$19.99/month</span>
               </div>
             </div>
 
-            <SubHeading weight="semibold" size="4xl" className="mb-3">
+            <SubHeading weight="semibold" size="4xl" className="mb-2">
               Premium Plan
             </SubHeading>
             <SubHeading weight="semibold" size="xl" className="mb-2">
@@ -140,14 +143,14 @@ const Pricing = () => {
               size="base"
               color="default"
               weight="medium"
-              className="leading-5 mb-5"
+              className="leading-5 mb-3"
             >
               For those who want complete control, safety, and rewards in one
               place.
             </Paragraph>
 
-            <div className="benefits mb-7 flex-grow">
-              <SubHeading weight="semibold" size="xl" className="mb-5">
+            <div className="benefits mb-4 flex-grow">
+              <SubHeading weight="semibold" size="xl" className="mb-3">
                 Includes :
               </SubHeading>
 
@@ -185,17 +188,27 @@ const Pricing = () => {
             </div>
           </div>
         </div>
+        </div>
       </section>
 
       {/* SECTION */}
-      <section className="bg-surface-light  px-[100px] py-[60px] padding-50">
+      <section className="bg-surface-light  px-[10px] md:px-[100px] py-[60px] padding-50">
+        <div className="max-w-[1240px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="relative order-1 lg:order-none">
-            <div className="rounded-2xl  w-full h-[200px] md:w-[95%] md:h-[100%] overflow-hidden mt-[0px] md:mt-[80px]">
+          <div className="relative order-1 lg:order-none flex items-center">
+            {/* Artifacts to fill space */}
+            <img src={grnstr} alt="" className="absolute -top-16 left-6 w-10 opacity-70 pointer-events-none select-none" />
+            <img src={bluestr} alt="" className="absolute -top-10 right-12 w-6 opacity-50 pointer-events-none select-none" />
+            <img src={grystr} alt="" className="absolute top-1/4 -left-10 w-7 opacity-40 pointer-events-none select-none" />
+            <img src={grnstr} alt="" className="absolute -bottom-16 right-16 w-12 opacity-60 pointer-events-none select-none" />
+            <img src={bluestr} alt="" className="absolute -bottom-10 left-12 w-6 opacity-40 pointer-events-none select-none" />
+            <img src={grystr} alt="" className="absolute bottom-1/4 -right-8 w-6 opacity-30 pointer-events-none select-none" />
+
+            <div className="rounded-2xl w-full md:w-[90%] overflow-hidden">
               <img
                 src={riskfree}
                 alt="Drive & Earn"
-                className="w-full h-full  rounded-xl"
+                className="w-full h-auto rounded-xl object-contain"
               />
             </div>
           </div>
@@ -288,6 +301,7 @@ const Pricing = () => {
               </p>
             </div>
           </div>
+        </div>
         </div>
       </section>
 

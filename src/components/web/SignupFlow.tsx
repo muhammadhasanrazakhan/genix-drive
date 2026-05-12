@@ -7,6 +7,10 @@ import step2 from "../../assets/deviceInstall.png";
 import step3 from "../../assets/signup/3.png";
 import step4 from "../../assets/signup/4.png";
 import cric from "../../assets/circ.png";
+import grnstr from "../../assets/grnstr.png";
+import grystr from "../../assets/grystr.png";
+import bluestr from "../../assets/bluestr.png";
+
 
 import SectionHeading from "./SectionHeading";
 
@@ -17,7 +21,7 @@ const SignupFlow = () => {
     setData(data);
   };
   return (
-    <section className="bg-white text-black font-cairo py-16 px-6 md:py-24 md:px-12 lg:py-16 lg:px-20 padding-50 ">
+    <section className="bg-white text-black font-cairo py-16 px-6 md:py-24 md:px-12 lg:py-16 lg:px-[100px] padding-50 ">
       <SectionHeading
         className="paratExt w-full md:w-[560px]"
         paraText="Get started in minutes download the app or use our optional device,
@@ -32,9 +36,17 @@ const SignupFlow = () => {
             alt="circle"
             className="absolute left-1/2 top-1/2 signdoodle -translate-1/2 w-[241px] h-[102px] "
           />
+          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: 15, left: -345, width: 38, opacity: 1 }} />
+          <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -5, left: -368, width: 18, opacity: 0.8 }} />
+          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: 15, left: 275, width: 38, opacity: 1 }} />
+          <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: 55, left: 315, width: 18, opacity: 0.8 }} />
         </div>
       </SectionHeading>
-      <div className="mt-[30px] max-w-8xl  m-auto">
+      <div className="mt-[30px] max-w-[1450px]  m-auto">
         <Switch onClick={handleChildClick} />
 
         <div className="steps sigup-flows grid grid-cols-1 md:grid-cols-2 gap-10 mt-[40px] place-items-center">

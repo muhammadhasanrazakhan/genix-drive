@@ -13,6 +13,8 @@ import kf4 from "../../assets/k4.png";
 import kf5 from "../../assets/k5.png";
 
 import grnstr from "../../assets/grnstr.png";
+import grystr from "../../assets/grystr.png";
+import bluestr from "../../assets/bluestr.png";
 
 import kfborder from "../../assets/KEYpath.png";
 
@@ -37,7 +39,8 @@ const About = () => {
       <AboutCollageSlider />
 
       {/* SECTION2 */}
-      <section className="bg-surface-light px-[100px] py-[70px] pb-[80px] padding-50">
+      <section className="bg-surface-light px-[10px] md:px-[100px] py-[70px] pb-[80px] padding-50">
+        <div className="max-w-[1240px] mx-auto">
         <SectionHeading
           className="relative paratExt section-heading mb-5 md:mb-2"
           paraText="We are shifting our approach towards a cleaner, more visual
@@ -142,10 +145,12 @@ const About = () => {
             />
           </div>
         </div>
+        </div>
       </section>
 
       {/* SECTION4 */}
-      <section className="px-[100px] py-[80px] pb-[60px] padding-50">
+      <section className="px-[10px] md:px-[100px] py-[80px] pb-[60px] padding-50">
+        <div className="max-w-[1240px] mx-auto">
         <div className="section-heading text-center mb-[50px]  w-full md:w-1/2 m-auto">
           <SubHeading
             size="4xl"
@@ -157,6 +162,14 @@ const About = () => {
               src={kfborder}
               alt=""
             />
+            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 15, left: -45, width: 38, opacity: 1 }} />
+            <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: -5, left: -68, width: 18, opacity: 0.8 }} />
+            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 45, left: 575, width: 38, opacity: 1 }} />
+            <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 85, left: 615, width: 58, opacity: 0.8 }} />
             Key Features That
             <p>Drive the Difference</p>
           </SubHeading>
@@ -293,6 +306,7 @@ const About = () => {
           <Button size="lg" className="uppercase" variant="primary" onClick={() => window.open('https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en', '_blank')}>
             Download Now
           </Button>
+        </div>
         </div>
       </section>
 

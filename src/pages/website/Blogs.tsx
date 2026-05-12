@@ -121,15 +121,16 @@ const Blogs = () => {
       </div> */}
 
       {/* BLOGS SECTION */}
-      <section className="bg-white price-cards px-[0px] padding-20">
-        <div className="col-span-3 p-5  bg-secondary  overflow-hidden z-10 relative h-[490px] mb-10 blog-banner-details">
+      <section className="bg-white price-cards px-[10px] md:px-[100px] padding-20">
+        <div className="max-w-[1240px] mx-auto">
+        <div className="col-span-3 p-5 rounded-2xl bg-secondary overflow-hidden z-10 relative h-[490px] mb-10 blog-banner-details">
           <img
             className="absolute top-0 left-0 w-full h-full object-cover"
             src={BlogBanner}
             alt=""
           />
           <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-10"></div>
-          <div className="absolute bottom-0 left-0 w-full px-[105px] p-10 z-10">
+          <div className="absolute bottom-0 left-0 w-full p-5 md:p-10 z-10">
             <span className="inline-block bg-blue-500 text-white p-1 rounded-sm text-sm">
               Technology
             </span>
@@ -158,7 +159,7 @@ const Blogs = () => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:px-[100px]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {BlogsRecords.map((blog, index) => (
             <div
               onClick={() => navigate(`/blogs/${index}`)}
@@ -219,6 +220,7 @@ const Blogs = () => {
             Load more
           </span>
         </div> */}
+        </div>
       </section>
 
       {/* READY TO DRIVE */}

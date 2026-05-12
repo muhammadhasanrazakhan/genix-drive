@@ -1,5 +1,6 @@
 import centerMobile from "../assets/homeMobile1.png";
-import grenStr from "../assets/grnstr.png";
+import grnstr from "../assets/grnstr.png";
+import grystr from "../assets/grystr.png";
 
 import Button from "./Button";
 import StoreActionsButtons from "./web/StoreActionsButtons";
@@ -29,13 +30,13 @@ const Hero = () => {
         <motion.img
           src={centerMobile}
           alt="App Mockup"
-          className="h-[50vh] lg:h-[80vh] xl:h-[85vh] object-contain drop-shadow-2xl relative z-10 -bottom-[0px] lg:-bottom-[20px] xl:-bottom-[20px]"
+          className="h-[50vh] lg:h-[80vh] xl:h-[85vh] object-contain drop-shadow-2xl relative z-10 -bottom-[0px] lg:-bottom-[20px] xl:-bottom-[40px]"
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
       <motion.div
-        className="w-full px-6 md:px-[105px] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 md:items-center relative z-30"
+        className="w-full max-w-[1450px] mx-auto px-6 md:px-[100px] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 md:items-center relative z-30"
         variants={container}
         initial="hidden"
         animate="visible"
@@ -53,7 +54,7 @@ const Hero = () => {
               Drive Smart
               <img
                 className="absolute left-[-30px] md:left-[300px] bottom-[-180px] md:bottom-[20px] xl:bottom-[20px] "
-                src={grenStr}
+                src={grnstr}
                 alt=""
               />
             </p>
@@ -89,6 +90,10 @@ const Hero = () => {
             <p className="text-base text-white/60">
               Scroll to <span className="block">Explore</span>{" "}
             </p>
+            <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+              style={{ bottom: 78, left: 110, width: 30, opacity: 0.8 }} />
+            <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+              style={{ bottom: 218, right: 22, width: 18, opacity: 0.5 }} />
           </motion.div>
         </motion.div>
 
@@ -122,6 +127,8 @@ const Hero = () => {
                 Active Users
               </p>
               <p className="text-xl value md:text-2xl xl:text-3xl font-bold">10K+</p>
+              <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+                style={{ top: -20, right: 450, width: 28, opacity: 0.6 }} />
             </div>
             <div className="divider"></div>
             <div>
@@ -144,6 +151,8 @@ const Hero = () => {
             <p className="text-xs lg:text-sm xl:text-[22px] font-bold uppercase mb-4 tracking-widest text-white">
               Download Now On:
             </p>
+            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ bottom: -50, right: 122, width: 34, opacity: 0.9 }} />
             <StoreActionsButtons className="!mt-0" />
           </motion.div>
         </motion.div>

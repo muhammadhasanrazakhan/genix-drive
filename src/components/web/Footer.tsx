@@ -8,8 +8,8 @@ import { useNavigate } from "react-router-dom";
 const Footer = () => {
   const navigate = useNavigate();
   return (
-    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white px-[100px] pt-12 pb-5 rounded-t-[50px]">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 justify-between">
+    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white pt-12 pb-5 rounded-t-[50px]">
+      <div className="max-w-[1450px] mx-auto px-[10px] md:px-[100px] grid grid-cols-1 md:grid-cols-5 gap-10 justify-between">
         <div className="space-y-4 md:col-span-2">
           <div className=" rounded flex items-center ">
             <img src={logo} alt="Genix Drive Logo" />
@@ -152,7 +152,7 @@ const Footer = () => {
       <div className="pt-7"></div>
 
       {/* FOOTER BOTTOM */}
-      <div className="max-w-6xl mx-auto border-t border-white/10 pt-5 text-center">
+      <div className="max-w-[1450px] mx-auto border-t border-white/10 pt-5 text-center">
         <Paragraph size="sm" color="white" className="opacity-80">
           © 2026 Genix Drive. All Rights Reserved. Powered by AiGenix.
         </Paragraph>

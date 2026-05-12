@@ -12,6 +12,8 @@ import user2 from "../../assets/bloguser2.png";
 
 import blog1 from "../../assets/blogs/1.png";
 import blog2 from "../../assets/blogs/2.png";
+import grnstr from "../../assets/grnstr.png";
+import bluestr from "../../assets/bluestr.png";
 import SubHeading from "../../components/sharedui/SubHeading";
 import Paragraph from "../../components/sharedui/Paragraph";
 import { useNavigate } from "react-router-dom";
@@ -59,8 +61,8 @@ const Home = () => {
       <FeaturesBuild />
       <SignupFlow />
       {/* BLOGS */}
-      <section className="px-6 py-0 md:px-12 md:py-24 lg:px-20 lg:py-16 bg-surface-light padding-50">
-        <div className="max-w-7xl mx-auto">
+      <section className="px-6 py-0 md:px-12 md:py-24 lg:px-[100px] lg:py-16 bg-surface-light padding-50">
+        <div className="max-w-[1450px] mx-auto">
           <SectionHeading
             className="mb-10 md:mb-12 lg:mb-12 paratExt"
             paraText="Stay updated with the latest tips, insights, and stories on safe driving, family protection, and smart vehicle care. Our blog is designed to help drivers and families make every journey smarter, safer, and more rewarding."
@@ -73,6 +75,12 @@ const Home = () => {
                 alt="circle"
                 className="absolute left-[65px] blogdoodle top-65/100 -translate-1/2 max-w-[193px] h-[112px]"
               />
+              <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+                style={{ top: 0, left: 175, width: 48, opacity: 1 }} />
+              <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+                style={{ top: 0, left: -575, width: 48, opacity: 1 }} />
+              <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+                style={{ top: -30, left: -535, width: 28, opacity: 0.3 }} />
             </div>
           </SectionHeading>
 

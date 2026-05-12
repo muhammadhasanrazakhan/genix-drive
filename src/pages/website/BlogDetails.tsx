@@ -100,8 +100,8 @@ const BlogDetails = () => {
   const navigate = useNavigate();
   return (
     <div>
-      <section className="blog-details px-[22px] md:px-[105px] py-[10px]">
-        <div className="blog-details-container mt-8 max-w-6xl mx-auto">
+      <section className="blog-details px-[10px] md:px-[100px] py-[10px]">
+        <div className="blog-details-container mt-8 max-w-[1240px] mx-auto">
           <SubHeading size="2xl" color="dark" className="mb-1 mainheading">
             How GenixDrive is Redefining Family Safety and Smarter Driving in
             Pakistan
@@ -123,12 +123,12 @@ const BlogDetails = () => {
 
           <div className="mt-5 flex justify-center">
             <img
-              className="w-full max-w-6xl object-cover object-[50%_0%] rounded-2xl"
+              className="w-full max-w-[1240px] object-cover object-[50%_0%] rounded-2xl"
               src={blog1}
               alt=""
             />
           </div>
-          <div className="mt-8 max-w-6xl mx-auto blog-content space-y-6">
+          <div className="mt-8 max-w-[1240px] mx-auto blog-content space-y-6">
 
             {/* Intro */}
             <Paragraph color="default" size="sm" weight="medium" className="leading-relaxed">
@@ -253,7 +253,8 @@ const BlogDetails = () => {
         </div>
       </section>
 
-      <section className="px-[105px] py-[30px] pb-[80px] padding-50">
+      <section className="px-[10px] md:px-[100px] py-[30px] pb-[80px] padding-50">
+        <div className="max-w-[1240px] mx-auto">
         <SubHeading size="4xl" color="dark" className="mb-5">
           Related Blogs
         </SubHeading>
@@ -310,6 +311,7 @@ const BlogDetails = () => {
               </div>
             </div>
           ))}
+        </div>
         </div>
       </section>
     </div>
