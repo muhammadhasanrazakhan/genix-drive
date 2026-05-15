@@ -15,7 +15,7 @@ import bluestr from "../../assets/bluestr.png";
 import SectionHeading from "./SectionHeading";
 
 const SignupFlow = () => {
-  const [data, setData] = useState<string>("with");
+  const [data, setData] = useState<string>("without");
   const handleChildClick = (data: string) => {
     console.log("data from child compoment : ", data);
     setData(data);
@@ -34,7 +34,7 @@ const SignupFlow = () => {
           <img
             src={cric}
             alt="circle"
-            className="absolute left-1/2 top-1/2 signdoodle -translate-1/2 w-[241px] h-[102px] "
+            className="absolute left-1/2 top-[62%] signdoodle -translate-1/2 w-[241px] h-[112px] "
           />
           <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
             style={{ top: 15, left: -345, width: 38, opacity: 1 }} />
@@ -71,8 +71,68 @@ const SignupFlow = () => {
                     weight="light"
                     className="leading-5 text"
                   >
-                    First, download the GenixDrive app from the Google Play
-                    Store or App Store and sign up through email or phone
+                    First, download GenixDrive app from the Google Play
+                    Store or App Store and sign up through email or phone number.
+                  </Paragraph>
+                  <img
+                    src={step1}
+                    alt="step 1"
+                    className="w-full h-[200px] mt-[50px] object-contain"
+                  />
+                </div>
+              </div>
+              {/* STEP2 */}
+              <div className="w-full max-w-[450px] justify-self-center md:justify-self-start step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
+                <div className="step-details text-center md:text-left">
+                  <SubHeading
+                    size="2xl"
+                    weight="black"
+                    className="uppercase text-secondary mb-2 mainclass"
+                  >
+                    step 2
+                  </SubHeading>
+                  <SubHeading size="lg" weight="bold" className="mb-2 subcalss">
+                    Start monitoring your score
+                  </SubHeading>
+                  <Paragraph
+                    size="sm"
+                    color="default"
+                    weight="light"
+                    className="leading-5 text"
+                  >
+                    Once you have logged in to your account and provided required permissions you will be able to record trips, your driving score will be visible within 24 hours after your first trip. In the meantime, you can start adding connections and places to help monitor the safety of your loved ones.
+                  </Paragraph>
+                  <img
+                    src={step4}
+                    alt="step 4"
+                    className="w-full h-[200px]  mt-[50px] object-contain"
+                  />
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* STEP1 */}
+              <div className="w-full max-w-[450px] h-full justify-self-center md:justify-self-end step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
+                <div className="step-details text-center md:text-left">
+                  <SubHeading
+                    size="2xl"
+                    weight="black"
+                    className="uppercase text-secondary mb-2 mainclass"
+                  >
+                    step 1
+                  </SubHeading>
+                  <SubHeading size="lg" weight="bold" className="mb-2 subcalss">
+                    Download the app & Sign up
+                  </SubHeading>
+                  <Paragraph
+                    size="sm"
+                    color="default"
+                    weight="light"
+                    className="leading-5 text"
+                  >
+                    First, download GenixDrive app from the Google Play
+                    Store or App Store and sign up through email or phone number.
                   </Paragraph>
                   <img
                     src={step1}
@@ -132,7 +192,7 @@ const SignupFlow = () => {
                     weight="light"
                     className="leading-5 text"
                   >
-                    After confirmation, our representative will call to schedule your installation. A certified Genix Drive technician will then ensure a safe, damage-free setup at your location.
+                    After confirmation, our representative will call to schedule your installation. A certified technician will then ensure a safe, damage-free setup at your location.
                   </Paragraph>
                   <img
                     src={step2}
@@ -160,68 +220,7 @@ const SignupFlow = () => {
                     weight="light"
                     className="leading-5 text"
                   >
-                    Once everything is set up, you can monitor driving behavior,
-                    receive safety alerts, and monitor your family’s safety.
-                  </Paragraph>
-                  <img
-                    src={step4}
-                    alt="step 4"
-                    className="w-full h-[200px]  mt-[50px] object-contain"
-                  />
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              {/* STEP1 */}
-              <div className="w-full max-w-[450px] h-full justify-self-center md:justify-self-end step-container relative p-8 lg:p-10 rounded-2xl bg-surface-light border overflow-hidden">
-                <div className="step-details text-center md:text-left">
-                  <SubHeading
-                    size="2xl"
-                    weight="black"
-                    className="uppercase text-secondary mb-2 mainclass"
-                  >
-                    step 1
-                  </SubHeading>
-                  <SubHeading size="lg" weight="bold" className="mb-2 subcalss">
-                    Download the app & Sign up
-                  </SubHeading>
-                  <Paragraph
-                    size="sm"
-                    color="default"
-                    weight="light"
-                    className="leading-5 text"
-                  >
-                    First, download the GenixDrive app from the Google Play
-                    Store or App Store and sign up through email or phone
-                  </Paragraph>
-                  <img
-                    src={step1}
-                    alt="step 1"
-                    className="w-full h-[200px] mt-[50px] object-contain"
-                  />
-                </div>
-              </div>
-              {/* STEP4 */}
-              <div className="w-full max-w-[450px] justify-self-center md:justify-self-start step-container p-8 lg:p-10 relative rounded-2xl bg-surface-light border overflow-hidden">
-                <div className="step-details text-center md:text-left">
-                  <SubHeading
-                    size="2xl"
-                    weight="black"
-                    className="uppercase text-secondary mb-2 mainclass"
-                  >
-                    step 2
-                  </SubHeading>
-                  <SubHeading size="lg" weight="bold" className="mb-2 subcalss">
-                    Start monitoring your score
-                  </SubHeading>
-                  <Paragraph
-                    size="sm"
-                    color="default"
-                    weight="light"
-                    className="leading-5 text"
-                  >
-                    Once everything is set up, you can monitor driving behavior,
+                    Once everything is set up and device is activated, you can monitor driving behavior,
                     receive safety alerts, and monitor your family’s safety.
                   </Paragraph>
                   <img
@@ -246,7 +245,7 @@ type Props = {
 };
 
 const Switch = ({ onClick }: Props) => {
-  const [mode, setMode] = useState<"with" | "without">("with");
+  const [mode, setMode] = useState<"with" | "without">("without");
   return (
     <div className="flex items-center justify-center">
       <div className="relative inline-flex items-center w-[420px] h-14 rounded-full border border-black/10 bg-white shadow-sm p-1">
@@ -262,7 +261,7 @@ const Switch = ({ onClick }: Props) => {
           className={`relative z-10 w-1/2 text-xs font-bold uppercase tracking-widest ${mode === "with" ? "text-white" : "text-black"
             }`}
         >
-          WITH DEVICE
+          WITHOUT DEVICE
         </button>
         <button
           type="button"
@@ -272,7 +271,7 @@ const Switch = ({ onClick }: Props) => {
           className={`relative z-10 w-1/2 text-xs font-bold uppercase tracking-widest ${mode === "without" ? "text-white" : "text-black"
             }`}
         >
-          WITHOUT DEVICE
+          WITH DEVICE
         </button>
       </div>
     </div>

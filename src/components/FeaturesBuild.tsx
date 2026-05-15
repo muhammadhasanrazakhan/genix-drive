@@ -8,9 +8,9 @@ import feature6 from "../assets/fs/61.png";
 import feature7 from "../assets/fs/f7.png";
 import feature8 from "../assets/fs/f8.png";
 import path from "../assets/path.png";
-import grystr from "../assets/grystr.png";
-import grnstr from "../assets/grnstr.png";
-import bluestr from "../assets/bluestr.png";
+// import grystr from "../assets/grystr.png";
+// import grnstr from "../assets/grnstr.png";
+// import bluestr from "../assets/bluestr.png";
 import Button from "./Button";
 import Paragraph from "./sharedui/Paragraph";
 import SubHeading from "./sharedui/SubHeading";
@@ -34,9 +34,9 @@ const FeaturesBuild = () => {
             className="text-center mainheading lg:text-4xl xl:text-5xl"
           >
             <div className="relative z-10">
-              <p>Features Build for your</p>
+              <p>Features &nbsp; Build for your</p>
               <img
-                className="absolute doodle -z-10 -top-[20px] left-[130px] w-[252px] h-[99px]"
+                className="absolute doodle -z-10 -top-[15px] left-[90px] w-[252px] h-[79px]"
                 src={doodle}
                 alt=""
               />
@@ -86,40 +86,36 @@ const FeaturesBuild = () => {
         </div>
         {/* Feature2 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
-          <div className="relative order-0 md:order-1 lg:order-0">
-            <div className=" w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[440px] bg-transparent md-bg-white/50 rounded-2xl"></div>
-            <div className="rounded-2xl w-full h-[220px] absolute top-0 left-0 md:h-[300px] lg:h-[400px] xl:h-[400px] overflow-hidden ">
+          <div className="relative  lg:order-none">
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
-                src={feature2}
+                src={feature7}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
-            <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: 15, left: 30, width: 52, opacity: 0.8 }} />
+            {/* <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: -15, right: -25, width: 38, opacity: 1 }} /> */}
           </div>
-          <div className="build-container text-center md:text-left flex flex-col gap-4">
+          <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
             <SubHeading
               className="mainheading"
               color="white"
               weight="bold"
               size="3xl"
             >
-              Gamification & <p>Rewards</p>
+              Driving Insights
             </SubHeading>
-
             <Paragraph size="sm" color="white">
-              <span className="block">
-                GenixDrive turns smart driving into a challenge you’ll want to win—earn points for every safe move you make and unlock exciting rewards like vouchers and gift cards.
-              </span>
-              {/* <span className="block">
-                GenixDrive becomes your smart digital companion, watching over
-                every mile with consistent protection.
-              </span> */}
+              Every journey reveals a pattern, GenixDrive turns it into smart,
+              meaningful insights. GenixDrive transforms raw trip data into
+              easy‑to‑understand safety scores and actionable insights. It’s
+              your personal driving coach, helping you drive smarter and safer
             </Paragraph>
+
             <Button
               onClick={() => {
-                (navigate("../features-rewards"), window.scrollTo(0, 0));
+                (navigate("../features-insights"), window.scrollTo(0, 0));
               }}
               size="lg"
             >
@@ -128,103 +124,6 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature3 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
-          <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
-            <SubHeading
-              className="mainheading"
-              color="white"
-              weight="bold"
-              size="3xl"
-            >
-              Safety & Protection
-            </SubHeading>
-
-            <Paragraph size="sm" color="white">
-              <span className="block">
-                Always watching out for you and putting your safety first, GenixDrive uses driving insights and behavior analysis to make every trip safer while monitoring your journey every mile of the way.
-              </span>
-              {/* <span className="block">
-                GenixDrive becomes your smart digital companion, watching over
-                every mile with constant protection.
-              </span> */}
-            </Paragraph>
-            <Button
-              onClick={() => {
-                navigate("../features-insights");
-                setTimeout(() => {
-                  const element = document.getElementById("saftyScoring");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
-              }}
-              size="lg"
-            >
-              Learn More
-            </Button >
-          </div>
-          <div className="relative  lg:order-none">
-            <img className="absolute -right-10 -top-10" src={grystr} />
-            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
-              <img
-                src={feature3}
-                alt="Drive & Earn"
-                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
-              />
-            </div>
-          </div>
-        </div>
-        {/* Feature4 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
-          <div className="relative order-0 md:order-1 lg:order-none">
-            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
-              <img
-                src={feature4}
-                alt="Drive & Earn"
-                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
-              />
-            </div>
-          </div>
-          <div className="build-container  text-center md:text-left flex flex-col gap-4">
-            <SubHeading
-              className="mainheading"
-              color="white"
-              weight="bold"
-              size="3xl"
-            >
-              Organize Meetups
-            </SubHeading>
-            <Paragraph size="sm" color="white">
-              Connection, coordination, and adventure—all in one place.
-              Turn plans into experiences with GenixMeet—create a meetup, bring
-              everyone together in one chat, and watch the group’s movement
-              unfold in real time with the race screen.
-            </Paragraph>
-            <Button
-              onClick={() => {
-                navigate("../features-social");
-                setTimeout(() => {
-                  const element = document.getElementById("genixsmart");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
-              }}
-              size="lg"
-            >
-              Learn More
-            </Button>
-          </div>
-        </div>
-        {/* Feature5 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
           <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
             <SubHeading
@@ -270,22 +169,152 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
-            <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: 35, right: 70, width: 42, opacity: 0.7 }} />
+            {/* <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 35, right: 70, width: 42, opacity: 0.7 }} /> */}
           </div>
         </div>
-
-        {/* Feature6 */}
+        {/* Feature4 */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+          <div className="relative order-0 md:order-1 lg:order-0">
+            <div className=" w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[440px] bg-transparent md-bg-white/50 rounded-2xl"></div>
+            <div className="rounded-2xl w-full h-[220px] absolute top-0 left-0 md:h-[300px] lg:h-[400px] xl:h-[400px] overflow-hidden ">
+              <img
+                src={feature2}
+                alt="Drive & Earn"
+                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
+              />
+            </div>
+            {/* <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 15, left: 30, width: 52, opacity: 0.8 }} /> */}
+          </div>
+          <div className="build-container text-center md:text-left flex flex-col gap-4">
+            <SubHeading
+              className="mainheading"
+              color="white"
+              weight="bold"
+              size="3xl"
+            >
+              Gamification & <p>Rewards</p>
+            </SubHeading>
+
+            <Paragraph size="sm" color="white">
+              <span className="block">
+                GenixDrive turns smart driving into a challenge you’ll want to win—earn points for every safe move you make and unlock exciting rewards like vouchers and gift cards.
+              </span>
+              {/* <span className="block">
+                GenixDrive becomes your smart digital companion, watching over
+                every mile with consistent protection.
+              </span> */}
+            </Paragraph>
+            <Button
+              onClick={() => {
+                (navigate("../features-rewards"), window.scrollTo(0, 0));
+              }}
+              size="lg"
+            >
+              Learn More
+            </Button>
+          </div>
+        </div>
+        {/* Feature5 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+          <div className="build-container  text-center md:text-left flex flex-col gap-4">
+            <SubHeading
+              className="mainheading"
+              color="white"
+              weight="bold"
+              size="3xl"
+            >
+              Organize Meetups
+            </SubHeading>
+            <Paragraph size="sm" color="white">
+              Connection, coordination, and adventure—all in one place.
+              Turn plans into experiences with GenixMeet—create a meetup, bring
+              everyone together in one chat, and watch the group’s movement
+              unfold in real time with the race screen.
+            </Paragraph>
+            <Button
+              onClick={() => {
+                navigate("../features-social");
+                setTimeout(() => {
+                  const element = document.getElementById("genixsmart");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
+              }}
+              size="lg"
+            >
+              Learn More
+            </Button>
+          </div>
           <div className="relative order-0 md:order-1 lg:order-none">
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
-                src={feature6}
+                src={feature4}
                 alt="Drive & Earn"
                 className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
           </div>
+        </div>
+        {/* Feature6 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+          <div className="relative  lg:order-none">
+            {/* <img className="absolute -right-10 -top-10" src={grystr} /> */}
+            <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
+              <img
+                src={feature3}
+                alt="Drive & Earn"
+                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
+              />
+            </div>
+          </div>
+          <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
+            <SubHeading
+              className="mainheading"
+              color="white"
+              weight="bold"
+              size="3xl"
+            >
+              Safety & Protection
+            </SubHeading>
+
+            <Paragraph size="sm" color="white">
+              <span className="block">
+                Always watching out for you and putting your safety first, GenixDrive uses driving insights and behavior analysis to make every trip safer while monitoring your journey every mile of the way.
+              </span>
+              {/* <span className="block">
+                GenixDrive becomes your smart digital companion, watching over
+                every mile with constant protection.
+              </span> */}
+            </Paragraph>
+            <Button
+              onClick={() => {
+                navigate("../features-insights");
+                setTimeout(() => {
+                  const element = document.getElementById("saftyScoring");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
+              }}
+              size="lg"
+            >
+              Learn More
+            </Button >
+          </div>
+        </div>
+        {/* Feature7 */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
           <div className="build-container text-center md:text-left flex flex-col gap-4">
             <SubHeading
               className="mainheading"
@@ -317,44 +346,14 @@ const FeaturesBuild = () => {
               Learn More
             </Button>
           </div>
-        </div>
-        {/* Feature7 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
-          <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
-            <SubHeading
-              className="mainheading"
-              color="white"
-              weight="bold"
-              size="3xl"
-            >
-              Driving Insights
-            </SubHeading>
-            <Paragraph size="sm" color="white">
-              Every journey reveals a pattern, GenixDrive turns it into smart,
-              meaningful insights. GenixDrive transforms raw trip data into
-              easy‑to‑understand safety scores and actionable insights. It’s
-              your personal driving coach, helping you drive smarter and safer
-            </Paragraph>
-
-            <Button
-              onClick={() => {
-                (navigate("../features-insights"), window.scrollTo(0, 0));
-              }}
-              size="lg"
-            >
-              Learn More
-            </Button>
-          </div>
-          <div className="relative  lg:order-none">
+          <div className="relative order-0 md:order-1 lg:order-none">
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
-                src={feature7}
+                src={feature6}
                 alt="Drive & Earn"
-                className="w-full h-full object-contain object-center lg:object-right rounded-xl"
+                className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
-            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: -15, right: -25, width: 38, opacity: 1 }} />
           </div>
         </div>
         {/* Feature8 */}
@@ -367,8 +366,8 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-left rounded-xl"
               />
             </div>
-            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: -15, left: -35, width: 38, opacity: 0.8 }} />
+            {/* <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: -15, left: -35, width: 38, opacity: 0.8 }} /> */}
           </div>
           <div className="build-container text-center md:text-left flex flex-col gap-4">
             <SubHeading

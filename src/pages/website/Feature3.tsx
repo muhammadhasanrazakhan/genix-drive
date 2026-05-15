@@ -122,7 +122,7 @@ const Feature3 = () => {
 
           {/* .............. */}
           <FeatureSplitCard
-            title="2. Driving Scores That Pays Off"
+            title="2. Driving Score That Pays Off"
             image={kf2}
             description="Every driver receives a unique safety score based on factors like speed, acceleration, braking, and cornering. This score reflects how safe and responsible your driving habits are. The higher your score, the more points you earn. Instead of simply tracking performance, GenixDrive turns your efforts into a system that pays off — rewarding you for making safety a priority."
             reverse
