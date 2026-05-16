@@ -48,10 +48,10 @@ const AboutSection = ({ bg }: { bg: string }) => {
               style={{ top: -32, right: 32, width: 38, opacity: 0.5 }} />
             <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
               style={{ top: 18, left: -22, width: 12, opacity: 0.8 }} />
-            <img src={grystr} alt="" className="absolute pointer-events-none select-none"
-              style={{ bottom: -332, right: 240, width: 24, opacity: 0.8 }} />
             <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: 438, left: 422, width: 32, opacity: 0.8 }} />
+              style={{ bottom: -432, right: -110, width: 40, opacity: 0.8 }} />
+            {/* <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: 438, left: 422, width: 32, opacity: 0.8 }} /> */}
             <SubHeading color="dark" weight="semibold" size="4xl" className="text-3xl md:text-3xl lg:text-4xl xl:text-5xl">
               What is GenixDrive?
             </SubHeading>
@@ -93,11 +93,11 @@ const AboutSection = ({ bg }: { bg: string }) => {
               style={{ marginRight: "0px" }}
             />
             <motion.img src={grnstr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: 0, right: 0, width: 38, opacity: 0.7 }} />
-            <motion.img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+              style={{ top: -40, right: -20, width: 48, opacity: 0.7 }} />
+            {/* <motion.img src={bluestr} alt="" className="absolute pointer-events-none select-none"
               style={{ top: 48, right: 82, width: 32, opacity: 0.6 }} />
             <motion.img src={bluestr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: 88, left: 30, width: 30, opacity: 0.15 }} />
+              style={{ top: 88, left: 30, width: 30, opacity: 0.15 }} /> */}
           </motion.div>
           <motion.img
             src={ill2}
@@ -105,12 +105,12 @@ const AboutSection = ({ bg }: { bg: string }) => {
             className="block md:hidden h-full w-auto object-contain drop-shadow-xl m-auto"
           />
           <div className="relative">
-            <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            {/* <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
               style={{ top: 0, right: 30, width: 38, opacity: 0.7 }} />
             <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
               style={{ top: 48, right: 82, width: 32, opacity: 0.6 }} />
             <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: 88, left: 30, width: 30, opacity: 0.15 }} />
+              style={{ top: 88, left: 30, width: 30, opacity: 0.15 }} /> */}
           </div>
         </motion.div>
       </motion.div>

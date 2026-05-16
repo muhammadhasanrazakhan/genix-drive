@@ -320,7 +320,7 @@ button {
 }
 
 .steps::after {
-  content: "";
+  /* content: ""; */
   position: absolute;
   top: 33%;
   left: 50%;

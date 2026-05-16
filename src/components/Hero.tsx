@@ -92,8 +92,8 @@ const Hero = () => {
             </p>
             <img src={grystr} alt="" className="absolute pointer-events-none select-none"
               style={{ bottom: 78, left: 110, width: 30, opacity: 0.8 }} />
-            <img src={grystr} alt="" className="absolute pointer-events-none select-none"
-              style={{ bottom: 218, right: 22, width: 18, opacity: 0.5 }} />
+            {/* <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+              style={{ bottom: 218, right: 22, width: 18, opacity: 0.5 }} /> */}
           </motion.div>
         </motion.div>
 
@@ -152,7 +152,7 @@ const Hero = () => {
               Download Now On:
             </p>
             <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
-              style={{ bottom: -50, right: 122, width: 34, opacity: 0.9 }} />
+              style={{ bottom: -30, right: 72, width: 34, opacity: 0.9 }} />
             <StoreActionsButtons className="!mt-0" />
           </motion.div>
         </motion.div>

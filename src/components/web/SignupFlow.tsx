@@ -34,7 +34,7 @@ const SignupFlow = () => {
           <img
             src={cric}
             alt="circle"
-            className="absolute left-1/2 top-[62%] signdoodle -translate-1/2 w-[241px] h-[112px] "
+            className="absolute left-1/2 top-[62%] signdoodle -translate-1/2 w-[241px] h-[112px] rotate-[-5deg]"
           />
           <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
             style={{ top: 15, left: -345, width: 38, opacity: 1 }} />
@@ -46,7 +46,7 @@ const SignupFlow = () => {
             style={{ top: 55, left: 315, width: 18, opacity: 0.8 }} />
         </div>
       </SectionHeading>
-      <div className="mt-[30px] max-w-[1450px]  m-auto">
+      <div className="mt-[30px] max-w-[1450px] m-auto">
         <Switch onClick={handleChildClick} />
 
         <div className="steps sigup-flows grid grid-cols-1 md:grid-cols-2 gap-10 mt-[40px] place-items-center">
@@ -245,7 +245,7 @@ type Props = {
 };
 
 const Switch = ({ onClick }: Props) => {
-  const [mode, setMode] = useState<"with" | "without">("without");
+  const [mode, setMode] = useState<"with" | "without">("with");
   return (
     <div className="flex items-center justify-center">
       <div className="relative inline-flex items-center w-[420px] h-14 rounded-full border border-black/10 bg-white shadow-sm p-1">

@@ -158,19 +158,19 @@ const About = () => {
               className="mb-4 mainheading relative"
             >
               <img
-                className="absolute doodle md:w-[318px] h-[80px] left-[50px] -top-[20px]"
+                className="absolute doodle w-[370px] h-[80px] left-[0px] xl:left-[25px] 2xl:left-[50px] -top-[22px]"
                 src={kfborder}
                 alt=""
               />
               <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
                 style={{ top: 15, left: -45, width: 38, opacity: 1 }} />
               <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
-                style={{ top: -5, left: -68, width: 18, opacity: 0.8 }} />
+                style={{ top: -45, left: -108, width: 58, opacity: 0.8 }} />
               <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
                 style={{ top: 45, left: 575, width: 38, opacity: 1 }} />
               <img src={grystr} alt="" className="absolute pointer-events-none select-none"
                 style={{ top: 85, left: 615, width: 58, opacity: 0.8 }} />
-              Key Features &nbsp; That
+              Key Features &nbsp; &nbsp; That
               <p>Drive the Difference</p>
             </SubHeading>
             <Paragraph

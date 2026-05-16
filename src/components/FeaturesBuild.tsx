@@ -8,8 +8,8 @@ import feature6 from "../assets/fs/61.png";
 import feature7 from "../assets/fs/f7.png";
 import feature8 from "../assets/fs/f8.png";
 import path from "../assets/path.png";
-// import grystr from "../assets/grystr.png";
-// import grnstr from "../assets/grnstr.png";
+import grystr from "../assets/grystr.png";
+import grnstr from "../assets/grnstr.png";
 // import bluestr from "../assets/bluestr.png";
 import Button from "./Button";
 import Paragraph from "./sharedui/Paragraph";
@@ -36,7 +36,7 @@ const FeaturesBuild = () => {
             <div className="relative z-10">
               <p>Features &nbsp; Build for your</p>
               <img
-                className="absolute doodle -z-10 -top-[15px] left-[90px] w-[252px] h-[79px]"
+                className="absolute doodle -z-10 -top-[35px] left-[70px] w-[272px] h-[93px] rotate-180"
                 src={doodle}
                 alt=""
               />
@@ -45,7 +45,9 @@ const FeaturesBuild = () => {
           </SubHeading>
         </div>
         {/* Feature1 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, left: -55, width: 48, opacity: 1 }} />
           <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4 ">
             <SubHeading className="mainheading" color="white" weight="semibold">
               Social & Family
@@ -74,7 +76,6 @@ const FeaturesBuild = () => {
             </Button>
           </div>
           <div className="relative order-0 md:order-1   lg:order-none">
-            {/* <img src={grystr} className="absolute -left-20" alt="" /> */}
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
                 src={feature1}
@@ -85,7 +86,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature2 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, right: -55, width: 48, opacity: 1 }} />
           <div className="relative  lg:order-none">
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
@@ -94,8 +97,6 @@ const FeaturesBuild = () => {
                 className="w-full h-full object-contain object-center lg:object-right rounded-xl"
               />
             </div>
-            {/* <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
-              style={{ top: -15, right: -25, width: 38, opacity: 1 }} /> */}
           </div>
           <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
             <SubHeading
@@ -124,7 +125,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature3 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, left: -55, width: 48, opacity: 1 }} />
           <div className="build-container order-1 md:order-0 text-center md:text-left flex flex-col gap-4">
             <SubHeading
               className="mainheading"
@@ -174,7 +177,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature4 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, right: -55, width: 48, opacity: 1 }} />
           <div className="relative order-0 md:order-1 lg:order-0">
             <div className=" w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[440px] bg-transparent md-bg-white/50 rounded-2xl"></div>
             <div className="rounded-2xl w-full h-[220px] absolute top-0 left-0 md:h-[300px] lg:h-[400px] xl:h-[400px] overflow-hidden ">
@@ -217,7 +222,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature5 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, left: -55, width: 48, opacity: 1 }} />
           <div className="build-container  text-center md:text-left flex flex-col gap-4">
             <SubHeading
               className="mainheading"
@@ -263,7 +270,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature6 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, right: -55, width: 48, opacity: 1 }} />
           <div className="relative  lg:order-none">
             {/* <img className="absolute -right-10 -top-10" src={grystr} /> */}
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
@@ -314,7 +323,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature7 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-20 relative">
+          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, left: -55, width: 48, opacity: 1 }} />
           <div className="build-container text-center md:text-left flex flex-col gap-4">
             <SubHeading
               className="mainheading"
@@ -357,7 +368,9 @@ const FeaturesBuild = () => {
           </div>
         </div>
         {/* Feature8 */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-12 items-center mb-0 relative">
+          <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+            style={{ top: -10, right: -55, width: 48, opacity: 1 }} />
           <div className="relative order-0 md:order-1 lg:order-none">
             <div className="w-full h-[220px] md:h-[300px] lg:h-[400px] xl:h-[400px] rounded-2xl">
               <img
