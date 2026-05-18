@@ -11,8 +11,8 @@ const Footer = () => {
     <footer className="font-cairo foooter text-center md:text-left bg-primary text-white pt-12 pb-5 rounded-t-[50px]">
       <div className="max-w-[1450px] mx-auto px-[10px] md:px-[100px] grid grid-cols-1 md:grid-cols-5 gap-10 justify-between">
         <div className="space-y-4 md:col-span-2">
-          <div className=" rounded flex items-center ">
-            <img src={logo} alt="Genix Drive Logo" />
+          <div className="rounded flex items-center ">
+            <img src={logo} alt="Genix Drive Logo" className="md:w-[50%] w-[50%]" />
           </div>
           <Paragraph
             size="base"
