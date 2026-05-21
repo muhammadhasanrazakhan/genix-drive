@@ -5,7 +5,7 @@ import blueStr from "../assets/bluestr.png";
 import SubHeading from "./sharedui/SubHeading";
 import Paragraph from "./sharedui/Paragraph";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ArrowRightIcon } from "lucide-react";
 
 const BenefitsSection = () => {
@@ -90,7 +90,7 @@ const BenefitsSection = () => {
               className="group rounded-xl overflow-hidden flex flex-col h-full cursor-pointer"
               onClick={() => {
                 navigate(`../${item.redirectURL}`);
-                window.scrollTo(0, 0);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
             >
               {/* ✅ Image */}
@@ -125,14 +125,17 @@ const BenefitsSection = () => {
                 </Paragraph>
 
                 {/* ✅ Bottom aligned button */}
-                <Link
-                  to={`../${item.redirectURL}`}
-                  className="mt-auto pt-4 flex gap-1.5 items-center text-sm font-bold text-secondary uppercase underline transition-colors duration-200"
-                  onClick={(e) => e.stopPropagation()}
+                <a
+                  className="mt-auto pt-4 flex gap-1.5 items-center text-sm font-bold text-secondary uppercase underline transition-colors duration-200 cursor-pointer"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigate(`../${item.redirectURL}`);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                 >
                   <span>Read More</span>
                   <ArrowRightIcon size={18} />
-                </Link>
+                </a>
               </div>
             </motion.article>
           ))}
