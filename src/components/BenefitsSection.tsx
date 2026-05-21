@@ -16,21 +16,21 @@ const BenefitsSection = () => {
       title: "Enhanced Safety & Peace of Mind",
       description:
         "With instant alerts, geo-fencing, and family location sharing, GenixDrive ensures drivers and loved ones stay protected on every journey.",
-      redirectURL: "features1",
+      redirectURL: "features-safety",
     },
     {
       image: img3,
       title: "Smarter Driving & Vehicle Management",
       description:
         "Driving insights, trip history, and smart telematics help users improve their driving habits, extend vehicle health, and make every ride more efficient and reliable.",
-      redirectURL: "features2",
+      redirectURL: "features-insights",
     },
     {
       image: img2,
       title: "Motivation Through Rewards & Connectivity",
       description:
         "By gamifying safe driving and enabling family or social connections, GenixDrive not only encourages responsible driving but also makes safety engaging and rewarding.",
-      redirectURL: "features3",
+      redirectURL: "features-rewards",
     },
   ];
 
