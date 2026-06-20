@@ -192,6 +192,7 @@ const Login = () => {
                 </label>
                 <Link
                   to="/admin/forget-password"
+                  state={{ loginType: data }}
                   className="text-secondary text-sm"
                 >
                   Forgot Password

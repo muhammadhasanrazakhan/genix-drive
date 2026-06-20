@@ -131,8 +131,7 @@ const SignupFlow = () => {
                     weight="light"
                     className="leading-5 text"
                   >
-                    First, download GenixDrive app from the Google Play
-                    Store or App Store and sign up through email or phone number.
+                    First, download the GenixDrive app from the Google Play Store or App Store, sign up through email or phone number, and grant the required permissions.
                   </Paragraph>
                   <img
                     src={step1}
@@ -245,7 +244,7 @@ type Props = {
 };
 
 const Switch = ({ onClick }: Props) => {
-  const [mode, setMode] = useState<"with" | "without">("with");
+  const [mode, setMode] = useState<"with" | "without">("without");
   return (
     <div className="flex items-center justify-center">
       <div className="relative inline-flex items-center w-[420px] h-14 rounded-full border border-black/10 bg-white shadow-sm p-1">

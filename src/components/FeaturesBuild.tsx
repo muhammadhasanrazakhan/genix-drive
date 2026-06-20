@@ -304,7 +304,7 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features-insights");
+                navigate("../features-safety");
                 setTimeout(() => {
                   const element = document.getElementById("saftyScoring");
                   if (element) {

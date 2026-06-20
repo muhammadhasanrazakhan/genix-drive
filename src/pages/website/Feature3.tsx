@@ -86,9 +86,7 @@ const Feature3 = () => {
             </SubHeading>
 
             <Paragraph size="xs" className="featuerHerText2">
-              Turn every drive into a rewarding experience with GenixDrive. By
-              blending safety with fun, GenixDrive transforms your everyday
-              journeys into exciting challenges where good driving truly pays off.
+              Turn every drive into a rewarding experience with GenixDrive. Earn points for safe driving, complete exciting challenges, and redeem your rewards for exclusive vouchers from your favorite brands. Because great driving deserves great rewards.
             </Paragraph>
 
             <StoreActionsButtons small />
@@ -143,7 +141,7 @@ const Feature3 = () => {
           <FeatureSplitCard
             title="4. Motivation Through Gamification"
             image={kf4}
-            description="GenixDrive uses gamified elements like levels, challenges, and achievements to keep you inspired. Whether you’re aiming to beat your personal best, unlock a new badge, or even compare scores with friends, the app transforms driving safety into a challenge you’ll actually look forward to. By blending safety with fun, GenixDrive ensures that the process of becoming a better driver never feels dull."
+            description="GenixDrive uses gamified elements like levels, challenges, and achievements to keep you motivated. Whether you’re aiming to beat your personal best, unlock a new badge, or even compare scores with friends, the app transforms driving safety into a challenge you’ll actually look forward to. By blending safety with fun, GenixDrive ensures that the process of becoming a better driver never feels dull."
             reverse
             containerBg="bg-light-green"
             textColor="text-dark"

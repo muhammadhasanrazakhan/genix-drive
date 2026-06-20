@@ -1,13 +1,19 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import InfoCard from "../../components/sharedui/InfoCard";
 import SubHeading from "../../components/sharedui/SubHeading";
 import Badge from "../../components/sharedui/Badge";
 import { Link } from "react-router-dom";
 import {
+  AlertCircle,
   AlertTriangle,
   BadgeCheck,
   CarFront,
   Phone,
   Smartphone,
+  XCircle,
+  User,
+  CreditCard,
 } from "lucide-react";
 import img1 from "../../assets/admin/1.png";
 import img2 from "../../assets/admin/2.png";
@@ -15,290 +21,470 @@ import Paragraph from "../../components/sharedui/Paragraph";
 import Button from "../../components/Button";
 
 const Order = () => {
+  const navigate = useNavigate();
+
+  // States
+  const [selectedDevice, setSelectedDevice] = useState<"smartphone" | "device">("device");
+  const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [activeCheckoutTier, setActiveCheckoutTier] = useState<"alpha" | "prime_monthly" | "prime_yearly">("prime_monthly");
+
+  // Dynamic pricing calculation helper (Adds $100 if hardware device option is selected)
+  const getTierPricingDetails = (tier: "alpha" | "prime_monthly" | "prime_yearly") => {
+    let subtotal = 0;
+    let label = "";
+    if (tier === "alpha") { subtotal = 0.00; label = "GenixAlpha"; }
+    if (tier === "prime_monthly") { subtotal = 19.99; label = "GenixPrime (Monthly)"; }
+    if (tier === "prime_yearly") { subtotal = 191.99; label = "GenixPrime (Yearly)"; }
+
+    const deviceCharges = selectedDevice === "device" ? 100 : 0;
+    const total = subtotal + deviceCharges;
+
+    return { subtotal, deviceCharges, total, label };
+  };
+
+  // Live total for the specified cards
+  const alphaPricing = getTierPricingDetails("alpha");
+  const primePricing = getTierPricingDetails(activeCheckoutTier);
+  const currentPricing = getTierPricingDetails(activeCheckoutTier);
+
+  // Trigger Payment Modal
+  const handleCheckoutClick = (tier: "alpha" | "prime_monthly" | "prime_yearly") => {
+    setActiveCheckoutTier(tier);
+    setShowPaymentModal(true);
+  };
+
+  // Trigger Success Screen
+  const handlePaymentSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setShowPaymentModal(false);
+    setShowSuccessModal(true);
+  };
+
+  // Close flow and navigate to Dashboard
+  const handleFlowComplete = () => {
+    setShowSuccessModal(false);
+    navigate("/admin/dashboard");
+  };
+
   return (
-    <div>
-      <div className=" border-b border-gray-300 mb-5 flex item-center justify-between pb-5">
+    <div className="max-w-6xl mx-auto px-4 py-6 space-y-10">
+
+      {/* HEADER PORTION (Width is kept untouched as per feedback) */}
+      <div className="border-b border-gray-200 pb-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-2">
         <SubHeading className="lato-font" size="2xl" weight="bold">
-          Active Your Plan
-          <span className="block text-xs font-light text-gray-400 lato-font">
+          Activate Your Plan
+          <span className="block text-xs font-light text-gray-400 lato-font mt-1">
             After Signup
           </span>
         </SubHeading>
-        <div className="steps flex gap-20 items-center">
-          <div className="step-container active-step">
-            <span></span>
-            <p className="lato-font">1. Device Selection</p>
+
+        {/* Step Indicators */}
+        <div className="flex items-center gap-6 text-xs text-gray-400 font-medium">
+          <div className="flex items-center gap-1.5 text-purple-600">
+            <span className="w-4 h-4 rounded-full border-4 border-purple-600 bg-white"></span>
+            <span>1. Choose Plan</span>
           </div>
-          <div className="step-container active-step">
-            <span></span>
-            <p className="lato-font">2. Choose Plan</p>
+          <div className={`flex items-center gap-1.5 ${showPaymentModal || showSuccessModal ? 'text-purple-600' : ''}`}>
+            <span className={`w-4 h-4 rounded-full border-4 ${showPaymentModal || showSuccessModal ? 'border-purple-600 bg-white' : 'border-gray-200 bg-white'}`}></span>
+            <span>2. Payment</span>
           </div>
-          <div className="step-container">
-            <span></span>
-            <p className="lato-font">3. Payment</p>
-          </div>
-          <div className="step-container">
-            <span></span>
-            <p className="lato-font">4. Setup Completed</p>
+          <div className={`flex items-center gap-1.5 ${showSuccessModal ? 'text-purple-600' : ''}`}>
+            <span className={`w-4 h-4 rounded-full border-4 ${showSuccessModal ? 'border-purple-600 bg-white' : 'border-gray-200 bg-white'}`}></span>
+            <span>3. Setup Completed</span>
           </div>
         </div>
       </div>
-      <div className="grid grid-cols-5 gap-5">
-        <div className="col-span-3">
-          <div className="flex items-center  gap-5 mb-[20px]">
-            <span className="w-[44px] h-[44px] light-purple-color flex items-center justify-center text-white rounded-full">
+
+      {/* LOWER CONTENT SECTION (Increased Left & Right Padding) */}
+      <div className="px-2 md:px-12 space-y-10">
+
+        {/* ROW 1: DEVICE SELECTION */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-8 light-purple-color flex items-center justify-center text-white rounded-full font-bold text-sm">
               1
             </span>
-            <SubHeading weight="bold" className="lato-font" size="xl">
+            <SubHeading weight="bold" className="lato-font" size="lg">
               Device Selection
             </SubHeading>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+            {/* SMARTPHONE */}
+            <div className={`flex flex-col justify-between p-5 border-2 rounded-xl relative pt-10 transition-all ${selectedDevice === "smartphone" ? "bg-purple-50/30 border-purple-500" : "bg-white border-gray-100"
+              }`}>
+              <span className="w-10 h-10 bg-white border border-gray-100 rounded-full flex absolute -top-5 left-[45%] items-center justify-center shadow-sm">
+                <Smartphone size={18} className="text-purple-600" />
+              </span>
+              <div className="text-center flex-1">
+                <SubHeading weight="medium" className="text-gray-400" size="base">Option 1: Smartphone Tracking</SubHeading>
+                <SubHeading className="mt-1 text-gray-900" weight="bold" size="md">Use Smartphone</SubHeading>
+                <div className="my-3 h-32 flex items-center justify-center">
+                  <img className="max-h-full object-contain" src={img1} alt="Smartphone option" />
+                </div>
+                <Paragraph className="text-xs text-gray-500 px-2 leading-relaxed">
+                  You can start using Genix Drive right away with your smartphone to record trips and driving insights.
+                </Paragraph>
+              </div>
+              <div className="mt-4">
+                <div className="bg-white border border-gray-200 p-2.5 rounded-lg flex items-center gap-2.5 shadow-sm">
+                  <input
+                    type="checkbox"
+                    id="smphone"
+                    checked={selectedDevice === "smartphone"}
+                    onChange={() => setSelectedDevice("smartphone")}
+                    className="w-4 h-4 accent-purple-600 cursor-pointer shrink-0"
+                  />
+                  <label htmlFor="smphone" className="cursor-pointer text-xs font-semibold text-gray-800">
+                    Use my smartphone as primary tracking device.
+                  </label>
+                </div>
+                <div className="mt-2 flex items-center gap-1.5 justify-center text-gray-400">
+                  <AlertTriangle size={12} className="text-amber-500" />
+                  <span className="text-[11px]">Disclaimer: Lower accuracy (GPS based).</span>
+                </div>
+              </div>
+            </div>
+
+            {/* HARDWARE DEVICE */}
+            <div className={`flex flex-col justify-between p-5 border-2 rounded-xl relative pt-10 transition-all ${selectedDevice === "device" ? "bg-green-50/20 border-green-500" : "bg-white border-gray-100"
+              }`}>
+              <span className="w-10 h-10 bg-white border border-gray-100 rounded-full flex absolute -top-5 left-[45%] items-center justify-center shadow-sm">
+                <CarFront size={18} className="text-green-600" />
+              </span>
+              <div className="text-center flex-1">
+                <SubHeading weight="medium" size="base" className="text-gray-400">Option 2: Dedicated Device</SubHeading>
+                <SubHeading className="mt-1 text-gray-900" weight="bold" size="md">Dedicated Monitoring Device</SubHeading>
+                <div className="my-3 h-32 flex items-center justify-center">
+                  <img className="max-h-full object-contain" src={img2} alt="OBD device option" />
+                </div>
+                <Paragraph className="text-xs text-gray-500 px-2 leading-relaxed">
+                  To unlock maximum accuracy, real-time precision, and enhanced reliability, we highly recommend our dedicated monitoring hardware.
+                </Paragraph>
+              </div>
+              <div className="mt-4">
+                <div className="bg-white border border-gray-200 p-2.5 rounded-lg flex items-center gap-2.5 shadow-sm">
+                  <input
+                    type="checkbox"
+                    id="device"
+                    checked={selectedDevice === "device"}
+                    onChange={() => setSelectedDevice("device")}
+                    className="w-4 h-4 accent-green-600 cursor-pointer shrink-0"
+                  />
+                  <label htmlFor="device" className="cursor-pointer text-xs font-semibold text-gray-800">
+                    Order Your Device
+                  </label>
+                </div>
+                <div className="mt-2 flex items-center gap-1.5 justify-center text-gray-400">
+                  <AlertCircle size={12} className="text-purple-500" />
+                  <span className="text-[11px] font-medium text-purple-700">One-time $100 will be charged for the device.</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="col-span-2">
-          <div className="flex items-center  gap-5 mb-[20px]">
-            <span className="w-[44px] h-[44px] light-purple-color flex items-center justify-center text-white rounded-full">
+
+        {/* ROW 2: CHOOSE PLAN */}
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-8 light-purple-color flex items-center justify-center text-white rounded-full font-bold text-sm">
               2
             </span>
-            <SubHeading weight="bold" className="lato-font" size="xl">
+            <SubHeading weight="bold" className="lato-font" size="lg">
               Choose Plan
             </SubHeading>
           </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+            {/* CARD 1: GENIX ALPHA */}
+            <div className={`p-5 rounded-2xl bg-white border-2 shadow-sm flex flex-col h-full justify-between transition-all ${activeCheckoutTier === "alpha" ? "border-gray-900" : "border-gray-200"
+              }`}>
+              <div>
+                <div className="bg-gray-50 p-2.5 border border-gray-200 rounded-xl text-center">
+                  <Badge variant="outline" className="bg-white text-gray-600 text-[10px]">BASIC</Badge>
+                  <SubHeading weight="bold" size="md" className="mt-1 text-gray-900">GenixAlpha</SubHeading>
+                </div>
+
+                <div className="mt-4 rounded-xl border border-gray-100 overflow-hidden text-xs bg-white">
+                  <div className="p-2.5 bg-gray-50 font-bold border-b border-gray-100 flex justify-between">
+                    <span>Features</span>
+                    <Badge variant="outline" className="text-[9px] px-1 py-0">Basic</Badge>
+                    {/* <span className="text-[10px] text-gray-400">ALPHA</span> */}
+                  </div>
+                  <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
+                    <span className="text-gray-600">Driving Score</span>
+                    <BadgeCheck size={16} className="text-green-500" />
+                  </div>
+                  <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
+                    <span className="text-gray-600">Trip Monitoring</span>
+                    <span className="text-[10px] font-bold bg-gray-100 px-1.5 py-0.5 rounded text-gray-600">7 Days</span>
+                  </div>
+                  {[
+                    { name: "Device Integration", sub: "Device Charges, $100" },
+                  ].map((feat) => (
+                    <div key={feat.name} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center">
+                      <div>
+                        <span className="text-gray-700 font-medium block">{feat.name}</span>
+                        {feat.sub && <span className="text-[10px] text-gray-400 block">{feat.sub}</span>}
+                      </div>
+                      <BadgeCheck size={16} className="text-green-500" />
+                    </div>
+                  ))}
+                  {["Event Planning & Monitoring", "Emergency Response", "Real-Time Driving Alerts", "Route History", "Driver Rewards", "Live Location"].map((feat) => (
+                    <div key={feat} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center text-gray-300">
+                      <span>{feat}</span>
+                      <XCircle size={16} className="text-red-400" />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Selectable Alpha Pricing Div */}
+                <div
+                  onClick={() => setActiveCheckoutTier("alpha")}
+                  className={`mt-4 p-3 rounded-xl border cursor-pointer transition-all select-none ${activeCheckoutTier === "alpha" ? "border-gray-900 bg-gray-50" : "border-gray-200 bg-white hover:bg-gray-50/50"
+                    }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <strong className="text-xs text-gray-900 block">1 month, $0.00</strong>
+                      <span className="text-[10px] text-gray-400 block mt-0.5">One-time $100 for device (if selected)</span>
+                    </div>
+                    <input
+                      type="radio"
+                      name="plan_selection_main"
+                      checked={activeCheckoutTier === "alpha"}
+                      onChange={() => setActiveCheckoutTier("alpha")}
+                      className="w-3.5 h-3.5 accent-gray-900"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Unique Button for Alpha Card without hover transform animations */}
+              <Button
+                isFullBtn
+                onClick={() => handleCheckoutClick("alpha")}
+                className="w-full rounded-xl bg-gray-900 text-white font-semibold py-2.5 text-xs tracking-wide mt-5 !transform-none !transition-none"
+                variant="secondary"
+              >
+                Checkout - ${alphaPricing.total.toFixed(2)}
+              </Button>
+            </div>
+
+            {/* CARD 2: GENIX PRIME */}
+            <div className={`p-5 rounded-2xl bg-white border-2 shadow-sm flex flex-col h-full justify-between transition-all ${activeCheckoutTier !== "alpha" ? "border-purple-600 shadow-xs" : "border-gray-200"
+              }`}>
+              <div>
+                <div className="bg-orange-50 p-2.5 border border-orange-200 rounded-xl text-center">
+                  <Badge variant="warning" className="bg-amber-500 text-white border-none text-[10px]">PRIME</Badge>
+                  <SubHeading weight="bold" size="md" className="mt-1 text-gray-900">GenixPrime</SubHeading>
+                </div>
+
+                <div className="mt-4 rounded-xl border border-gray-100 overflow-hidden text-xs">
+                  <div className="p-2.5 bg-orange-50/50 font-bold border-b border-gray-100 flex justify-between">
+                    <span>Features</span>
+                    <Badge variant="warning" className="text-[9px] px-1 py-0">PRIME</Badge>
+                  </div>
+                  <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
+                    <span className="text-gray-600">Driving Score</span>
+                    <BadgeCheck size={16} className="text-green-500" />
+                  </div>
+                  <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
+                    <span className="text-gray-600">Trip Monitoring</span>
+                    <span className="text-[10px] font-bold bg-orange-100 px-1.5 py-0.5 rounded text-orange-800">30 Days</span>
+                  </div>
+                  {[
+                    { name: "Device Integration", sub: "Device Charges, $100" },
+                    { name: "Event Planning & Monitoring" },
+                    { name: "Emergency Response" },
+                    { name: "Real-Time Driving Alerts" },
+                    { name: "Route History" },
+                    { name: "Driver Rewards" },
+                    { name: "Live Location" }
+                  ].map((feat) => (
+                    <div key={feat.name} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center">
+                      <div>
+                        <span className="text-gray-700 font-medium block">{feat.name}</span>
+                        {feat.sub && <span className="text-[10px] text-gray-400 block">{feat.sub}</span>}
+                      </div>
+                      <BadgeCheck size={16} className="text-green-500" />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Premium Inner Selectors */}
+                <div className="space-y-2 mt-4">
+                  <label className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer relative transition-all ${activeCheckoutTier === "prime_yearly" ? "border-purple-500 bg-purple-50/10" : "border-gray-100"
+                    }`}>
+                    <span className="text-[8px] uppercase font-bold rounded-full absolute -top-2 right-4 px-1.5 py-0.5 text-white bg-purple-600">Best Value</span>
+                    <div className="text-xs">
+                      <strong className="text-gray-900 block">1 year, $191.99 <span className="text-gray-400 font-normal">($15.99/mo)</span></strong>
+                      <span className="text-[10px] text-gray-400 block">One-time $100 for device (if selected)</span>
+                    </div>
+                    <input
+                      name="prime_inner"
+                      type="radio"
+                      checked={activeCheckoutTier === "prime_yearly"}
+                      onChange={() => setActiveCheckoutTier("prime_yearly")}
+                      className="w-3.5 h-3.5 accent-purple-600"
+                    />
+                  </label>
+
+                  <label className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${activeCheckoutTier === "prime_monthly" ? "border-purple-500 bg-purple-50/10" : "border-gray-100"
+                    }`}>
+                    <div className="text-xs">
+                      <strong className="text-gray-900 block">1 month, $19.99</strong>
+                      <span className="text-[10px] text-gray-400 block">One-time $100 for device (if selected)</span>
+                    </div>
+                    <input
+                      name="prime_inner"
+                      type="radio"
+                      checked={activeCheckoutTier === "prime_monthly"}
+                      onChange={() => setActiveCheckoutTier("prime_monthly")}
+                      className="w-3.5 h-3.5 accent-purple-600"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Unique Button for Prime Card without hover transform animations */}
+              <Button
+                isFullBtn
+                onClick={() => handleCheckoutClick(activeCheckoutTier === "alpha" ? "prime_monthly" : activeCheckoutTier)}
+                className="w-full rounded-xl bg-purple-600 text-white font-semibold py-2.5 text-xs tracking-wide mt-5 shadow-xs !transform-none !transition-none"
+                variant="secondary"
+              >
+                Checkout - ${primePricing.total.toFixed(2)}
+              </Button>
+            </div>
+
+          </div>
         </div>
+
+        {/* BOTTOM METRICS */}
+        <div className="pt-6 border-t border-gray-100">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <InfoCard title="Active Plan">
+              <SubHeading size="md" weight="bold">GenixDrive Premium</SubHeading>
+              <div className="mt-1.5"><Badge variant="success">Active</Badge></div>
+              <p className="mt-2 text-[11px] text-gray-400">Next Renewal: 15 March 2026</p>
+            </InfoCard>
+            <InfoCard title="Quick Actions">
+              <div className="flex gap-3 text-xs font-medium">
+                <Link to="/support" className="inline-flex items-center gap-1.5 rounded-lg ring-1 ring-black/5 bg-gray-50 px-3 py-1.5 text-gray-600 hover:bg-gray-100">
+                  <Phone className="w-3.5 h-3.5" /> Contact Support
+                </Link>
+                <a href="#" className="inline-flex items-center gap-1.5 rounded-lg ring-1 ring-black/5 bg-gray-50 px-3 py-1.5 text-gray-600 hover:bg-gray-100">
+                  <Smartphone className="w-3.5 h-3.5" /> Open App
+                </a>
+              </div>
+            </InfoCard>
+          </div>
+        </div>
+
       </div>
-      <div className="grid grid-cols-5 gap-5 ">
-        {/* section left */}
-        <div className="col-span-3 px-5 pb-5 pt-10 rounded-lg bg-white overflow-visible">
-          <div className="flex gap-5">
-            {/* CARD 1 */}
-            <div
-              id="lato-font"
-              className="bg-purple-50 flex-1 px-5 pb-5 pt-10 border-2 border-purple-200 rounded-2xl relative"
-            >
-              <span className="w-[64px] h-[64px] bg-white border-2 border-purple-200 rounded-full flex absolute -top-8 left-1/2 -translate-x-1/2 items-center justify-center shadow-sm">
-                <Smartphone size={24} className="text-purple-500" />
-              </span>
-              <div className="text-center">
-                <SubHeading className="text-center sub" weight="medium" size="lg">
-                  Option 1: Smartphone Tracking
-                </SubHeading>
-                <SubHeading className="text-center mt-3 main" weight="bold" size="xl">
-                  Use Smartphone
-                </SubHeading>
-                <div className="mt-6">
-                  <img className="block m-auto max-h-[220px] object-contain" src={img1} alt="" />
-                </div>
-                <Paragraph className="mt-4">
-                  You can start using Genix Drive right away with your
-                  smartphone to record trips and driving insights.
-                </Paragraph>
-              </div>
-              {/* checkbox */}
-              <div className="check bg-white border border-gray-200 p-3 rounded-xl mt-5 flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  name=""
-                  id="smphone"
-                  className="w-5 h-5 accent-gray-900 cursor-pointer flex-shrink-0"
-                />
-                <label htmlFor="smphone" className="cursor-pointer text-sm leading-snug">
-                  Use my smartphone as primary tracking device.
-                </label>
-              </div>
-              {/* disclaimer */}
-              <div className="mt-4 text-center text-gray-400 flex items-center gap-2 justify-center">
-                <AlertTriangle size={13} />
-                <span className="text-xs">Disclaimer: Lower accuracy (GPS based).</span>
-              </div>
+
+      {/* MODAL 1: SECURE PAYMENT DETAILS (As in ss50.PNG) */}
+      {showPaymentModal && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-5 border border-gray-50">
+            <div className="flex items-center gap-3">
+              <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <h3 className="text-base font-bold text-gray-900">Secure Payment Details</h3>
             </div>
-            {/* CARD 2 */}
-            <div
-              id="lato-font"
-              className="bg-green-25 flex-1 px-5 pb-5 pt-10 border-2 border-green-300 rounded-2xl relative"
-            >
-              <span className="w-[64px] h-[64px] bg-white border-2 border-green-300 rounded-full flex absolute -top-8 left-1/2 -translate-x-1/2 items-center justify-center shadow-sm">
-                <CarFront size={24} className="text-gray-800" />
-              </span>
-              <div className="text-center">
-                <Badge variant="warning">Recommended</Badge>
-                <SubHeading className="text-center mt-4 sub" weight="medium" size="lg">
-                  Option 2: Dedicated Device
-                </SubHeading>
-                <SubHeading className="text-center mt-3 main" weight="bold" size="xl">
-                  Dedicated Monitoring Device
-                </SubHeading>
-                <div className="mt-6">
-                  <img className="block m-auto max-h-[220px] object-contain" src={img2} alt="" />
+
+            <form onSubmit={handlePaymentSubmit} className="space-y-3">
+              <div className="relative">
+                <input type="text" required placeholder="Name" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500 pl-8" />
+                <User className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-3.5" />
+              </div>
+              <div className="relative">
+                <input type="text" required placeholder="Card number" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500 pl-8" />
+                <CreditCard className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-3.5" />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <input type="text" required placeholder="Expiration" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500" />
+                <input type="text" required placeholder="CVV" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500" />
+              </div>
+
+              {/* Price calculations dynamically adding $100 device if checked */}
+              <div className="pt-3 border-t border-gray-100 space-y-1 text-xs text-gray-500">
+                <div className="flex justify-between">
+                  <span>Subtotal ({currentPricing.label}):</span>
+                  <span>${currentPricing.subtotal.toFixed(2)}</span>
                 </div>
-                <Paragraph className="mt-4">
-                  To unlock maximum accuracy, real-time precision, and enhanced
-                  reliability, we highly recommend installing our dedicated
-                  monitoring device.
-                </Paragraph>
+                <div className="flex justify-between">
+                  <span>Device Charges (One Time):</span>
+                  <span>${currentPricing.deviceCharges.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-gray-900 font-bold pt-1 text-sm">
+                  <span>Total Payable Now:</span>
+                  <span>${currentPricing.total.toFixed(2)}</span>
+                </div>
               </div>
-              {/* key benefits */}
-              <div className="mt-5 border-t border-gray-200 pt-4">
-                <strong className="text-sm">Key Benefits:</strong>
-                <ul className="mt-2 space-y-1.5 list-disc list-inside text-sm text-gray-700">
-                  <li>Ensures more consistent data capture.</li>
-                  <li>Improved driving analysis and reporting.</li>
-                  <li>Better overall app experience and reliability.</li>
-                </ul>
+
+              <div className="space-y-2 pt-3">
+                <Button isFullBtn type="submit" className="w-full bg-purple-50 text-purple-700 font-semibold py-2.5 text-xs rounded-xl hover:bg-purple-100 transition-colors">
+                  Pay Now - ${currentPricing.total.toFixed(2)}
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setShowPaymentModal(false)}
+                  className="w-full bg-purple-50 text-purple-700 font-semibold py-2.5 text-xs rounded-xl hover:bg-purple-100 transition-colors"
+                >
+                  Go Back
+                </button>
               </div>
-              {/* checkbox */}
-              <div className="check bg-white border border-gray-200 p-3 rounded-lg mt-5 flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  name=""
-                  id="device"
-                  className="w-5 h-5 accent-gray-900 cursor-pointer rounded"
-                />
-                <label htmlFor="device" className="cursor-pointer">Order Your Device</label>
-              </div>
-            </div>
+            </form>
           </div>
         </div>
-        {/* section-right */}
-        <div className="col-span-2 p-5 rounded-lg bg-white ">
-          <div className="bg-orange-100  p-2 border border-orange-400 rounded-lg text-center">
-            <Badge variant="warning">PRIME</Badge>
-            <SubHeading
-              weight="bold"
-              size="lg"
-              className="mt-[10px] text-[14px]"
-            >
-              GenixPrime
-            </SubHeading>
-          </div>
-          {/* features list */}
-          <div className="mt-[10px] rounded-lg border border-gray-400 overflow-hidden">
-            <div className="features-head featurprime p-2 relative overflow-hidden border-b border-gray-400">
-              <strong>Features</strong>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <Badge variant="warning">PRIME</Badge>
-              </span>
+      )}
+
+      {/* MODAL 2: SETUP COMPLETED (As in ss52.PNG) */}
+      {showSuccessModal && (
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn">
+          <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl text-center space-y-5">
+            <div className="flex items-center gap-3 text-left">
+              <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+              <h3 className="text-base font-bold text-gray-900">Setup Completed</h3>
             </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Driving Score</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
-            </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Trip Monitoring</p>
-              <span className="bg-orange-100 text-xs absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                30 Days
-              </span>
-            </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">
-                Device Integration
-                <span className="block text-gray-400">
-                  Device Charges, $100
-                </span>
+
+            {/* Structured view matches ss52.PNG structure closely */}
+            <div className="flex flex-col items-center py-2 space-y-3">
+              <div className="w-20 h-36 border-4 border-gray-800 rounded-2xl relative flex items-center justify-center bg-gray-50 shadow-inner">
+                <span className="absolute top-1.5 w-8 h-2 bg-gray-800 rounded-full"></span>
+                <div className="w-7 h-7 bg-green-500 text-white rounded-full flex items-center justify-center font-bold text-sm shadow-md">✓</div>
+                <span className="absolute bottom-1 w-6 h-0.5 bg-gray-300 rounded-full"></span>
+              </div>
+              <h4 className="text-base font-bold text-gray-900">Plan Activated!</h4>
+              <p className="text-xs text-gray-500 leading-relaxed px-4">
+                Congratulations, Your GenixDrive Premium Plan is now active. <br />
+                To complete your vehicle's full setup, please download our app from your app store.
               </p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
             </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Event Planning & Monitoring</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
+
+            {/* Badges Layout matching App Stores */}
+            <div className="flex items-center justify-center gap-2 pt-1">
+              <div className="border border-gray-300 rounded px-2.5 py-1 flex items-center gap-1.5 bg-black text-white text-[9px] font-semibold">
+                <span></span> <span className="text-left leading-none">Available on <strong className="block text-[10px]">App Store</strong></span>
+              </div>
+              <div className="border border-gray-300 rounded px-2.5 py-1 flex items-center gap-1.5 bg-black text-white text-[9px] font-semibold">
+                <span>▶</span> <span className="text-left leading-none">Available on <strong className="block text-[10px]">Play Store</strong></span>
+              </div>
             </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Emergency Response</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
-            </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Real-Time Driving Alerts</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
-            </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Route History</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
-            </div>
-            <div className="features-head  p-2 relative overflow-hidden border-b border-gray-400">
-              <p className="text-sm">Driver Rewards</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
-            </div>
-            <div className="features-head  p-2 relative overflow-hidden ">
-              <p className="text-sm">Live Location</p>
-              <span className="bg-orange-100 absolute right-0 top-0 h-full w-[80px] flex items-center justify-center">
-                <BadgeCheck size={18} className="text-green-500" />
-              </span>
-            </div>
+
+            {/* LOGIN NOW Button matching screen layout properties */}
+            <button
+              onClick={handleFlowComplete}
+              className="w-full bg-[#ccff99] hover:bg-green-300 text-gray-900 font-bold py-2.5 text-xs rounded-xl shadow-xs tracking-wide transition-none"
+            >
+              COMPLETED
+            </button>
           </div>
-          {/* pricing */}
-          <div className="pricing relative mt-[20px] rounded-lg  border border-purple-700 p-3">
-            <span className="text-center text-xs rounded-full -translate-y-1/2 absolute left-1/2 -translate-x-1/2 top-0 p-2 text-white bg-purple-600">
-              Best Value
-            </span>
-            <div>
-              <strong>1 year, $191.99</strong>
-              <Paragraph>$15.99/ month + One-time $100 for device</Paragraph>
-            </div>
-            <input
-              name="price"
-              type="radio"
-              className="absolute top-1/2 -translate-y-1/2 right-5"
-            />
-          </div>
-          <div className="pricing relative mt-[10px] rounded-lg  border border-gray-400 p-3">
-            <div>
-              <strong>1 year, $191.99</strong>
-              <Paragraph>One-time $100 for device</Paragraph>
-            </div>
-            <input
-              name="price"
-              type="radio"
-              className="absolute top-1/2 -translate-y-1/2 right-5"
-            />
-          </div>
-          <Button isFullBtn className="!max-w-full w-full rounded-full bg-secondary text-white font-bold py-4 text-base tracking-wide mt-5" variant="secondary">Checkout - $19.99</Button>
         </div>
-      </div>
-      <div className="mt-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          <InfoCard title="Active Plan">
-            <SubHeading size="lg" weight="bold">
-              GenixDrive Premium
-            </SubHeading>
-            <div className="mt-2">
-              <Badge variant="success">Active</Badge>
-            </div>
-            <p className="mt-3 text-xs text-gray-500">
-              Next Renewal: 15 March 2026
-            </p>
-          </InfoCard>
-          <InfoCard title="Quick Actions">
-            <div className="flex flex-wrap gap-3">
-              <Link
-                to="/support"
-                className="inline-flex items-center gap-2 rounded-lg ring-1 ring-black/10 bg-gray-50 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-              >
-                <Phone className="w-4 h-4" />
-                Contact Support
-              </Link>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 rounded-lg ring-1 ring-black/10 bg-gray-50 px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-              >
-                <Smartphone className="w-4 h-4" />
-                Open App
-              </a>
-            </div>
-          </InfoCard>
-        </div>
-      </div>
+      )}
     </div>
   );
 };

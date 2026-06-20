@@ -78,7 +78,7 @@ const Features = () => {
             </SubHeading>
 
             <Paragraph className="featuerHerText2" size="xs">
-              Stay close to what matters most — your loved ones. With Genixdrive, you can track, share, and ensure your family’s safety in real time, no matter where life takes you.
+              Stay connected with people who matter the most, with GenixDrive, you can monitor and ensure your family’s safety with real time updates, no matter where life takes you.
             </Paragraph>
 
             <StoreActionsButtons small />
@@ -314,7 +314,7 @@ const Features = () => {
                 color="dark"
                 className="mainheading mb-[30px]"
               >
-                Smart Location Updates & Safety Insights
+                Organize meetups, receive location updates and safety insight
               </SubHeading>
               <div className="featureabout">
                 <p className="flex items-center gap-4 mb-3">

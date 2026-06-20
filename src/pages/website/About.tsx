@@ -101,12 +101,7 @@ const About = () => {
                   weight="medium"
                   className="leading-5 aboutcontainertext"
                 >
-                  At GenixDrive, our mission is simple: to make roads safer and
-                  journeys smarter. We believe every trip matters—not just for
-                  drivers, but for their families and communities. By combining
-                  telematics technology with a rewarding ecosystem, we’re building
-                  a future where safe driving is encouraged, recognized, and
-                  celebrated.
+                  At GenixDrive, our mission is to make roads safer and journeys smarter for every one. We believe every trip matters—not just for the driver, but also for the family members and friends who care about their safety. By promoting safer driving habits and keeping loved ones connected and informed, we provide greater peace of mind while someone is on the road. Through telematics technology and a rewarding ecosystem, we are building a future where safe driving is encouraged, recognized, and celebrated.
                 </Paragraph>
               </div>
             </div>

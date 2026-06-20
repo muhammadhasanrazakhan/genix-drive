@@ -105,11 +105,11 @@ const Pricing = () => {
                     <CircleCheck size={20} className="text-white" /> <span>Driving Score</span>
                   </p>
                   <p className="flex items-center gap-4">
-                    <CircleCheck size={20} className="text-white" /> <span>7-Day Trip Tracking</span>
+                    <CircleCheck size={20} className="text-white" /> <span>7 days past trip details</span>
                   </p>
                   <p className="flex items-center gap-4">
                     <CircleCheck size={20} className="text-white" />{" "}
-                    <span className="leading-tight">Basic Device Integration (one-time setup: $100)</span>
+                    <span className="leading-tight">Add connections and monitor your loved ones (one-time setup: $100)</span>
                   </p>
                 </div>
               </div>

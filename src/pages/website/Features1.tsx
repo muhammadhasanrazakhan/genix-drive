@@ -82,7 +82,7 @@ const Features1 = () => {
             </SubHeading>
 
             <Paragraph size="xs" className="featuerHerText2">
-              Your safety is our top priority. With GenixDrive, every journey is monitored in realtime and driving behavior insights, helping ensure safety for you and your loved ones wherever the road takes you.
+              Your safety is our priority. With driving score, detailed insights for each trip and geo fencing feature, GenixDrive helps you stay safe on the road, improve your driving habits, and gives your loved ones peace of mind.
             </Paragraph>
 
             <StoreActionsButtons small />
@@ -109,6 +109,7 @@ const Features1 = () => {
           {/* ......... */}
 
           <FeatureSplitCard
+            id="saftyScoring"
             title="1. Safety Comes First"
             image={kf1}
             description="On every journey, safety is the top priority. GenixDrive’s

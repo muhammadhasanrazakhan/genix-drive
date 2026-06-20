@@ -4,36 +4,48 @@ import Button from "../../components/Button";
 import SubHeading from "../../components/sharedui/SubHeading";
 import { TextField } from "../../components/sharedui/Input";
 import axios, { AxiosError } from "axios";
-import { Mail, Lock, EyeOff, Eye, RectangleEllipsis } from "lucide-react";
+import { Lock, EyeOff, Eye, RectangleEllipsis } from "lucide-react";
 import toast from "react-hot-toast";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 
 const ResetPassword = () => {
-  const [email, setEmail] = useState<string>("");
+  const location = useLocation();
+  const { identifier, type } = location.state || { identifier: "", type: "email" };
+
   const [password, setPassword] = useState<string>("");
+  const [confirmPassword, setConfirmPassword] = useState<string>("");
   const [otpCode, setOTPCode] = useState<string>("");
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
 
   const navigate = useNavigate();
 
   const handleResetPassword = async () => {
-    if (!email || !password || !otpCode) {
+    if (!password || !confirmPassword || !otpCode) {
       setError("Please enter all required fields");
       return;
     }
+
+    if (password !== confirmPassword) {
+      setError("New password and Confirm new password do not match");
+      return;
+    }
+
     try {
       setLoading(true);
       setError("");
 
+      const payload = {
+        [type === "email" ? "email" : "phone"]: identifier,
+        password,
+        otp: otpCode,
+      };
+
       const response = await axios.post(
         "https://aigenix-api-app-services.three-shelves.com/users/reset-password",
-        {
-          email,
-          password,
-          otp: otpCode,
-        },
+        payload,
         {
           headers: {
             "x-account-id": "aigenix-uat",
@@ -42,7 +54,7 @@ const ResetPassword = () => {
       );
       const data = response.data;
       if (data.success) {
-        toast.success("Password reset successfully");
+        toast.success("Password reset successfully", { position: "top-center" });
         setTimeout(() => {
           navigate("/admin/login");
         }, 2000);
@@ -53,7 +65,7 @@ const ResetPassword = () => {
       if (error.response) {
         const resData = error.response.data;
         // Server responded with error
-        setError(resData.msg || "Login failed");
+        setError(resData.msg || "Reset failed");
       } else if (error.request) {
         // No response from server
         setError("No response from server. Please try again.");
@@ -77,15 +89,8 @@ const ResetPassword = () => {
             <p className="text-gray-600 mb-6">Reset your password</p>
             <form className="space-y-4">
               <TextField
-                type="email"
-                placeholder="Email"
-                leftIcon={<Mail className="w-5 h-5" />}
-                onChange={(e) => setEmail(e.target.value)}
-                value={email}
-              />
-              <TextField
                 type={showPassword ? "text" : "password"}
-                placeholder="Password"
+                placeholder="New password"
                 leftIcon={<Lock className="w-5 h-5" />}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -96,6 +101,26 @@ const ResetPassword = () => {
                     onClick={() => setShowPassword((v) => !v)}
                   >
                     {showPassword ? (
+                      <EyeOff className="w-5 h-5" />
+                    ) : (
+                      <Eye className="w-5 h-5" />
+                    )}
+                  </button>
+                }
+              />
+              <TextField
+                type={showConfirmPassword ? "text" : "password"}
+                placeholder="Confirm new password"
+                leftIcon={<Lock className="w-5 h-5" />}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                rightIcon={
+                  <button
+                    type="button"
+                    className="text-gray-500"
+                    onClick={() => setShowConfirmPassword((v) => !v)}
+                  >
+                    {showConfirmPassword ? (
                       <EyeOff className="w-5 h-5" />
                     ) : (
                       <Eye className="w-5 h-5" />
@@ -130,22 +155,6 @@ const ResetPassword = () => {
                   Sign up
                 </Link>
               </p>
-              {/* <div className="pt-4">
-                <p className="text-center text-sm text-gray-500 mb-3">
-                  Or login with
-                </p>
-                <div className="grid grid-cols-3 gap-3">
-                  <button className="border rounded-lg py-2 text-sm">
-                    Facebook
-                  </button>
-                  <button className="border rounded-lg py-2 text-sm">
-                    Google
-                  </button>
-                  <button className="border rounded-lg py-2 text-sm">
-                    Apple
-                  </button>
-                </div>
-              </div> */}
             </form>
           </div>
           <div className="rounded-2xl overflow-hidden h-full">

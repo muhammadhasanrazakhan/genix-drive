@@ -141,9 +141,9 @@ const Features2 = () => {
 
           {/* .............. */}
           <FeatureSplitCard
-            title="4. Insights for Every Vehicle"
+            title="4. Insights for safer driving"
             image={kf4}
-            description="Safety should never depend on the type of vehicle you are using. With GenixDrive, every trip is analyzed to ensure accurate and reliable safety feedback, tailored to real driving behavior. GenixDrive helps you understand how safely you are driving by providing clear insights."
+            description="With GenixDrive, every trip is analyzed to ensure accurate and reliable safety feedback, tailored to real driving behavior. GenixDrive helps you understand how safely you are driving by providing clear insights."
             reverse
             containerBg="bg-light-green"
             textColor="text-dark"

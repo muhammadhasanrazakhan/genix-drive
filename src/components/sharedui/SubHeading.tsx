@@ -1,6 +1,6 @@
 import React from "react";
 
-type Size = "lg" | "xl" | "2xl" | "3xl" | "4xl";
+type Size = "base" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl";
 
 type Weight = "medium" | "semibold" | "bold" | "extrabold" | "black";
 
@@ -14,6 +14,8 @@ interface SubHeadingProps extends React.HTMLAttributes<HTMLHeadingElement> {
 }
 
 const sizeMap: Record<Size, string> = {
+  base: "text-sm lg:text-base",
+  md: "text-base",
   lg: "text-base lg:text-lg",
   xl: "text-lg lg:text-xl",
   "2xl": "text-xl lg:text-2xl",

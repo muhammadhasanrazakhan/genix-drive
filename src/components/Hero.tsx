@@ -124,18 +124,18 @@ const Hero = () => {
           >
             <div>
               <p className="text-[10px] label md:text-xs xl:text-sm text-light-purple mb-1">
+                Downloads
+              </p>
+              <p className="text-xl value md:text-2xl xl:text-3xl font-bold">15K+</p>
+            </div>
+            <div className="divider"></div>
+            <div>
+              <p className="text-[10px] label md:text-xs xl:text-sm text-light-purple mb-1">
                 Active Users
               </p>
               <p className="text-xl value md:text-2xl xl:text-3xl font-bold">10K+</p>
               <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
                 style={{ top: -20, right: 450, width: 28, opacity: 0.6 }} />
-            </div>
-            <div className="divider"></div>
-            <div>
-              <p className="text-[10px] label md:text-xs xl:text-sm text-light-purple mb-1">
-                Downloads
-              </p>
-              <p className="text-xl value md:text-2xl xl:text-3xl font-bold">50K+</p>
             </div>
           </motion.div>
 
@@ -143,8 +143,7 @@ const Hero = () => {
             className="text-sm lg:text-base xl:text-[18px] text-white/90 leading-relaxed font-light"
             variants={item}
           >
-            From real-time safety alerts to family location sharing and exciting
-            rewards — GenixDrive is your complete driving companion.
+            From driving insights and real-time location sharing to family safety features and exciting rewards, GenixDrive is your complete companion for safer and smarter journeys.
           </motion.p>
 
           <motion.div className="mb-[24px] md:mb-auto" variants={item}>
