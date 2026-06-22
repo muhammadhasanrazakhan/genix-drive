@@ -141,7 +141,7 @@ const Dashboard = () => {
 
         <div className="mt-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <InfoCard title="Active Plan">
+            <InfoCard title="Activate Plan">
               <SubHeading size="lg" weight="bold">
                 GenixDrive Premium
               </SubHeading>
