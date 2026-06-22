@@ -63,14 +63,11 @@ const Order = () => {
       });
     };
 
-    const billingCycle = tier === "prime_yearly" ? "yearly" : "monthly";
     const planLabel = tier === "alpha" ? "Basic (GenixAlpha)" : tier === "prime_yearly" ? "Yearly (GenixPrime)" : "Monthly (GenixPrime)";
     return `Your ${planLabel} plan starts on ${formatDate(startDate)} and ends on ${formatDate(endDate)}.`;
   };
 
   // Live total for the specified cards
-  const alphaPricing = getTierPricingDetails("alpha");
-  const primePricing = getTierPricingDetails(activeCheckoutTier);
   const currentPricing = getTierPricingDetails(activeCheckoutTier);
 
   // Trigger Payment Modal
