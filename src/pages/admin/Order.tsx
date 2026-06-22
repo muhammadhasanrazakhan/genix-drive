@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import img1 from "../../assets/admin/1.png";
 import img2 from "../../assets/admin/2.png";
+import logo2 from "../../assets/logo2.png";
 import Paragraph from "../../components/sharedui/Paragraph";
 import Button from "../../components/Button";
 
@@ -41,6 +42,30 @@ const Order = () => {
     const total = subtotal + deviceCharges;
 
     return { subtotal, deviceCharges, total, label };
+  };
+
+  // Helper to format dates dynamically for plan description
+  const getSubscriptionPeriod = (tier: "alpha" | "prime_monthly" | "prime_yearly") => {
+    const startDate = new Date();
+    const endDate = new Date();
+
+    if (tier === "prime_yearly") {
+      endDate.setFullYear(startDate.getFullYear() + 1);
+    } else {
+      endDate.setMonth(startDate.getMonth() + 1);
+    }
+
+    const formatDate = (date: Date) => {
+      return date.toLocaleDateString("en-US", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    };
+
+    const billingCycle = tier === "prime_yearly" ? "yearly" : "monthly";
+    const planLabel = tier === "alpha" ? "Basic (GenixAlpha)" : tier === "prime_yearly" ? "Yearly (GenixPrime)" : "Monthly (GenixPrime)";
+    return `Your ${planLabel} plan starts on ${formatDate(startDate)} and ends on ${formatDate(endDate)}.`;
   };
 
   // Live total for the specified cards
@@ -97,7 +122,7 @@ const Order = () => {
       </div>
 
       {/* LOWER CONTENT SECTION (Increased Left & Right Padding) */}
-      <div className="px-2 md:px-12 space-y-10">
+      <div className="px-2 md:px-2 space-y-10">
 
         {/* ROW 1: DEVICE SELECTION */}
         <div className="space-y-4">
@@ -120,14 +145,14 @@ const Order = () => {
               <div className="text-center flex-1">
                 <SubHeading weight="medium" className="text-gray-400" size="base">Option 1: Smartphone Tracking</SubHeading>
                 <SubHeading className="mt-1 text-gray-900" weight="bold" size="md">Use Smartphone</SubHeading>
-                <div className="my-3 h-32 flex items-center justify-center">
+                <div className="my-3 h-52 flex items-center justify-center">
                   <img className="max-h-full object-contain" src={img1} alt="Smartphone option" />
                 </div>
-                <Paragraph className="text-xs text-gray-500 px-2 leading-relaxed">
+                <Paragraph className="text-xs text-gray-500 px-2 md:px-8 leading-relaxed">
                   You can start using Genix Drive right away with your smartphone to record trips and driving insights.
                 </Paragraph>
               </div>
-              <div className="mt-4">
+              <div className="mt-4 md:mx-8">
                 <div className="bg-white border border-gray-200 p-2.5 rounded-lg flex items-center gap-2.5 shadow-sm">
                   <input
                     type="checkbox"
@@ -156,14 +181,14 @@ const Order = () => {
               <div className="text-center flex-1">
                 <SubHeading weight="medium" size="base" className="text-gray-400">Option 2: Dedicated Device</SubHeading>
                 <SubHeading className="mt-1 text-gray-900" weight="bold" size="md">Dedicated Monitoring Device</SubHeading>
-                <div className="my-3 h-32 flex items-center justify-center">
+                <div className="my-6 h-42 flex items-center justify-center">
                   <img className="max-h-full object-contain" src={img2} alt="OBD device option" />
                 </div>
-                <Paragraph className="text-xs text-gray-500 px-2 leading-relaxed">
+                <Paragraph className="text-xs text-gray-500 px-2 md:px-8 leading-relaxed">
                   To unlock maximum accuracy, real-time precision, and enhanced reliability, we highly recommend our dedicated monitoring hardware.
                 </Paragraph>
               </div>
-              <div className="mt-4">
+              <div className="mt-4 md:mx-8">
                 <div className="bg-white border border-gray-200 p-2.5 rounded-lg flex items-center gap-2.5 shadow-sm">
                   <input
                     type="checkbox"
@@ -178,7 +203,7 @@ const Order = () => {
                 </div>
                 <div className="mt-2 flex items-center gap-1.5 justify-center text-gray-400">
                   <AlertCircle size={12} className="text-purple-500" />
-                  <span className="text-[11px] font-medium text-purple-700">One-time $100 will be charged for the device.</span>
+                  <span className="text-[11px] font-medium text-purple-700">Device Chargers : $100</span>
                 </div>
               </div>
             </div>
@@ -261,16 +286,6 @@ const Order = () => {
                   </div>
                 </div>
               </div>
-
-              {/* Unique Button for Alpha Card without hover transform animations */}
-              <Button
-                isFullBtn
-                onClick={() => handleCheckoutClick("alpha")}
-                className="w-full rounded-xl bg-gray-900 text-white font-semibold py-2.5 text-xs tracking-wide mt-5 !transform-none !transition-none"
-                variant="secondary"
-              >
-                Checkout - ${alphaPricing.total.toFixed(2)}
-              </Button>
             </div>
 
             {/* CARD 2: GENIX PRIME */}
@@ -348,18 +363,65 @@ const Order = () => {
                   </label>
                 </div>
               </div>
-
-              {/* Unique Button for Prime Card without hover transform animations */}
-              <Button
-                isFullBtn
-                onClick={() => handleCheckoutClick(activeCheckoutTier === "alpha" ? "prime_monthly" : activeCheckoutTier)}
-                className="w-full rounded-xl bg-purple-600 text-white font-semibold py-2.5 text-xs tracking-wide mt-5 shadow-xs !transform-none !transition-none"
-                variant="secondary"
-              >
-                Checkout - ${primePricing.total.toFixed(2)}
-              </Button>
             </div>
 
+          </div>
+        </div>
+
+        {/* CENTRALIZED CHECKOUT CARD */}
+        <div className="flex justify-center pt-2">
+          <div className="w-full max-w-md bg-white border border-gray-200 rounded-2xl shadow-lg overflow-hidden">
+            {/* Header */}
+            <div className="p-6 border-b border-gray-100 flex flex-col items-center text-center space-y-2 bg-gray-50/50">
+              <div className="flex items-center gap-2">
+                <img src={logo2} alt="Genix Drive" className="h-8 object-contain" />
+              </div>
+              {/* <span className="text-xs font-semibold text-purple-600 tracking-wider uppercase">Your Order / Su pedido</span> */}
+            </div>
+
+            {/* Body */}
+            <div className="p-6 space-y-6">
+              {/* Large Amount & Plan Details */}
+              <div className="text-center space-y-1">
+                <div className="text-4xl font-extrabold text-gray-900">
+                  ${currentPricing.total.toFixed(2)}
+                </div>
+                <div className="text-sm font-bold text-gray-800 uppercase tracking-wide">
+                  {currentPricing.label}
+                </div>
+                <p className="text-xs text-gray-500 leading-relaxed px-4 md:px-8">
+                  {getSubscriptionPeriod(activeCheckoutTier)}
+                </p>
+              </div>
+
+              {/* Pricing breakdown box */}
+              <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 space-y-2 text-xs">
+                <div className="flex justify-between items-center text-gray-600">
+                  <span>Plan Charges ({activeCheckoutTier === "prime_yearly" ? "Yearly" : "Monthly"})</span>
+                  <span className="font-semibold text-gray-900">${currentPricing.subtotal.toFixed(2)}</span>
+                </div>
+                {selectedDevice === "device" && (
+                  <div className="flex justify-between items-center text-gray-600">
+                    <span>Device Charges (One-time Hardware)</span>
+                    <span className="font-semibold text-gray-900">${currentPricing.deviceCharges.toFixed(2)}</span>
+                  </div>
+                )}
+                <div className="border-t border-gray-200 pt-2 flex justify-between items-center text-sm font-bold text-gray-900">
+                  <span>Total Price</span>
+                  <span>${currentPricing.total.toFixed(2)}</span>
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <Button
+                isFullBtn
+                onClick={() => handleCheckoutClick(activeCheckoutTier)}
+                className="w-full rounded-xl bg-purple-600 text-white font-semibold py-3 text-xs tracking-wide shadow-md hover:bg-purple-700 transition-colors"
+                variant="secondary"
+              >
+                Continue to payment →
+              </Button>
+            </div>
           </div>
         </div>
 
