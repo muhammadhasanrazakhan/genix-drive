@@ -40,10 +40,10 @@ const Dashboard = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <InfoCard title="Vehicle Status">
               <div className="flex items-center gap-3">
-                <Badge variant="success">Connected</Badge>
+                <Badge variant="success">Active</Badge>
               </div>
               <p className="mt-3 text-xs text-gray-500">
-                Next Renewal: 15 March 2026
+                ***************
               </p>
             </InfoCard>
 
@@ -52,10 +52,10 @@ const Dashboard = () => {
               right={<MapPin className="w-5 h-5 text-gray-400" />}
             >
               <p className="font-medium text-gray-900">
-                Karachi Distribution Center
+                *****************
               </p>
               <p className="mt-1 text-xs text-gray-500">
-                Last update 5 mins ago
+                ***********
               </p>
             </InfoCard>
 
@@ -69,7 +69,7 @@ const Dashboard = () => {
                   />
                 </span>
                 <p className="font-medium tracking-wider">
-                  **** **** **** 4242
+                  **** **** **** ****
                 </p>
               </div>
             </InfoCard>
@@ -88,54 +88,63 @@ const Dashboard = () => {
               [
                 <span key="s1">Payment Confirmed</span>,
                 <span key="d1" className="text-gray-700">
-                  28 Oct • 02:17 PM
+                  ************
                 </span>,
                 <span key="st1">
-                  <Badge variant="success">Completed</Badge>
+                  <Badge variant="warning">Pending</Badge>
                 </span>,
               ],
               [
-                <span key="s2">Processing / Packaging</span>,
+                <span key="s2">Delivery & installation time confirmed</span>,
                 <span key="d2" className="text-gray-700">
-                  29 Oct • 10:10 AM
+                  ************
                 </span>,
                 <span key="st2">
-                  <Badge variant="success">Completed</Badge>
+                  <Badge variant="warning">Pending</Badge>
                 </span>,
               ],
               [
-                <span key="s3">Shipped</span>,
+                <span key="s3">Dispatched</span>,
                 <span key="d3" className="text-gray-700">
-                  30 Oct • 08:35 PM
+                  ************
                 </span>,
                 <span key="st3">
-                  <Badge variant="success">Completed</Badge>
+                  <Badge variant="warning">Pending</Badge>
+                </span>,
+              ],
+              [
+                <span key="s4">Delivered and installed</span>,
+                <span key="d4" className="text-gray-700">
+                  ************
+                </span>,
+                <span key="st4">
+                  <Badge variant="warning">Pending</Badge>
                 </span>,
               ],
             ]}
-            footer={
-              <div className="flex flex-wrap gap-3">
-                <Button
-                  onClick={() => {
-                    setIsModal(true);
-                    setStep(1);
-                  }}
-                  className="!w-full"
-                  variant="secondary"
-                  size="md"
-                >
-                  Schedule Installation Now
-                </Button>
-                <Button
-                  className="!w-full"
-                  disabled
-                  variant="secondary"
-                  size="md"
-                >
-                  View Order Details
-                </Button>
-              </div>
-            }
+          // footer={
+          //   <div className="flex flex-wrap gap-3">
+          //     <Button
+          //       onClick={() => {
+          //         setIsModal(true);
+          //         setStep(1);
+          //       }}
+          //       className="!w-full"
+          //       variant="secondary"
+          //       size="md"
+          //     >
+          //       Schedule Installation Now
+          //     </Button>
+          //     <Button
+          //       className="!w-full"
+          //       disabled
+          //       variant="secondary"
+          //       size="md"
+          //     >
+          //       View Order Details
+          //     </Button>
+          //   </div>
+          // }
           />
         </div>
 
@@ -149,7 +158,7 @@ const Dashboard = () => {
                 <Badge variant="success">Active</Badge>
               </div>
               <p className="mt-3 text-xs text-gray-500">
-                Next Renewal: 15 March 2026
+                **************
               </p>
             </InfoCard>
             <InfoCard title="Quick Actions">

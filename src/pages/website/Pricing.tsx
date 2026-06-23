@@ -109,7 +109,7 @@ const Pricing = () => {
                   </p>
                   <p className="flex items-center gap-4">
                     <CircleCheck size={20} className="text-white" />{" "}
-                    <span className="leading-tight">Add connections and monitor your loved ones (one-time setup: $100)</span>
+                    <span className="leading-tight">Add connections and monitor your loved ones</span>
                   </p>
                 </div>
               </div>

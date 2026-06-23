@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import InfoCard from "../../components/sharedui/InfoCard";
 import SubHeading from "../../components/sharedui/SubHeading";
@@ -14,29 +14,49 @@ import {
   XCircle,
   User,
   CreditCard,
+  X,
 } from "lucide-react";
 import img1 from "../../assets/admin/1.png";
 import img2 from "../../assets/admin/2.png";
+import img4 from "../../assets/admin/4.png";
+import img3 from "../../assets/admin/3.png";
 import logo2 from "../../assets/logo2.png";
 import Paragraph from "../../components/sharedui/Paragraph";
 import Button from "../../components/Button";
+import DateTimeStep from "../../components/admin/DateTimeStep";
 
 const Order = () => {
   const navigate = useNavigate();
 
   // States
-  const [selectedDevice, setSelectedDevice] = useState<"smartphone" | "device">("device");
+  const [selectedDevice, setSelectedDevice] = useState<"smartphone" | "device" | null>(null);
   const [showPaymentModal, setShowPaymentModal] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
-  const [activeCheckoutTier, setActiveCheckoutTier] = useState<"alpha" | "prime_monthly" | "prime_yearly">("prime_monthly");
+  const [activeCheckoutTier, setActiveCheckoutTier] = useState<"alpha" | "prime_monthly" | "prime_yearly" | null>(null);
+  const [showScheduleModal, setShowScheduleModal] = useState<boolean>(false);
+  const [scheduleStep, setScheduleStep] = useState<number>(1);
+  const [isFromSchedule, setIsFromSchedule] = useState<boolean>(false);
+
+  // Auto-close schedule modal and redirect
+  useEffect(() => {
+    if (showScheduleModal && scheduleStep === 3) {
+      const timer = setTimeout(() => {
+        setShowScheduleModal(false);
+        navigate("/admin/dashboard");
+      }, 3000);
+
+      return () => clearTimeout(timer); // cleanup
+    }
+  }, [scheduleStep, showScheduleModal, navigate]);
 
   // Dynamic pricing calculation helper (Adds $100 if hardware device option is selected)
-  const getTierPricingDetails = (tier: "alpha" | "prime_monthly" | "prime_yearly") => {
+  const getTierPricingDetails = (tier: "alpha" | "prime_monthly" | "prime_yearly" | null) => {
     let subtotal = 0;
     let label = "";
     if (tier === "alpha") { subtotal = 0.00; label = "GenixAlpha"; }
-    if (tier === "prime_monthly") { subtotal = 19.99; label = "GenixPrime (Monthly)"; }
-    if (tier === "prime_yearly") { subtotal = 191.99; label = "GenixPrime (Yearly)"; }
+    else if (tier === "prime_monthly") { subtotal = 19.99; label = "GenixPrime (Monthly)"; }
+    else if (tier === "prime_yearly") { subtotal = 191.99; label = "GenixPrime (Yearly)"; }
+    else { subtotal = 0.00; label = "No Plan Selected"; }
 
     const deviceCharges = selectedDevice === "device" ? 100 : 0;
     const total = subtotal + deviceCharges;
@@ -45,7 +65,10 @@ const Order = () => {
   };
 
   // Helper to format dates dynamically for plan description
-  const getSubscriptionPeriod = (tier: "alpha" | "prime_monthly" | "prime_yearly") => {
+  const getSubscriptionPeriod = (tier: "alpha" | "prime_monthly" | "prime_yearly" | null) => {
+    if (!tier) {
+      return "No plan selected. You can proceed with device activation.";
+    }
     const startDate = new Date();
     const endDate = new Date();
 
@@ -70,23 +93,46 @@ const Order = () => {
   // Live total for the specified cards
   const currentPricing = getTierPricingDetails(activeCheckoutTier);
 
-  // Trigger Payment Modal
-  const handleCheckoutClick = (tier: "alpha" | "prime_monthly" | "prime_yearly") => {
-    setActiveCheckoutTier(tier);
-    setShowPaymentModal(true);
+  // Trigger Payment Modal or direct activation or installation
+  const handleCheckoutClick = () => {
+    if (!selectedDevice) return;
+    if (selectedDevice === "smartphone") {
+      setIsFromSchedule(false);
+      if (activeCheckoutTier === null || activeCheckoutTier === "alpha") {
+        setShowSuccessModal(true);
+      } else {
+        setShowPaymentModal(true);
+      }
+    } else if (selectedDevice === "device") {
+      setIsFromSchedule(false);
+      setShowScheduleModal(true);
+      setScheduleStep(1);
+    }
   };
 
   // Trigger Success Screen
   const handlePaymentSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setShowPaymentModal(false);
-    setShowSuccessModal(true);
+    if (isFromSchedule) {
+      setShowScheduleModal(true);
+      setScheduleStep(3);
+    } else {
+      setShowSuccessModal(true);
+    }
   };
 
   // Close flow and navigate to Dashboard
   const handleFlowComplete = () => {
     setShowSuccessModal(false);
     navigate("/admin/dashboard");
+  };
+
+  const getButtonText = () => {
+    if (selectedDevice === "smartphone" && (activeCheckoutTier === null || activeCheckoutTier === "alpha")) {
+      return "Activate Plan";
+    }
+    return "Continue to payment →";
   };
 
   return (
@@ -134,8 +180,11 @@ const Order = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
             {/* SMARTPHONE */}
-            <div className={`flex flex-col justify-between p-5 border-2 rounded-xl relative pt-10 transition-all ${selectedDevice === "smartphone" ? "bg-purple-50/30 border-purple-500" : "bg-white border-gray-100"
-              }`}>
+            <div
+              onClick={() => setSelectedDevice(selectedDevice === "smartphone" ? null : "smartphone")}
+              className={`flex flex-col justify-between p-5 border-2 rounded-xl relative pt-10 cursor-pointer transition-all ${selectedDevice === "smartphone" ? "bg-purple-50/30 border-purple-500" : "bg-white border-gray-100"
+                }`}
+            >
               <span className="w-10 h-10 bg-white border border-gray-100 rounded-full flex absolute -top-5 left-[45%] items-center justify-center shadow-sm">
                 <Smartphone size={18} className="text-purple-600" />
               </span>
@@ -155,12 +204,12 @@ const Order = () => {
                     type="checkbox"
                     id="smphone"
                     checked={selectedDevice === "smartphone"}
-                    onChange={() => setSelectedDevice("smartphone")}
+                    readOnly
                     className="w-4 h-4 accent-purple-600 cursor-pointer shrink-0"
                   />
-                  <label htmlFor="smphone" className="cursor-pointer text-xs font-semibold text-gray-800">
+                  <span className="text-xs font-semibold text-gray-800">
                     Use my smartphone as primary tracking device.
-                  </label>
+                  </span>
                 </div>
                 <div className="mt-2 flex items-center gap-1.5 justify-center text-gray-400">
                   <AlertTriangle size={12} className="text-amber-500" />
@@ -170,8 +219,11 @@ const Order = () => {
             </div>
 
             {/* HARDWARE DEVICE */}
-            <div className={`flex flex-col justify-between p-5 border-2 rounded-xl relative pt-10 transition-all ${selectedDevice === "device" ? "bg-green-50/20 border-green-500" : "bg-white border-gray-100"
-              }`}>
+            <div
+              onClick={() => setSelectedDevice(selectedDevice === "device" ? null : "device")}
+              className={`flex flex-col justify-between p-5 border-2 rounded-xl relative pt-10 cursor-pointer transition-all ${selectedDevice === "device" ? "bg-green-50/20 border-green-500" : "bg-white border-gray-100"
+                }`}
+            >
               <span className="w-10 h-10 bg-white border border-gray-100 rounded-full flex absolute -top-5 left-[45%] items-center justify-center shadow-sm">
                 <CarFront size={18} className="text-green-600" />
               </span>
@@ -191,16 +243,16 @@ const Order = () => {
                     type="checkbox"
                     id="device"
                     checked={selectedDevice === "device"}
-                    onChange={() => setSelectedDevice("device")}
+                    readOnly
                     className="w-4 h-4 accent-green-600 cursor-pointer shrink-0"
                   />
-                  <label htmlFor="device" className="cursor-pointer text-xs font-semibold text-gray-800">
+                  <span className="text-xs font-semibold text-gray-800">
                     Order Your Device
-                  </label>
+                  </span>
                 </div>
                 <div className="mt-2 flex items-center gap-1.5 justify-center text-gray-400">
                   <AlertCircle size={12} className="text-purple-500" />
-                  <span className="text-[11px] font-medium text-purple-700">Device Chargers : $100</span>
+                  <span className="text-[11px] font-medium text-purple-700">Device Charges : $100</span>
                 </div>
               </div>
             </div>
@@ -233,29 +285,28 @@ const Order = () => {
                   <div className="p-2.5 bg-gray-50 font-bold border-b border-gray-100 flex justify-between">
                     <span>Features</span>
                     <Badge variant="outline" className="text-[9px] px-1 py-0">Basic</Badge>
-                    {/* <span className="text-[10px] text-gray-400">ALPHA</span> */}
                   </div>
                   <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
-                    <span className="text-gray-600">Driving Score</span>
+                    <span className="text-gray-700 font-medium">Driving Score</span>
                     <BadgeCheck size={16} className="text-green-500" />
                   </div>
                   <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
-                    <span className="text-gray-600">Trip Monitoring</span>
+                    <span className="text-gray-700 font-medium">Trip Monitoring</span>
                     <span className="text-[10px] font-bold bg-gray-100 px-1.5 py-0.5 rounded text-gray-600">7 Days</span>
                   </div>
                   {[
                     { name: "Device Integration", sub: "Device Charges, $100" },
                   ].map((feat) => (
-                    <div key={feat.name} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center">
+                    <div key={feat.name} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center text">
                       <div>
-                        <span className="text-gray-700 font-medium block">{feat.name}</span>
+                        <span className="text-gray-400 font-medium block">{feat.name}</span>
                         {feat.sub && <span className="text-[10px] text-gray-400 block">{feat.sub}</span>}
                       </div>
-                      <BadgeCheck size={16} className="text-green-500" />
+                      <XCircle size={16} className="text-red-400" />
                     </div>
                   ))}
                   {["Event Planning & Monitoring", "Emergency Response", "Real-Time Driving Alerts", "Route History", "Driver Rewards", "Live Location"].map((feat) => (
-                    <div key={feat} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center text-gray-300">
+                    <div key={feat} className="p-2.5 border-b border-gray-100 last:border-none flex justify-between items-center text-gray-400">
                       <span>{feat}</span>
                       <XCircle size={16} className="text-red-400" />
                     </div>
@@ -264,7 +315,7 @@ const Order = () => {
 
                 {/* Selectable Alpha Pricing Div */}
                 <div
-                  onClick={() => setActiveCheckoutTier("alpha")}
+                  onClick={() => setActiveCheckoutTier(activeCheckoutTier === "alpha" ? null : "alpha")}
                   className={`mt-4 p-3 rounded-xl border cursor-pointer transition-all select-none ${activeCheckoutTier === "alpha" ? "border-gray-900 bg-gray-50" : "border-gray-200 bg-white hover:bg-gray-50/50"
                     }`}
                 >
@@ -277,7 +328,7 @@ const Order = () => {
                       type="radio"
                       name="plan_selection_main"
                       checked={activeCheckoutTier === "alpha"}
-                      onChange={() => setActiveCheckoutTier("alpha")}
+                      readOnly
                       className="w-3.5 h-3.5 accent-gray-900"
                     />
                   </div>
@@ -286,7 +337,7 @@ const Order = () => {
             </div>
 
             {/* CARD 2: GENIX PRIME */}
-            <div className={`p-5 rounded-2xl bg-white border-2 shadow-sm flex flex-col h-full justify-between transition-all ${activeCheckoutTier !== "alpha" ? "border-purple-600 shadow-xs" : "border-gray-200"
+            <div className={`p-5 rounded-2xl bg-white border-2 shadow-sm flex flex-col h-full justify-between transition-all ${(activeCheckoutTier === "prime_monthly" || activeCheckoutTier === "prime_yearly") ? "border-purple-600 shadow-xs" : "border-gray-200"
               }`}>
               <div>
                 <div className="bg-orange-50 p-2.5 border border-orange-200 rounded-xl text-center">
@@ -300,11 +351,11 @@ const Order = () => {
                     <Badge variant="warning" className="text-[9px] px-1 py-0">PRIME</Badge>
                   </div>
                   <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
-                    <span className="text-gray-600">Driving Score</span>
+                    <span className="text-gray-700 font-medium">Driving Score</span>
                     <BadgeCheck size={16} className="text-green-500" />
                   </div>
                   <div className="p-2.5 border-b border-gray-100 flex justify-between items-center">
-                    <span className="text-gray-600">Trip Monitoring</span>
+                    <span className="text-gray-700 font-medium">Trip Monitoring</span>
                     <span className="text-[10px] font-bold bg-orange-100 px-1.5 py-0.5 rounded text-orange-800">30 Days</span>
                   </div>
                   {[
@@ -328,8 +379,11 @@ const Order = () => {
 
                 {/* Premium Inner Selectors */}
                 <div className="space-y-2 mt-4">
-                  <label className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer relative transition-all ${activeCheckoutTier === "prime_yearly" ? "border-purple-500 bg-purple-50/10" : "border-gray-100"
-                    }`}>
+                  <div
+                    onClick={() => setActiveCheckoutTier(activeCheckoutTier === "prime_yearly" ? null : "prime_yearly")}
+                    className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer relative transition-all ${activeCheckoutTier === "prime_yearly" ? "border-purple-500 bg-purple-50/10" : "border-gray-100"
+                      }`}
+                  >
                     <span className="text-[8px] uppercase font-bold rounded-full absolute -top-2 right-4 px-1.5 py-0.5 text-white bg-purple-600">Best Value</span>
                     <div className="text-xs">
                       <strong className="text-gray-900 block">1 year, $191.99 <span className="text-gray-400 font-normal">($15.99/mo)</span></strong>
@@ -339,13 +393,16 @@ const Order = () => {
                       name="prime_inner"
                       type="radio"
                       checked={activeCheckoutTier === "prime_yearly"}
-                      onChange={() => setActiveCheckoutTier("prime_yearly")}
+                      readOnly
                       className="w-3.5 h-3.5 accent-purple-600"
                     />
-                  </label>
+                  </div>
 
-                  <label className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${activeCheckoutTier === "prime_monthly" ? "border-purple-500 bg-purple-50/10" : "border-gray-100"
-                    }`}>
+                  <div
+                    onClick={() => setActiveCheckoutTier(activeCheckoutTier === "prime_monthly" ? null : "prime_monthly")}
+                    className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${activeCheckoutTier === "prime_monthly" ? "border-purple-500 bg-purple-50/10" : "border-gray-100"
+                      }`}
+                  >
                     <div className="text-xs">
                       <strong className="text-gray-900 block">1 month, $19.99</strong>
                       <span className="text-[10px] text-gray-400 block">One-time $100 for device (if selected)</span>
@@ -354,10 +411,10 @@ const Order = () => {
                       name="prime_inner"
                       type="radio"
                       checked={activeCheckoutTier === "prime_monthly"}
-                      onChange={() => setActiveCheckoutTier("prime_monthly")}
+                      readOnly
                       className="w-3.5 h-3.5 accent-purple-600"
                     />
-                  </label>
+                  </div>
                 </div>
               </div>
             </div>
@@ -373,7 +430,6 @@ const Order = () => {
               <div className="flex items-center gap-2">
                 <img src={logo2} alt="Genix Drive" className="h-8 object-contain" />
               </div>
-              {/* <span className="text-xs font-semibold text-purple-600 tracking-wider uppercase">Your Order / Su pedido</span> */}
             </div>
 
             {/* Body */}
@@ -394,7 +450,7 @@ const Order = () => {
               {/* Pricing breakdown box */}
               <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 space-y-2 text-xs">
                 <div className="flex justify-between items-center text-gray-600">
-                  <span>Plan Charges ({activeCheckoutTier === "prime_yearly" ? "Yearly" : "Monthly"})</span>
+                  <span>Plan Charges ({activeCheckoutTier === "prime_yearly" ? "Yearly" : activeCheckoutTier === "prime_monthly" ? "Monthly" : "No Plan"})</span>
                   <span className="font-semibold text-gray-900">${currentPricing.subtotal.toFixed(2)}</span>
                 </div>
                 {selectedDevice === "device" && (
@@ -412,11 +468,15 @@ const Order = () => {
               {/* Action Button */}
               <Button
                 isFullBtn
-                onClick={() => handleCheckoutClick(activeCheckoutTier)}
-                className="w-full rounded-xl bg-purple-600 text-white font-semibold py-3 text-xs tracking-wide shadow-md hover:bg-purple-700 transition-colors"
+                disabled={!selectedDevice}
+                onClick={handleCheckoutClick}
+                className={`w-full rounded-xl font-semibold py-3 text-xs tracking-wide shadow-md transition-colors ${!selectedDevice
+                  ? "bg-gray-300 text-gray-500 cursor-not-allowed shadow-none"
+                  : "bg-purple-600 text-white hover:bg-purple-700"
+                  }`}
                 variant="secondary"
               >
-                Continue to payment →
+                {getButtonText()}
               </Button>
             </div>
           </div>
@@ -428,7 +488,7 @@ const Order = () => {
             <InfoCard title="Active Plan">
               <SubHeading size="md" weight="bold">GenixDrive Premium</SubHeading>
               <div className="mt-1.5"><Badge variant="success">Active</Badge></div>
-              <p className="mt-2 text-[11px] text-gray-400">Next Renewal: 15 March 2026</p>
+              <p className="mt-2 text-[11px] text-gray-400">***********</p>
             </InfoCard>
             <InfoCard title="Quick Actions">
               <div className="flex gap-3 text-xs font-medium">
@@ -447,10 +507,22 @@ const Order = () => {
 
       {/* MODAL 1: SECURE PAYMENT DETAILS (As in ss50.PNG) */}
       {showPaymentModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-5 border border-gray-50">
+        <div
+          onClick={() => {
+            setShowPaymentModal(false);
+            if (isFromSchedule) {
+              setShowScheduleModal(true);
+              setScheduleStep(2);
+            }
+          }}
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl space-y-5 border border-gray-50"
+          >
             <div className="flex items-center gap-3">
-              <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+              {/* <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">2</span> */}
               <h3 className="text-base font-bold text-gray-900">Secure Payment Details</h3>
             </div>
 
@@ -490,7 +562,13 @@ const Order = () => {
                 </Button>
                 <button
                   type="button"
-                  onClick={() => setShowPaymentModal(false)}
+                  onClick={() => {
+                    setShowPaymentModal(false);
+                    if (isFromSchedule) {
+                      setShowScheduleModal(true);
+                      setScheduleStep(2);
+                    }
+                  }}
                   className="w-full bg-purple-50 text-purple-700 font-semibold py-2.5 text-xs rounded-xl hover:bg-purple-100 transition-colors"
                 >
                   Go Back
@@ -503,10 +581,16 @@ const Order = () => {
 
       {/* MODAL 2: SETUP COMPLETED (As in ss52.PNG) */}
       {showSuccessModal && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl text-center space-y-5">
+        <div
+          onClick={() => setShowSuccessModal(false)}
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-white rounded-2xl p-6 w-full max-w-sm shadow-2xl text-center space-y-5"
+          >
             <div className="flex items-center gap-3 text-left">
-              <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+              {/* <span className="w-8 h-8 rounded-full bg-purple-600 text-white text-xs font-bold flex items-center justify-center">3</span> */}
               <h3 className="text-base font-bold text-gray-900">Setup Completed</h3>
             </div>
 
@@ -526,10 +610,10 @@ const Order = () => {
 
             {/* Badges Layout matching App Stores */}
             <div className="flex items-center justify-center gap-2 pt-1">
-              <div className="border border-gray-300 rounded px-2.5 py-1 flex items-center gap-1.5 bg-black text-white text-[9px] font-semibold">
+              <div className="w-30 h-10 border border-gray-300 rounded px-2.5 py-1 flex items-center gap-1.5 bg-gray-600 text-white text-[9px] font-semibold text-center justify-center">
                 <span></span> <span className="text-left leading-none">Available on <strong className="block text-[10px]">App Store</strong></span>
               </div>
-              <div className="border border-gray-300 rounded px-2.5 py-1 flex items-center gap-1.5 bg-black text-white text-[9px] font-semibold">
+              <div className="w-30 h-10 border border-gray-300 rounded px-2.5 py-1 flex items-center gap-1.5 bg-gray-600 text-white text-[9px] font-semibold text-center justify-center">
                 <span>▶</span> <span className="text-left leading-none">Available on <strong className="block text-[10px]">Play Store</strong></span>
               </div>
             </div>
@@ -542,6 +626,224 @@ const Order = () => {
               COMPLETED
             </button>
           </div>
+        </div>
+      )}
+
+      {/* MODAL 3: SCHEDULE INSTALLATION */}
+      {showScheduleModal && (
+        <div
+          onClick={() => setShowScheduleModal(false)}
+          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn"
+        >
+          {/* step 1 */}
+          {scheduleStep === 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white p-5 w-full max-w-lg md:max-w-2xl border border-gray-400 rounded-lg relative"
+            >
+              {/* Cancel Button */}
+              <button
+                onClick={() => setShowScheduleModal(false)}
+                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <SubHeading
+                className="text-center lato-font mb-[20px] text-[24px]"
+                weight="bold"
+              >
+                Schedule Installation
+              </SubHeading>
+              <div className="flex items-center justify-center gap-5 mb-[20px]">
+                <span className="w-[30px] h-[30px] light-purple-color flex items-center justify-center text-white rounded-full">
+                  1
+                </span>
+                <SubHeading
+                  weight="bold"
+                  className="lato-font text-[16px]"
+                  size="lg"
+                >
+                  Customer Information
+                </SubHeading>
+              </div>
+              {/* form1 */}
+              <div>
+                <div className="flex gap-5">
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="first_name" className="text-xs text-gray-500 block px-1">First Name</label>
+                    <input
+                      id="first_name"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="last_name" className="text-xs text-gray-500 block px-1">Last Name</label>
+                    <input
+                      id="last_name"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-5 mt-5">
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="email" className="text-xs text-gray-500 block px-1">Email</label>
+                    <input
+                      id="email"
+                      type="text"
+                      placeholder="Provide valid email address for updates"
+                      className="admininput w-full"
+                    />
+                  </div>
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="phone" className="text-xs text-gray-500 block px-1">Phone Number</label>
+                    <input
+                      id="phone"
+                      type="text"
+                      placeholder="We will contact you on this number to confirm the installation if required"
+                      className="admininput w-full"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-5 mt-5">
+                  <div className="border rounded-lg flex-1 border-gray-400 relative form-area">
+                    <label htmlFor="address" className="text-xs text-gray-500 block px-1">Address</label>
+                    <input
+                      id="address"
+                      type="text"
+                      placeholder="Provide complete address for device delivery and installation"
+                      className="admininput w-full"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-center gap-5 my-[20px]">
+                <span className="w-[30px] h-[30px] light-purple-color flex items-center justify-center text-white rounded-full">
+                  2
+                </span>
+                <SubHeading
+                  className="lato-font text-[16px]"
+                  weight="bold"
+                  size="lg"
+                >
+                  Vehicle Information
+                </SubHeading>
+              </div>
+              {/* form2 */}
+              <div className="mb-[30px]">
+                <div className="flex gap-5">
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="license" className="text-xs text-gray-500 block px-1">License Plate</label>
+                    <input
+                      id="license"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="manuf" className="text-xs text-gray-500 block px-1">Car Manufacturer</label>
+                    <input
+                      id="manuf"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-5 mt-5">
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="model" className="text-xs text-gray-500 block px-1">Car Model</label>
+                    <input
+                      id="model"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
+                    <label htmlFor="color" className="text-xs text-gray-500 block px-1">Car Color</label>
+                    <input
+                      id="color"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                </div>
+                <div className="flex gap-5 mt-5">
+                  <div className="border rounded-lg flex-1 border-gray-400 relative form-area">
+                    <label htmlFor="year" className="text-xs text-gray-500 block px-1">Year of Registration</label>
+                    <input
+                      id="year"
+                      type="text"
+                      className="admininput w-full"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* button */}
+              <Button
+                onClick={() => setScheduleStep(2)}
+                isFullBtn
+                className="w-full !bg-blue-600 text-white"
+              >
+                Next
+              </Button>
+            </div>
+          )}
+
+          {/* step 2 */}
+          {scheduleStep === 2 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white p-5 w-full max-w-lg md:max-w-2xl border border-gray-400 rounded-lg relative"
+            >
+              {/* Cancel Button */}
+              <button
+                onClick={() => setShowScheduleModal(false)}
+                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <DateTimeStep />
+              {/* button */}
+              <Button
+                onClick={() => {
+                  setShowScheduleModal(false);
+                  setIsFromSchedule(true);
+                  setShowPaymentModal(true);
+                }}
+                isFullBtn
+                className="w-full !bg-blue-600 mt-5 text-white"
+              >
+                Continue
+              </Button>
+            </div>
+          )}
+
+          {/* step 3 */}
+          {scheduleStep === 3 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white p-5 w-full max-w-md border border-gray-400 rounded-lg text-center relative"
+            >
+              {/* Cancel Button */}
+              <button
+                onClick={() => setShowScheduleModal(false)}
+                className="absolute top-4 right-4 text-gray-500 hover:text-gray-700"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <img className="m-auto max-h-32 object-contain" src={img4} alt="" />
+              <Paragraph className="my-4 text-sm font-semibold text-gray-800">
+                You will receive a call from our customer service department to
+                confirm the delivery time.
+              </Paragraph>
+              <img className="m-auto max-h-32 object-contain" src={img3} alt="" />
+            </div>
+          )}
         </div>
       )}
     </div>

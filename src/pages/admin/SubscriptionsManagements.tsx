@@ -42,9 +42,9 @@ const SubscriptionsManagements = () => {
               <Badge variant="success">Active</Badge>
             </div>
             <p className="mt-3 text-xs text-gray-600">
-              Next Renewal: 15 March 2026
+              Next Renewal: **********
             </p>
-            <p className="mt-1 text-xs text-gray-600">Price: $24.99/month</p>
+            <p className="mt-1 text-xs text-gray-600">Price: **********</p>
             <div className="mt-4 flex gap-3">
               <Button
                 onClick={() => setIsUpgradeModal(true)}
@@ -72,11 +72,11 @@ const SubscriptionsManagements = () => {
                   className="w-8 h-6 object-contain"
                 />
               </span>
-              <p className="font-medium tracking-wider">**** **** **** 4242</p>
+              <p className="font-medium tracking-wider">**** **** **** ****</p>
             </div>
             <div className="mt-6">
               <div className="rounded-lg ring-1 ring-black/10 bg-gray-50 px-3 py-2 text-sm text-gray-700 block">
-                Expires: 12/28
+                Expires: XX/XX
               </div>
             </div>
             <p className="mt-3 text-xs text-gray-500">Edit/Change Method</p>
