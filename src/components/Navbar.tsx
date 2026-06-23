@@ -12,6 +12,7 @@ const Navbar = () => {
   const isAbout = location.pathname === "/about";
   const isSignup = location.pathname === "/admin/signup";
   const [open, setOpen] = useState(false);
+  const isLoggedIn = !!localStorage.getItem("accessToken");
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const getLinkClasses = (active: boolean) =>
     `transition-colors ${isHome
@@ -128,12 +129,11 @@ const Navbar = () => {
       {/* Auth Button */}
       <div className="action-butto hidden md:flex gap-2">
         <Button
-          onClick={() => navigate("/admin/login")}
-          // onClick={() => navigate(isSignup ? "/admin/login" : "/admin/signup")}
+          onClick={() => navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login")}
           size="lg"
           variant={"primary"}
         >
-          {isHome ? "Sign Up/ Login" : isSignup ? "Login" : "login"}
+          {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"}
         </Button>
         {!isHome && (
           <Button size="lg" variant={"secondary"} onClick={() => window.open("https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en", "_blank")}>
@@ -266,9 +266,9 @@ const Navbar = () => {
               <Button
                 size="lg"
                 variant={isHome ? "primary" : "secondary"}
-                onClick={() => { navigate(isSignup ? "/admin/login" : "/admin/signup"); setOpen(false); }}
+                onClick={() => { navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login"); setOpen(false); }}
               >
-                {isHome ? "Sign Up/ Login" : isSignup ? "Login" : "login"}
+                {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"}
               </Button>
               {!isAbout && !isHome && (
                 <Button size="lg" variant={"secondary"}>
