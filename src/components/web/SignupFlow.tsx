@@ -15,7 +15,7 @@ import bluestr from "../../assets/bluestr.png";
 import SectionHeading from "./SectionHeading";
 
 const SignupFlow = () => {
-  const [data, setData] = useState<string>("without");
+  const [data, setData] = useState<string>("with");
   const handleChildClick = (data: string) => {
     console.log("data from child compoment : ", data);
     setData(data);
@@ -244,7 +244,7 @@ type Props = {
 };
 
 const Switch = ({ onClick }: Props) => {
-  const [mode, setMode] = useState<"with" | "without">("without");
+  const [mode, setMode] = useState<"with" | "without">("with");
   return (
     <div className="flex items-center justify-center">
       <div className="relative inline-flex items-center w-[420px] h-14 rounded-full border border-black/10 bg-white shadow-sm p-1">

@@ -37,6 +37,18 @@ const Order = () => {
   const [scheduleStep, setScheduleStep] = useState<number>(1);
   const [isFromSchedule, setIsFromSchedule] = useState<boolean>(false);
 
+  // Schedule Step 1 - Customer Info
+  const [custInfo, setCustInfo] = useState({ firstName: "", lastName: "", email: "", phone: "", address: "" });
+  const [custErrors, setCustErrors] = useState<Record<string, string>>({});
+
+  // Schedule Step 1 - Vehicle Info
+  const [vehicleInfo, setVehicleInfo] = useState({ license: "", manufacturer: "", model: "", color: "", year: "" });
+  const [vehicleErrors, setVehicleErrors] = useState<Record<string, string>>({});
+
+  // Payment Modal
+  const [paymentInfo, setPaymentInfo] = useState({ name: "", cardNumber: "", expiry: "", cvv: "" });
+  const [paymentErrors, setPaymentErrors] = useState<Record<string, string>>({});
+
   // Auto-close schedule modal and redirect
   useEffect(() => {
     if (showScheduleModal && scheduleStep === 3) {
@@ -113,6 +125,21 @@ const Order = () => {
   // Trigger Success Screen
   const handlePaymentSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const errors: Record<string, string> = {};
+    if (!paymentInfo.name.trim()) errors.name = "Name is required.";
+    if (!/^\d{16}$/.test(paymentInfo.cardNumber.replace(/\s/g, ""))) errors.cardNumber = "Enter a valid 16-digit card number.";
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(paymentInfo.expiry)) {
+      errors.expiry = "Enter expiry as MM/YY.";
+    } else {
+      const [mm, yy] = paymentInfo.expiry.split("/").map(Number);
+      const expDate = new Date(2000 + yy, mm); // 1st of the month AFTER expiry month
+      const now = new Date();
+      now.setDate(1); now.setHours(0, 0, 0, 0); // normalize to start of this month
+      if (expDate <= now) errors.expiry = "Card has expired. Enter a valid expiry date.";
+    }
+    if (!/^\d{3,4}$/.test(paymentInfo.cvv)) errors.cvv = "CVV must be 3 or 4 digits.";
+    if (Object.keys(errors).length > 0) { setPaymentErrors(errors); return; }
+    setPaymentErrors({});
     setShowPaymentModal(false);
     if (isFromSchedule) {
       setShowScheduleModal(true);
@@ -120,6 +147,44 @@ const Order = () => {
     } else {
       setShowSuccessModal(true);
     }
+  };
+
+  // Validate & proceed from Schedule Step 1 (sequential — only first error shown at a time)
+  const handleStep1Next = () => {
+    // Define all checks in order: [condition, fieldGroup, fieldKey, message]
+    type FieldGroup = "cust" | "vehicle";
+    const checks: [boolean, FieldGroup, string, string][] = [
+      [!custInfo.firstName.trim(),                                                          "cust",    "firstName",    "First name is required."],
+      [!custInfo.lastName.trim(),                                                           "cust",    "lastName",     "Last name is required."],
+      [!custInfo.email.trim(),                                                              "cust",    "email",        "Email is required."],
+      [!!custInfo.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(custInfo.email),     "cust",    "email",        "Enter a valid email address."],
+      [!custInfo.phone.trim(),                                                              "cust",    "phone",        "Phone number is required."],
+      [!!custInfo.phone.trim() && !/^\d{11}$/.test(custInfo.phone.replace(/\s/g, "")),     "cust",    "phone",        "Phone number must be exactly 11 digits."],
+      [!custInfo.address.trim(),                                                            "cust",    "address",      "Address is required."],
+      [!vehicleInfo.license.trim(),                                                         "vehicle", "license",      "License plate is required."],
+      [!vehicleInfo.manufacturer.trim(),                                                    "vehicle", "manufacturer", "Car manufacturer is required."],
+      [!vehicleInfo.model.trim(),                                                           "vehicle", "model",        "Car model is required."],
+      [!vehicleInfo.color.trim(),                                                           "vehicle", "color",        "Car color is required."],
+      [!vehicleInfo.year.trim(),                                                            "vehicle", "year",         "Year of registration is required."],
+      [!!vehicleInfo.year.trim() && !/^\d{4}$/.test(vehicleInfo.year),                     "vehicle", "year",         "Enter a valid 4-digit year."],
+      [!!vehicleInfo.year.trim() && /^\d{4}$/.test(vehicleInfo.year) && parseInt(vehicleInfo.year) > new Date().getFullYear(), "vehicle", "year", `Year cannot be in the future (max ${new Date().getFullYear()}).`],
+    ];
+
+    // Find first failing check
+    const firstFail = checks.find(([failed]) => failed);
+
+    // Clear all previous errors first
+    setCustErrors({});
+    setVehicleErrors({});
+
+    if (!firstFail) {
+      setScheduleStep(2);
+      return;
+    }
+
+    const [, group, field, message] = firstFail;
+    if (group === "cust") setCustErrors({ [field]: message });
+    else setVehicleErrors({ [field]: message });
   };
 
   // Close flow and navigate to Dashboard
@@ -528,16 +593,61 @@ const Order = () => {
 
             <form onSubmit={handlePaymentSubmit} className="space-y-3">
               <div className="relative">
-                <input type="text" required placeholder="Name" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500 pl-8" />
+                <input
+                  type="text"
+                  placeholder="Name"
+                  value={paymentInfo.name}
+                  onChange={(e) => { setPaymentInfo(p => ({ ...p, name: e.target.value })); setPaymentErrors(err => ({ ...err, name: "" })); }}
+                  className={`w-full text-xs p-2.5 border rounded-lg focus:outline-purple-500 pl-8 ${paymentErrors.name ? "border-red-400" : "border-gray-200"}`}
+                />
                 <User className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-3.5" />
+                {paymentErrors.name && <p className="text-[10px] text-red-500 mt-0.5">{paymentErrors.name}</p>}
               </div>
               <div className="relative">
-                <input type="text" required placeholder="Card number" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500 pl-8" />
+                <input
+                  type="text"
+                  placeholder="Card number (16 digits)"
+                  value={paymentInfo.cardNumber}
+                  maxLength={19}
+                  onChange={(e) => {
+                    const raw = e.target.value.replace(/\D/g, "").slice(0, 16);
+                    const formatted = raw.replace(/(\d{4})/g, "$1 ").trim();
+                    setPaymentInfo(p => ({ ...p, cardNumber: formatted }));
+                    setPaymentErrors(err => ({ ...err, cardNumber: "" }));
+                  }}
+                  className={`w-full text-xs p-2.5 border rounded-lg focus:outline-purple-500 pl-8 ${paymentErrors.cardNumber ? "border-red-400" : "border-gray-200"}`}
+                />
                 <CreditCard className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-3.5" />
+                {paymentErrors.cardNumber && <p className="text-[10px] text-red-500 mt-0.5">{paymentErrors.cardNumber}</p>}
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <input type="text" required placeholder="Expiration" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500" />
-                <input type="text" required placeholder="CVV" className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-purple-500" />
+                <div>
+                  <input
+                    type="text"
+                    placeholder="MM/YY"
+                    value={paymentInfo.expiry}
+                    maxLength={5}
+                    onChange={(e) => {
+                      let val = e.target.value.replace(/[^\d/]/g, "");
+                      if (val.length === 2 && !val.includes("/") && paymentInfo.expiry.length === 1) val = val + "/";
+                      setPaymentInfo(p => ({ ...p, expiry: val }));
+                      setPaymentErrors(err => ({ ...err, expiry: "" }));
+                    }}
+                    className={`w-full text-xs p-2.5 border rounded-lg focus:outline-purple-500 ${paymentErrors.expiry ? "border-red-400" : "border-gray-200"}`}
+                  />
+                  {paymentErrors.expiry && <p className="text-[10px] text-red-500 mt-0.5">{paymentErrors.expiry}</p>}
+                </div>
+                <div>
+                  <input
+                    type="text"
+                    placeholder="CVV"
+                    value={paymentInfo.cvv}
+                    maxLength={4}
+                    onChange={(e) => { setPaymentInfo(p => ({ ...p, cvv: e.target.value.replace(/\D/g, "") })); setPaymentErrors(err => ({ ...err, cvv: "" })); }}
+                    className={`w-full text-xs p-2.5 border rounded-lg focus:outline-purple-500 ${paymentErrors.cvv ? "border-red-400" : "border-gray-200"}`}
+                  />
+                  {paymentErrors.cvv && <p className="text-[10px] text-red-500 mt-0.5">{paymentErrors.cvv}</p>}
+                </div>
               </div>
 
               {/* Price calculations dynamically adding $100 device if checked */}
@@ -632,7 +742,7 @@ const Order = () => {
       {/* MODAL 3: SCHEDULE INSTALLATION */}
       {showScheduleModal && (
         <div
-          onClick={() => setShowScheduleModal(false)}
+          onClick={() => { if (scheduleStep !== 3) setShowScheduleModal(false); }}
           className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fadeIn"
         >
           {/* step 1 */}
@@ -670,52 +780,77 @@ const Order = () => {
               {/* form1 */}
               <div>
                 <div className="flex gap-5">
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="first_name" className="text-xs text-gray-500 block px-1">First Name</label>
-                    <input
-                      id="first_name"
-                      type="text"
-                      className="admininput w-full"
-                    />
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${custErrors.firstName ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="first_name" className="text-xs text-gray-500 block px-1">First Name</label>
+                      <input
+                        id="first_name"
+                        type="text"
+                        value={custInfo.firstName}
+                        onChange={(e) => { setCustInfo(p => ({ ...p, firstName: e.target.value })); setCustErrors(err => ({ ...err, firstName: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {custErrors.firstName && <p className="text-[10px] text-red-500 mt-0.5 px-1">{custErrors.firstName}</p>}
                   </div>
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="last_name" className="text-xs text-gray-500 block px-1">Last Name</label>
-                    <input
-                      id="last_name"
-                      type="text"
-                      className="admininput w-full"
-                    />
-                  </div>
-                </div>
-                <div className="flex gap-5 mt-5">
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="email" className="text-xs text-gray-500 block px-1">Email</label>
-                    <input
-                      id="email"
-                      type="text"
-                      placeholder="Provide valid email address for updates"
-                      className="admininput w-full"
-                    />
-                  </div>
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="phone" className="text-xs text-gray-500 block px-1">Phone Number</label>
-                    <input
-                      id="phone"
-                      type="text"
-                      placeholder="We will contact you on this number to confirm the installation if required"
-                      className="admininput w-full"
-                    />
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${custErrors.lastName ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="last_name" className="text-xs text-gray-500 block px-1">Last Name</label>
+                      <input
+                        id="last_name"
+                        type="text"
+                        value={custInfo.lastName}
+                        onChange={(e) => { setCustInfo(p => ({ ...p, lastName: e.target.value })); setCustErrors(err => ({ ...err, lastName: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {custErrors.lastName && <p className="text-[10px] text-red-500 mt-0.5 px-1">{custErrors.lastName}</p>}
                   </div>
                 </div>
                 <div className="flex gap-5 mt-5">
-                  <div className="border rounded-lg flex-1 border-gray-400 relative form-area">
-                    <label htmlFor="address" className="text-xs text-gray-500 block px-1">Address</label>
-                    <input
-                      id="address"
-                      type="text"
-                      placeholder="Provide complete address for device delivery and installation"
-                      className="admininput w-full"
-                    />
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${custErrors.email ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="email" className="text-xs text-gray-500 block px-1">Email</label>
+                      <input
+                        id="email"
+                        type="text"
+                        placeholder="Provide valid email address for updates"
+                        value={custInfo.email}
+                        onChange={(e) => { setCustInfo(p => ({ ...p, email: e.target.value })); setCustErrors(err => ({ ...err, email: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {custErrors.email && <p className="text-[10px] text-red-500 mt-0.5 px-1">{custErrors.email}</p>}
+                  </div>
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${custErrors.phone ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="phone" className="text-xs text-gray-500 block px-1">Phone Number</label>
+                      <input
+                        id="phone"
+                        type="text"
+                        placeholder="We will contact you on this number to confirm the installation if required"
+                        value={custInfo.phone}
+                        onChange={(e) => { setCustInfo(p => ({ ...p, phone: e.target.value })); setCustErrors(err => ({ ...err, phone: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {custErrors.phone && <p className="text-[10px] text-red-500 mt-0.5 px-1">{custErrors.phone}</p>}
+                  </div>
+                </div>
+                <div className="flex gap-5 mt-5">
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${custErrors.address ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="address" className="text-xs text-gray-500 block px-1">Address</label>
+                      <input
+                        id="address"
+                        type="text"
+                        placeholder="Provide complete address for device delivery and installation"
+                        value={custInfo.address}
+                        onChange={(e) => { setCustInfo(p => ({ ...p, address: e.target.value })); setCustErrors(err => ({ ...err, address: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {custErrors.address && <p className="text-[10px] text-red-500 mt-0.5 px-1">{custErrors.address}</p>}
                   </div>
                 </div>
               </div>
@@ -734,56 +869,82 @@ const Order = () => {
               {/* form2 */}
               <div className="mb-[30px]">
                 <div className="flex gap-5">
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="license" className="text-xs text-gray-500 block px-1">License Plate</label>
-                    <input
-                      id="license"
-                      type="text"
-                      className="admininput w-full"
-                    />
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${vehicleErrors.license ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="license" className="text-xs text-gray-500 block px-1">License Plate</label>
+                      <input
+                        id="license"
+                        type="text"
+                        value={vehicleInfo.license}
+                        onChange={(e) => { setVehicleInfo(p => ({ ...p, license: e.target.value })); setVehicleErrors(err => ({ ...err, license: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {vehicleErrors.license && <p className="text-[10px] text-red-500 mt-0.5 px-1">{vehicleErrors.license}</p>}
                   </div>
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="manuf" className="text-xs text-gray-500 block px-1">Car Manufacturer</label>
-                    <input
-                      id="manuf"
-                      type="text"
-                      className="admininput w-full"
-                    />
-                  </div>
-                </div>
-                <div className="flex gap-5 mt-5">
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="model" className="text-xs text-gray-500 block px-1">Car Model</label>
-                    <input
-                      id="model"
-                      type="text"
-                      className="admininput w-full"
-                    />
-                  </div>
-                  <div className="border rounded-lg border-gray-400 relative form-area flex-1">
-                    <label htmlFor="color" className="text-xs text-gray-500 block px-1">Car Color</label>
-                    <input
-                      id="color"
-                      type="text"
-                      className="admininput w-full"
-                    />
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${vehicleErrors.manufacturer ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="manuf" className="text-xs text-gray-500 block px-1">Car Manufacturer</label>
+                      <input
+                        id="manuf"
+                        type="text"
+                        value={vehicleInfo.manufacturer}
+                        onChange={(e) => { setVehicleInfo(p => ({ ...p, manufacturer: e.target.value })); setVehicleErrors(err => ({ ...err, manufacturer: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {vehicleErrors.manufacturer && <p className="text-[10px] text-red-500 mt-0.5 px-1">{vehicleErrors.manufacturer}</p>}
                   </div>
                 </div>
                 <div className="flex gap-5 mt-5">
-                  <div className="border rounded-lg flex-1 border-gray-400 relative form-area">
-                    <label htmlFor="year" className="text-xs text-gray-500 block px-1">Year of Registration</label>
-                    <input
-                      id="year"
-                      type="text"
-                      className="admininput w-full"
-                    />
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${vehicleErrors.model ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="model" className="text-xs text-gray-500 block px-1">Car Model</label>
+                      <input
+                        id="model"
+                        type="text"
+                        value={vehicleInfo.model}
+                        onChange={(e) => { setVehicleInfo(p => ({ ...p, model: e.target.value })); setVehicleErrors(err => ({ ...err, model: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {vehicleErrors.model && <p className="text-[10px] text-red-500 mt-0.5 px-1">{vehicleErrors.model}</p>}
+                  </div>
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${vehicleErrors.color ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="color" className="text-xs text-gray-500 block px-1">Car Color</label>
+                      <input
+                        id="color"
+                        type="text"
+                        value={vehicleInfo.color}
+                        onChange={(e) => { setVehicleInfo(p => ({ ...p, color: e.target.value })); setVehicleErrors(err => ({ ...err, color: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {vehicleErrors.color && <p className="text-[10px] text-red-500 mt-0.5 px-1">{vehicleErrors.color}</p>}
+                  </div>
+                </div>
+                <div className="flex gap-5 mt-5">
+                  <div className="flex-1">
+                    <div className={`border rounded-lg relative form-area ${vehicleErrors.year ? "border-red-400" : "border-gray-400"}`}>
+                      <label htmlFor="year" className="text-xs text-gray-500 block px-1">Year of Registration</label>
+                      <input
+                        id="year"
+                        type="text"
+                        maxLength={4}
+                        value={vehicleInfo.year}
+                        onChange={(e) => { setVehicleInfo(p => ({ ...p, year: e.target.value.replace(/\D/g, "") })); setVehicleErrors(err => ({ ...err, year: "" })); }}
+                        className="admininput w-full"
+                      />
+                    </div>
+                    {vehicleErrors.year && <p className="text-[10px] text-red-500 mt-0.5 px-1">{vehicleErrors.year}</p>}
                   </div>
                 </div>
               </div>
 
               {/* button */}
               <Button
-                onClick={() => setScheduleStep(2)}
+                onClick={handleStep1Next}
                 isFullBtn
                 className="w-full !bg-blue-600 text-white"
               >
