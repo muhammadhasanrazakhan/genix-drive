@@ -41,6 +41,7 @@ import flow5Screen11Img from './flow5Screen11Image'
 import flow5Screen12Img from './flow5Screen12Image'
 import flow6Screen1Img from './flow6Screen1Image'
 import flow6Screen2Img from './flow6Screen2Image'
+import flow1Screen12Img from './flow1Screen12Image'
 
 export const screens = [
   {
@@ -162,7 +163,6 @@ export const screens = [
   {
     id: 10,
     flowName: 'Dashboard',
-    isFlowEnd: true,
     title: 'Driving insights',
     instruction: (
       <>
@@ -171,9 +171,37 @@ export const screens = [
           <li>At the top, choose <strong>7 days</strong>, <strong>30 days</strong>, or <strong>365 days</strong> to see data for different time periods.</li>
           <li>The chart also compares your events with the <strong>average of other users</strong> so you can see how you're performing</li>
         </ul>
+        <br />
+        <p>Now, go back to the <strong>main dashboard screen</strong>.</p>
       </>
     ),
     EmulatorContent: flow1Screen10Img,
+  },
+  {
+    id: 45,
+    flowName: 'Dashboard',
+    title: 'Dashboard',
+    instruction: (
+      <>
+        <p>Whenever a trip is recorded, the counter is updated.</p>
+        <p>Tap on the <strong>Mark Trips</strong> section to review recorded trips.</p>
+      </>
+    ),
+    EmulatorContent: flow1Screen1Img,
+  },
+  {
+    id: 46,
+    flowName: 'Dashboard',
+    isFlowEnd: true,
+    title: 'Mark Trips',
+    instruction: (
+      <>
+        <p>For each trip, you have two options: Mark as Driven or Not Driven.</p>
+        <p>Tap <strong>Mark as Driven</strong> to confirm the trip and move it to your Trips history.</p>
+        <p>If you select <strong>Not Driven</strong>, the trip will be removed from your trip list.</p>
+      </>
+    ),
+    EmulatorContent: flow1Screen12Img,
   },
   {
     id: 11,
@@ -251,7 +279,7 @@ export const screens = [
         <p>Finally, a confirmation screen will appear.</p>
         <p>Tap to <strong>send the request</strong>, and your friend request will be sent successfully.</p>
         <br />
-        <p>Once your friend or companion accepts the request, they will appear on the <strong>Map screen</strong>.You will be able to view their live location directly on the map.</p>
+        {/* <p>Once your friend or companion accepts the request, they will appear on the <strong>Map screen</strong>.You will be able to view their live location directly on the map.</p> */}
       </>
     ),
     EmulatorContent: flow2Screen6Img,

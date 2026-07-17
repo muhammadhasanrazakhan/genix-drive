@@ -3,7 +3,7 @@ import BaseScreenImage from './BaseScreenImage';
 import baseStyles from './BaseScreenImage.module.css';
 
 function flow2Screen1Image({ onNext, currentStep }) {
-  const isFirstStep = currentStep === 10; // id 11 is at index 10
+  const isFirstStep = currentStep === 12; // id 13 is at index 12
 
   return (
     <BaseScreenImage src={flow2screen1Img} scrollTop={0}>

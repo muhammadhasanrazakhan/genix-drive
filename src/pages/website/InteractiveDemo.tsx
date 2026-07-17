@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import MobileEmulator from '../../components/demo/MobileEmulator';
 import TextGuidancePanel from '../../components/demo/TextGuidancePanel';
 import { screens } from '../../components/demo/screens/screensData';
+import { DemoContext } from '../../components/demo/DemoContext';
 
 // Preload all demo assets
 import flow1screen1Img from '../../assets/demo/flow1screen1.webp';
@@ -41,6 +42,7 @@ import flow5screen11Img from '../../assets/demo/flow5screen11.webp';
 import flow5screen12Img from '../../assets/demo/flow5screen12.webp';
 import flow6screen1Img from '../../assets/demo/flow6screen1.webp';
 import flow6screen2Img from '../../assets/demo/flow6screen2.webp';
+import flow1screen12Img from '../../assets/demo/flow1screen12.webp';
 import headerImg from '../../assets/demo/top-header.webp';
 import navbarImg from '../../assets/demo/bottom-navbar.webp';
 
@@ -58,7 +60,7 @@ function InteractiveDemo() {
   useEffect(() => {
     const imagesToPreload = [
       flow1screen1Img, flow1screen2Img, flow1screen3Img, flow1screen4Img,
-      flow1screen6Img, flow1screen8Img, flow1screen10Img,
+      flow1screen6Img, flow1screen8Img, flow1screen10Img, flow1screen12Img,
       flow2screen1Img, flow2screen2Img, flow2screen3Img, flow2screen4Img,
       flow2screen5Img, flow2screen6Img,
       flow3screen1Img, flow3screen2Img, flow3screen3Img, flow3screen4Img,
@@ -118,9 +120,11 @@ function InteractiveDemo() {
       <main className="interactive-demo-main">
         <div className="interactive-demo-content">
           <section className="interactive-emulator-section">
-            <MobileEmulator onNext={handleNext} currentStep={currentStep}>
-              <EmulatorContent />
-            </MobileEmulator>
+            <DemoContext.Provider value={{ onFlowChange: handleFlowChange }}>
+              <MobileEmulator onNext={handleNext} currentStep={currentStep}>
+                <EmulatorContent />
+              </MobileEmulator>
+            </DemoContext.Provider>
           </section>
 
           <section className="interactive-guidance-section">
