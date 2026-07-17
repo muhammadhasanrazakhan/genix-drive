@@ -1,5 +1,5 @@
 import { createContext } from 'react';
 
 export const DemoContext = createContext({
-  onFlowChange: () => {},
+  onFlowChange: (flowName) => {},
 });
