@@ -3,7 +3,7 @@
 import SubHeading from "../../components/sharedui/SubHeading";
 import Paragraph from "../../components/sharedui/Paragraph";
 
-import ab1 from "../../assets/ab11.png";
+import ab1 from "../../assets/ab111.png";
 import ab2 from "../../assets/ab22.png";
 
 import kf1 from "../../assets/k1.png";

@@ -16,7 +16,7 @@ import kf4 from "../../assets/features/4k4.png";
 // import kf4 from "../../assets/features/4kf4.png";
 import FeatureSplitCard from "../../components/web/FeatureGridContainer";
 
-import riskfree from "../../assets/featursabot/4.png";
+import riskfree from "../../assets/featursabot/44.png";
 import grnstr from "../../assets/grnstr.png";
 import bluestr from "../../assets/bluestr.png";
 // import grystr from "../../assets/grystr.png";

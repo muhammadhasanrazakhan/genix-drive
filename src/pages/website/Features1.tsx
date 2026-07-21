@@ -8,13 +8,13 @@ import Paragraph from "../../components/sharedui/Paragraph";
 import StoreActionsButtons from "../../components/web/StoreActionsButtons";
 import SectionHeading from "../../components/web/SectionHeading";
 
-import kf1 from "../../assets/features/2k1.png";
+import kf1 from "../../assets/features/2k11.png";
 import kf2 from "../../assets/features/2kf2.png";
 import kf3 from "../../assets/features/2k3.png";
-import kf4 from "../../assets/features/2k4.png";
+import kf4 from "../../assets/features/2k44.png";
 import FeatureSplitCard from "../../components/web/FeatureGridContainer";
 
-import riskfree from "../../assets/featursabot/2.png";
+import riskfree from "../../assets/featursabot/22.png";
 import grnstr from "../../assets/grnstr.png";
 import bluestr from "../../assets/bluestr.png";
 // import grystr from "../../assets/grystr.png";
@@ -112,11 +112,7 @@ const Features1 = () => {
             id="saftyScoring"
             title="1. Safety Comes First"
             image={kf1}
-            description="On every journey, safety is the top priority. GenixDrive’s
-                Safety & Protection feature keeps you and your loved ones
-                protected on the road, offering smart alerts and real-time
-                notifications that help prevent risks before they turn into
-                emergencies."
+            description="On every journey, safety is the top priority. GenixDrive’s Safety & Protection feature keeps you connected with your loved ones through real-time location updates and arrival notifications, helping you stay informed and enjoy greater peace of mind every day."
             overlay
           />
 

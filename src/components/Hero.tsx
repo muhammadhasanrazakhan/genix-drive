@@ -71,7 +71,8 @@ const Hero = () => {
             <Button
               variant="primary"
               size="md"
-              onClick={() => navigate("../admin/signup")}
+              onClick={() => navigate("/interactive-demo")}
+            // onClick={() => navigate("../admin/signup")}
             >
               Get Started
             </Button>

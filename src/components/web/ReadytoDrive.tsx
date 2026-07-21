@@ -34,14 +34,24 @@ const ReadytoDrive = () => {
           <Paragraph color="white">
             Experience the demo and see smarter driving in action. Discover our exclusive features designed to improve every journey and keep your loved ones safe.
           </Paragraph>
-          <Button
-            variant="outline"
-            className="!rounded-full !max-w-[270px] mt-10 bg-white !text-gray-800 hover:bg-white/90"
-            size="lg"
-            onClick={() => navigate("/interactive-demo")}
-          >
-            VISIT Demo Now
-          </Button>
+          <div className="flex flex-wrap gap-2 mt-10 justify-center md:justify-start items-center">
+            <Button
+              size="sm"
+              variant="outline"
+              className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
+              onClick={() => navigate("/interactive-demo")}
+            >
+              VISIT Demo Now
+            </Button>
+            <Button
+              size="sm"
+              variant="outline"
+              className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
+              onClick={() => window.open("https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en")}
+            >
+              Download Now
+            </Button>
+          </div>
         </div>
         <img
           src={screen}

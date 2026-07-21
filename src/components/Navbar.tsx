@@ -58,12 +58,12 @@ const Navbar = () => {
           <NavLink to="/" className={({ isActive }) => getLinkClasses(isActive)}>
             Home
           </NavLink>
-          <NavLink
+          {/* <NavLink
             to="/about"
             className={({ isActive }) => getLinkClasses(isActive)}
           >
             About us
-          </NavLink>
+          </NavLink> */}
 
           <div className="relative group">
             <button
@@ -108,6 +108,7 @@ const Navbar = () => {
           </div>
           <NavLink
             to="/pricing"
+            onClick={(e) => e.preventDefault()}
             className={({ isActive }) => getLinkClasses(isActive)}
           >
             Pricing
@@ -129,11 +130,14 @@ const Navbar = () => {
         {/* Auth Button */}
         <div className="action-butto hidden md:flex gap-2">
           <Button
-            onClick={() => navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login")}
+            // onClick={() => navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login")
+            onClick={() => navigate("interactive-demo")}
             size="lg"
             variant={"primary"}
+            className="!px-4 !max-w-none whitespace-nowrap"
           >
-            {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"}
+            {isLoggedIn ? "Experience the Demo" : isHome ? "Experience the Demo" : isSignup ? "Experience the Demo" : "Experience the Demo"}
+            {/* {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"} */}
           </Button>
           {!isHome && (
             <Button size="lg" variant={"secondary"} onClick={() => window.open("https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en", "_blank")}>
@@ -243,7 +247,7 @@ const Navbar = () => {
                 <NavLink
                   to="/pricing"
                   className={({ isActive }) => getLinkClasses(isActive)}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => e.preventDefault()}
                 >
                   Pricing
                 </NavLink>
@@ -264,11 +268,14 @@ const Navbar = () => {
               </div>
               <div className="mt-8 flex flex-col items-stretch gap-4">
                 <Button
+                  // onClick={() => navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login")
+                  onClick={() => navigate("interactive-demo")}
                   size="lg"
-                  variant={isHome ? "primary" : "secondary"}
-                  onClick={() => { navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login"); setOpen(false); }}
+                  variant={"primary"}
+                  className="!px-4 !max-w-none whitespace-nowrap"
                 >
-                  {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"}
+                  {isLoggedIn ? "Experience the Demo" : isHome ? "Experience the Demo" : isSignup ? "Experience the Demo" : "Experience the Demo"}
+                  {/* {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"} */}
                 </Button>
                 {!isAbout && !isHome && (
                   <Button size="lg" variant={"secondary"}>

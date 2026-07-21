@@ -8,12 +8,12 @@ import Paragraph from "../../components/sharedui/Paragraph";
 import StoreActionsButtons from "../../components/web/StoreActionsButtons";
 import SectionHeading from "../../components/web/SectionHeading";
 
-import ab1 from "../../assets/f1.png";
+import ab1 from "../../assets/ff1.png";
 import ab2 from "../../assets/f2.png";
-import ab3 from "../../assets/f3.png";
+import ab3 from "../../assets/ff3.png";
 import ab4 from "../../assets/ff44.png";
 
-import riskfree from "../../assets/featursabot/1.png";
+import riskfree from "../../assets/featursabot/11.png";
 import grnstr from "../../assets/grnstr.png";
 import bluestr from "../../assets/bluestr.png";
 // import grystr from "../../assets/grystr.png";
@@ -286,9 +286,7 @@ const Features = () => {
                   weight="medium"
                   className="leading-5 aboutcontainertext"
                 >
-                  Meet Location allows users to create a meet, invite
-                  participants, and share live location, trip progress, and
-                  driving score — all in one place.
+                  GenixMeet transforms the way you organize and experience group meetups. Coordinate plans effortlessly, track participants in real time, and receive instant arrival notifications—all from one intuitive experience. Stay connected, reduce the hassle of coordination, and make every meetup smoother, safer, and more enjoyable.
                 </Paragraph>
               </div>
             </div>

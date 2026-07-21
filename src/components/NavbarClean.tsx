@@ -67,8 +67,8 @@ const NavbarClean = () => {
           >
             <button
               className={`transition-colors ${isHome
-                  ? "text-white hover:text-light-green"
-                  : "text-gray-700 hover:text-primary"
+                ? "text-white hover:text-light-green"
+                : "text-gray-700 hover:text-primary"
                 } inline-flex items-center gap-1`}
             >
               Features
@@ -76,8 +76,8 @@ const NavbarClean = () => {
             </button>
             <div
               className={`absolute left-0 top-full mt-3 w-[420px] bg-white text-black shadow-lg rounded-xl ring-1 ring-black/5 p-4 z-50 transition-all duration-200 ease-out ${featuresHoverOpen
-                  ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
-                  : "opacity-0 translate-y-2 scale-95 pointer-events-none"
+                ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+                : "opacity-0 translate-y-2 scale-95 pointer-events-none"
                 }`}
             >
               <div className="space-y-1">

@@ -8,9 +8,9 @@ import Paragraph from "../../components/sharedui/Paragraph";
 import StoreActionsButtons from "../../components/web/StoreActionsButtons";
 import SectionHeading from "../../components/web/SectionHeading";
 
-import kf1 from "../../assets/features/33kf2.png";
+import kf1 from "../../assets/features/33kf1.png";
 import kf2 from "../../assets/features/3kf2.png";
-import kf3 from "../../assets/features/33kf3.png";
+import kf3 from "../../assets/features/3kf3.png";
 import kf4 from "../../assets/features/3k4.png";
 import FeatureSplitCard from "../../components/web/FeatureGridContainer";
 import riskfree from "../../assets/featursabot/3.png";
@@ -135,7 +135,7 @@ const Features2 = () => {
           <FeatureSplitCard
             title="3. Spotting Risky Behaviors"
             image={kf3}
-            description="Many unsafe habits go unnoticed while driving, but GenixDrive brings them to light. The app highlights risky events like over-speeding, sudden braking, or harsh cornering, making you aware of potential dangers. By identifying these patterns, it empowers you to drive more responsibly."
+            description="Many unsafe habits go unnoticed while driving, but GenixDrive brings them to light. The app highlights risky events such as over-speeding, sudden braking, and harsh cornering, helping you become aware of potential dangers. By identifying these patterns, it empowers you to drive more responsibly. You can also compare your driving performance with the public average, making it easy to see where you excel and where you can improve to become a driver."
             overlay
           />
 
