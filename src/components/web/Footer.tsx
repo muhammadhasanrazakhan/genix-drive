@@ -1,7 +1,7 @@
 import SubHeading from "../sharedui/SubHeading";
 import Paragraph from "../sharedui/Paragraph";
 import { Linkedin, Facebook, Instagram } from "lucide-react";
-import logo from "../../assets/genixdrive_logo/GenixDrive Logo (White) - SVG.svg";
+import logo from "../../assets/GenixDrive_Logo/GenixDrive Logo (White) - SVG.svg";
 import StoreActionsButtons from "./StoreActionsButtons";
 import { useNavigate } from "react-router-dom";
 

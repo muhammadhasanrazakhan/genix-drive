@@ -255,63 +255,63 @@ const BlogDetails = () => {
 
       <section className="px-[10px] md:px-[100px] py-[30px] pb-[80px] padding-50">
         <div className="max-w-[1240px] mx-auto">
-        <SubHeading size="4xl" color="dark" className="mb-5">
-          Related Blogs
-        </SubHeading>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {BlogsRecords.map((blog, index) => (
-            <div
-              onClick={() => navigate(`/blogs/${index}`)}
-              key={index}
-              className="blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl flex flex-col"
-            >
-              <div className="blog-img mb-4">
-                <img
-                  className="w-full h-[240px] object-cover object-[50%_0%] rounded-2xl"
-                  src={blog.blogImg}
-                  alt=""
-                />
-              </div>
-              <div className="blog-deta flex-grow blogsrecords">
-                {/* <strong className="text-primary leading-5 mb-3 block">
-                  {blog.category}
-                </strong> */}
-                <SubHeading className="mb-5" size="2xl">
-                  {blog.title}
-                </SubHeading>
-                <Paragraph color="muted" size="sm" className="text-gray-600">
-                  {blog.description}
-                </Paragraph>
-              </div>
-              <div className="user-details mt-5">
-                <div className="flex items-center">
+          <SubHeading size="4xl" color="dark" className="mb-5">
+            Related Blogs
+          </SubHeading>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            {BlogsRecords.map((blog, index) => (
+              <div
+                onClick={() => navigate(`/blogs/${index}`)}
+                key={index}
+                className="blog-card-container cursor-pointer bg-white p-5 rounded-2xl shadow-2xl flex flex-col"
+              >
+                <div className="blog-img mb-4">
                   <img
-                    className="w-8 h-8 rounded-full mr-2 object-cover"
-                    src={blog.user.userImg}
+                    className="w-full h-[240px] object-cover object-[50%_0%] rounded-2xl"
+                    src={blog.blogImg}
                     alt=""
                   />
-                  <div>
-                    <Paragraph
-                      color="default"
-                      size="sm"
-                      weight="bold"
-                      className="blog-user"
-                    >
-                      {blog.user.userName}
-                    </Paragraph>
-                    <Paragraph
-                      color="muted"
-                      size="sm"
-                      className="text-gray-600 blog-date{"
-                    >
-                      {blog.user.date}
-                    </Paragraph>
+                </div>
+                <div className="blog-deta flex-grow blogsrecords">
+                  {/* <strong className="text-primary leading-5 mb-3 block">
+                  {blog.category}
+                </strong> */}
+                  <SubHeading className="mb-5" size="2xl">
+                    {blog.title}
+                  </SubHeading>
+                  <Paragraph color="muted" size="sm" className="text-gray-600">
+                    {blog.description}
+                  </Paragraph>
+                </div>
+                <div className="user-details mt-5">
+                  <div className="flex items-center">
+                    <img
+                      className="w-8 h-8 rounded-full mr-2 object-cover"
+                      src={blog.user.userImg}
+                      alt=""
+                    />
+                    <div>
+                      <Paragraph
+                        color="default"
+                        size="sm"
+                        weight="bold"
+                        className="blog-user"
+                      >
+                        {blog.user.userName}
+                      </Paragraph>
+                      <Paragraph
+                        color="muted"
+                        size="sm"
+                        className="text-gray-600 blog-date{"
+                      >
+                        {blog.user.date}
+                      </Paragraph>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

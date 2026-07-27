@@ -1,7 +1,7 @@
 import Button from "./Button";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "../assets/genixdrive_logo/GenixDrive Logo (White) - SVG.svg";
-import logo2 from "../assets/genixdrive_logo/GenixDrive Logo (Black) - SVG.svg";
+import logo from "../assets/GenixDrive_Logo/GenixDrive Logo (White) - SVG.svg";
+import logo2 from "../assets/GenixDrive_Logo/GenixDrive Logo (Black) - SVG.svg";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
