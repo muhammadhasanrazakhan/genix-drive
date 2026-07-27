@@ -72,7 +72,7 @@ const AboutSection = ({ bg }: { bg: string }) => {
             with points, vouchers, and other incentives.
           </Paragraph>
           <div className="flex justify-center lg:justify-start">
-            <Button variant="primary" className="mt-[27px]" size="md" onClick={() => { navigate("../about"); window.scrollTo(0, 0); }}>
+            <Button variant="primary" className="mt-[27px]" size="md" onClick={() => { navigate("../demo"); window.scrollTo(0, 0); }}>
               Learn More
             </Button>
           </div>

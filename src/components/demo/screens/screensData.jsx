@@ -614,7 +614,6 @@ export const screens = [
   {
     id: 45,
     flowName: 'Mark Trips',
-    isHiddenFlow: true,
     title: 'Mark Trips',
     instruction: (
       <>
@@ -628,7 +627,6 @@ export const screens = [
   {
     id: 46,
     flowName: 'Mark Trips',
-    isHiddenFlow: true,
     title: 'Mark Trips',
     instruction: (
       <>
@@ -640,7 +638,6 @@ export const screens = [
   {
     id: 47,
     flowName: 'Mark Trips',
-    isHiddenFlow: true,
     title: 'Mark Trips',
     instruction: (
       <>
@@ -649,6 +646,5 @@ export const screens = [
     ),
     EmulatorContent: flow1aScreen3Img,
     customNext: 0,
-    autoAdvanceAfter: 3000,
   }
 ]

@@ -148,20 +148,16 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-safety");
-                if (window.innerWidth < 768) {
-                  window.scrollTo(0, 0);
-                } else {
-                  setTimeout(() => {
-                    const element = document.getElementById("geofencing");
-                    if (element) {
-                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                      window.scrollTo({
-                        top: elementPosition - 100,
-                        behavior: "smooth"
-                      });
-                    }
-                  }, 100);
-                }
+                setTimeout(() => {
+                  const element = document.getElementById("geofencing");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
               }}
               size="lg"
             >
@@ -247,20 +243,16 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-social");
-                if (window.innerWidth < 768) {
-                  window.scrollTo(0, 0);
-                } else {
-                  setTimeout(() => {
-                    const element = document.getElementById("genixsmart");
-                    if (element) {
-                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                      window.scrollTo({
-                        top: elementPosition - 100,
-                        behavior: "smooth"
-                      });
-                    }
-                  }, 100);
-                }
+                setTimeout(() => {
+                  const element = document.getElementById("genixsmart");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
               }}
               size="lg"
             >
@@ -313,20 +305,16 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-safety");
-                if (window.innerWidth < 768) {
-                  window.scrollTo(0, 0);
-                } else {
-                  setTimeout(() => {
-                    const element = document.getElementById("saftyScoring");
-                    if (element) {
-                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                      window.scrollTo({
-                        top: elementPosition - 100,
-                        behavior: "smooth"
-                      });
-                    }
-                  }, 100);
-                }
+                setTimeout(() => {
+                  const element = document.getElementById("saftyScoring");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
               }}
               size="lg"
             >
@@ -352,20 +340,16 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-insights");
-                if (window.innerWidth < 768) {
-                  window.scrollTo(0, 0);
-                } else {
-                  setTimeout(() => {
-                    const element = document.getElementById("insightForEvery");
-                    if (element) {
-                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                      window.scrollTo({
-                        top: elementPosition - 100,
-                        behavior: "smooth"
-                      });
-                    }
-                  }, 100);
-                }
+                setTimeout(() => {
+                  const element = document.getElementById("insightForEvery");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
               }}
               size="lg"
             >
@@ -415,21 +399,17 @@ const FeaturesBuild = () => {
             </Paragraph>
             <Button
               onClick={() => {
-                navigate("../features-social");
-                if (window.innerWidth < 768) {
-                  window.scrollTo(0, 0);
-                } else {
-                  setTimeout(() => {
-                    const element = document.getElementById("deviceMonitoring");
-                    if (element) {
-                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                      window.scrollTo({
-                        top: elementPosition - 100,
-                        behavior: "smooth"
-                      });
-                    }
-                  }, 100);
-                }
+                navigate("../features-safety");
+                setTimeout(() => {
+                  const element = document.getElementById("deviceMonitoring");
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                    window.scrollTo({
+                      top: elementPosition - 100,
+                      behavior: "smooth"
+                    });
+                  }
+                }, 100);
               }}
               size="lg"
             >

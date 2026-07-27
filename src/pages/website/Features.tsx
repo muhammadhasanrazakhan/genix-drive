@@ -238,7 +238,7 @@ const Features = () => {
               </Paragraph>
             </div> */}
             </div>
-            <div className="lg:col-span-2 p-5 lg:p-10 bg-secondary rounded-2xl flex items-center justify-center order-1 lg:order-2" id="deviceMonitoring">
+            <div className="lg:col-span-2 p-5 lg:p-10 bg-secondary rounded-2xl flex items-center justify-center order-1 lg:order-2" id="deviceMonitor">
               <div>
                 <SubHeading
                   size="3xl"

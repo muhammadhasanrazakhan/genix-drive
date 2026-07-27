@@ -49,7 +49,7 @@ import './InteractiveDemo.css';
 
 function InteractiveDemo() {
   const [currentStep, setCurrentStep] = useState(0);
-  const currentScreen = screens[currentStep];
+  const currentScreen: any = screens[currentStep];
   const EmulatorContent = currentScreen.EmulatorContent as React.ComponentType<any>;
 
   const currentFlowScreens = screens.filter((s: any) => s.flowName === currentScreen.flowName);
@@ -122,7 +122,16 @@ function InteractiveDemo() {
     }
   };
 
-  const uniqueFlows: string[] = Array.from(new Set(screens.filter((s: any) => !s.isHiddenFlow).map((s: any) => s.flowName)));
+  const uniqueFlows: string[] = (() => {
+    const flows = Array.from(new Set(screens.filter((s: any) => !s.isHiddenFlow).map((s: any) => s.flowName)));
+    const dashboardIndex = flows.indexOf('Dashboard');
+    const markTripsIndex = flows.indexOf('Mark Trips');
+    if (dashboardIndex !== -1 && markTripsIndex !== -1 && markTripsIndex > dashboardIndex) {
+      flows.splice(markTripsIndex, 1);
+      flows.splice(dashboardIndex + 1, 0, 'Mark Trips');
+    }
+    return flows;
+  })();
 
   const handleFlowChange = (flowName: string) => {
     const firstStepIndex = screens.findIndex((s: any) => s.flowName === flowName);

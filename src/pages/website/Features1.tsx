@@ -148,6 +148,7 @@ const Features1 = () => {
             reverse
             containerBg="bg-light-green"
             textColor="text-dark"
+            id="deviceMonitoring"
             overlay
           />
         </div>
