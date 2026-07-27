@@ -112,13 +112,13 @@ const Features = () => {
 
           {/* ......... */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-5 gap-5"
+            className="grid grid-cols-1 lg:grid-cols-5 gap-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="md:col-span-3 p-5 min-h-[364px] md:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative">
+            <div className="lg:col-span-3 p-5 min-h-[364px] lg:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative order-2 lg:order-1">
               <img
                 className="absolute top-0 left-0 w-full h-full object-cover"
                 src={ab1}
@@ -141,7 +141,7 @@ const Features = () => {
               </Paragraph>
             </div> */}
             </div>
-            <div className="md:col-span-2 p-5 md:p-10 bg-secondary rounded-2xl flex items-center justify-center">
+            <div className="lg:col-span-2 p-5 lg:p-10 bg-secondary rounded-2xl flex items-center justify-center order-1 lg:order-2">
               <div>
                 <SubHeading
                   size="3xl"
@@ -172,13 +172,13 @@ const Features = () => {
 
           {/* .............. */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-5 gap-5 mt-5"
+            className="grid grid-cols-1 lg:grid-cols-5 gap-5 mt-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="md:col-span-2 p-5  md:p-10 bg-light-green rounded-2xl flex items-center justify-center">
+            <div className="lg:col-span-2 p-5  lg:p-10 bg-light-green rounded-2xl flex items-center justify-center">
               <div>
                 <SubHeading
                   size="3xl"
@@ -198,7 +198,7 @@ const Features = () => {
                 </Paragraph>
               </div>
             </div>
-            <div className="md:col-span-3 min-h-[364px] md:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
+            <div className="lg:col-span-3 min-h-[364px] lg:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
               <img
                 className="absolute top-0 left-0 w-full h-full object-cover"
                 src={ab2}
@@ -209,13 +209,13 @@ const Features = () => {
 
           {/* ......... */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-5 gap-5 mt-5"
+            className="grid grid-cols-1 lg:grid-cols-5 gap-5 mt-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="md:col-span-3 p-5 min-h-[364px] md:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative">
+            <div className="lg:col-span-3 p-5 min-h-[364px] lg:h-auto  bg-secondary rounded-2xl overflow-hidden z-10 relative order-2 lg:order-1">
               <img
                 className="absolute top-0 left-0 w-full h-full object-cover"
                 src={ab3}
@@ -238,7 +238,7 @@ const Features = () => {
               </Paragraph>
             </div> */}
             </div>
-            <div className="md:col-span-2 p-5 md:p-10 bg-secondary rounded-2xl flex items-center justify-center" id="deviceMonitoring">
+            <div className="lg:col-span-2 p-5 lg:p-10 bg-secondary rounded-2xl flex items-center justify-center order-1 lg:order-2" id="deviceMonitoring">
               <div>
                 <SubHeading
                   size="3xl"
@@ -262,13 +262,13 @@ const Features = () => {
 
           {/* .............. */}
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-5 gap-5 mt-5"
+            className="grid grid-cols-1 lg:grid-cols-5 gap-5 mt-5"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="md:col-span-2 p-5  md:p-10 bg-light-green rounded-2xl flex items-center justify-center" id="genixsmart">
+            <div className="lg:col-span-2 p-5  lg:p-10 bg-light-green rounded-2xl flex items-center justify-center" id="genixsmart">
               <div>
                 <SubHeading
                   size="3xl"
@@ -290,7 +290,7 @@ const Features = () => {
                 </Paragraph>
               </div>
             </div>
-            <div className="md:col-span-3 min-h-[364px] md:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
+            <div className="lg:col-span-3 min-h-[364px] lg:h-auto p-5 bg-light-green rounded-2xl relative overflow-hidden">
               <img
                 className="absolute top-0 left-0 w-full h-full object-cover"
                 src={ab4}
@@ -303,8 +303,8 @@ const Features = () => {
 
       <motion.section className="bg-white px-[10px] md:px-[100px] py-[25px] pb-[60px] padding-50">
         <div className="relative max-w-[1240px] mx-auto">
-          <img src={bluestr} alt="" className="absolute -top-12 -left-12 w-12 opacity-60 pointer-events-none select-none" />
-          <img src={bluestr} alt="" className="absolute -top-12 left-162 w-12 opacity-60 pointer-events-none select-none" />
+          <img src={bluestr} alt="" className="hidden lg:block absolute -top-12 -left-12 w-12 opacity-60 pointer-events-none select-none" />
+          <img src={bluestr} alt="" className="hidden lg:block absolute -top-12 left-162 w-12 opacity-60 pointer-events-none select-none" />
           <motion.div className="grid grid-cols-1 lg:grid-cols-5 gap-2 items-center">
             <div className="content lg:col-span-3">
               <SubHeading
@@ -364,14 +364,14 @@ const Features = () => {
             </div>
             <div className="relative flex justify-end items-center lg:col-span-2">
               {/* Artifacts to fill space */}
-              <img src={grnstr} alt="" className="absolute -top-12 -right-14 w-12 opacity-70 pointer-events-none select-none" />
+              <img src={grnstr} alt="" className="hidden lg:block absolute -top-12 -right-14 w-12 opacity-70 pointer-events-none select-none" />
               {/* <img src={bluestr} alt="" className="absolute -top-10 left-12 w-6 opacity-50 pointer-events-none select-none" />
               <img src={grystr} alt="" className="absolute top-1/4 -right-10 w-7 opacity-40 pointer-events-none select-none" />
               <img src={grnstr} alt="" className="absolute -bottom-16 left-16 w-12 opacity-60 pointer-events-none select-none" />
               <img src={bluestr} alt="" className="absolute -bottom-10 right-12 w-6 opacity-40 pointer-events-none select-none" />
               <img src={grystr} alt="" className="absolute bottom-1/4 -left-8 w-6 opacity-30 pointer-events-none select-none" /> */}
 
-              <div className="rounded-2xl w-full md:w-[90%] overflow-hidden">
+              <div className="rounded-2xl w-full lg:w-[90%] overflow-hidden">
                 <img
                   src={riskfree}
                   alt="Drive & Earn"

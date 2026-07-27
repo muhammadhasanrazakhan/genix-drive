@@ -75,10 +75,10 @@ const Demo = () => {
 
       <div className="relative ">
         <div className="hidden md:block">
-          <img className="w-full" src={demoDesktop} alt="" />
+          <img className="w-full" src={demoDesktop} alt="" loading="lazy" />
         </div>
         <div className="block md:hidden">
-          <img className="w-full" src={demoMobile} alt="" />
+          <img className="w-full" src={demoMobile} alt="" loading="lazy" />
         </div>
       </div>
 

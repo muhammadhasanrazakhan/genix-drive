@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect, forwardRef, useImperativeHandle, useContext } from 'react';
-import topHeaderImg from '../../../assets/demo/top-header.webp';
+import topHeaderImg from '../../../assets/demo/top-header.png';
 import bottomNavbarImg from '../../../assets/demo/bottom-navbar.webp';
 import styles from './BaseScreenImage.module.css';
 import LoadingSpinner from '../LoadingSpinner';

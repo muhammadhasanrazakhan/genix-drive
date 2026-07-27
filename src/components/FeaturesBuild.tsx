@@ -36,7 +36,7 @@ const FeaturesBuild = () => {
             <div className="relative z-10">
               <p>Features &nbsp; Build for your</p>
               <img
-                className="absolute doodle -z-10 -top-[35px] left-[70px] w-[272px] h-[93px] rotate-180"
+                className="hidden lg:block absolute doodle -z-10 -top-[35px] left-[70px] w-[272px] h-[93px] rotate-180"
                 src={doodle}
                 alt=""
               />
@@ -148,16 +148,20 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-safety");
-                setTimeout(() => {
-                  const element = document.getElementById("geofencing");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
+                if (window.innerWidth < 768) {
+                  window.scrollTo(0, 0);
+                } else {
+                  setTimeout(() => {
+                    const element = document.getElementById("geofencing");
+                    if (element) {
+                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                      window.scrollTo({
+                        top: elementPosition - 100,
+                        behavior: "smooth"
+                      });
+                    }
+                  }, 100);
+                }
               }}
               size="lg"
             >
@@ -243,16 +247,20 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-social");
-                setTimeout(() => {
-                  const element = document.getElementById("genixsmart");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
+                if (window.innerWidth < 768) {
+                  window.scrollTo(0, 0);
+                } else {
+                  setTimeout(() => {
+                    const element = document.getElementById("genixsmart");
+                    if (element) {
+                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                      window.scrollTo({
+                        top: elementPosition - 100,
+                        behavior: "smooth"
+                      });
+                    }
+                  }, 100);
+                }
               }}
               size="lg"
             >
@@ -305,16 +313,20 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-safety");
-                setTimeout(() => {
-                  const element = document.getElementById("saftyScoring");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
+                if (window.innerWidth < 768) {
+                  window.scrollTo(0, 0);
+                } else {
+                  setTimeout(() => {
+                    const element = document.getElementById("saftyScoring");
+                    if (element) {
+                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                      window.scrollTo({
+                        top: elementPosition - 100,
+                        behavior: "smooth"
+                      });
+                    }
+                  }, 100);
+                }
               }}
               size="lg"
             >
@@ -333,24 +345,27 @@ const FeaturesBuild = () => {
               weight="bold"
               size="3xl"
             >
-              Smart Vehicle Care
+              Smart Vehicle Insights
             </SubHeading>
             <Paragraph size="sm" color="white">
-              GenixDrive keeps you connected to your vehicle through intelligent monitoring and driving insights. It analyzes real-time driving behavior to help you understand vehicle usage and reduce risky driving patterns, improving both safety and performance.
-            </Paragraph>
+              GenixDrive provides real-time insights into your vehicle usage and driving behavior. Monitor driving patterns, track key events, and gain a better understanding of your journeys to support safer driving and improved vehicle performance.            </Paragraph>
             <Button
               onClick={() => {
                 navigate("../features-insights");
-                setTimeout(() => {
-                  const element = document.getElementById("insightForEvery");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
+                if (window.innerWidth < 768) {
+                  window.scrollTo(0, 0);
+                } else {
+                  setTimeout(() => {
+                    const element = document.getElementById("insightForEvery");
+                    if (element) {
+                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                      window.scrollTo({
+                        top: elementPosition - 100,
+                        behavior: "smooth"
+                      });
+                    }
+                  }, 100);
+                }
               }}
               size="lg"
             >
@@ -401,16 +416,20 @@ const FeaturesBuild = () => {
             <Button
               onClick={() => {
                 navigate("../features-social");
-                setTimeout(() => {
-                  const element = document.getElementById("deviceMonitoring");
-                  if (element) {
-                    const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                      top: elementPosition - 100,
-                      behavior: "smooth"
-                    });
-                  }
-                }, 100);
+                if (window.innerWidth < 768) {
+                  window.scrollTo(0, 0);
+                } else {
+                  setTimeout(() => {
+                    const element = document.getElementById("deviceMonitoring");
+                    if (element) {
+                      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                      window.scrollTo({
+                        top: elementPosition - 100,
+                        behavior: "smooth"
+                      });
+                    }
+                  }, 100);
+                }
               }}
               size="lg"
             >

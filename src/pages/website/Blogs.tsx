@@ -159,7 +159,7 @@ const Blogs = () => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {BlogsRecords.map((blog, index) => (
             <div
               onClick={() => navigate(`/blogs/${index}`)}

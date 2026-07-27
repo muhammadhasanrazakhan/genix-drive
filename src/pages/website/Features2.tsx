@@ -155,8 +155,8 @@ const Features2 = () => {
 
       <motion.section className="bg-white  px-[10px] md:px-[100px] py-[25px] pb-[60px] padding-50">
         <div className="relative max-w-[1240px] mx-auto">
-          <img src={bluestr} alt="" className="absolute -top-12 -left-12 w-12 opacity-60 pointer-events-none select-none" />
-          <img src={bluestr} alt="" className="absolute -top-12 left-162 w-12 opacity-60 pointer-events-none select-none" />
+          <img src={bluestr} alt="" className="hidden lg:block absolute -top-12 -left-12 w-12 opacity-60 pointer-events-none select-none" />
+          <img src={bluestr} alt="" className="hidden lg:block absolute -top-12 left-162 w-12 opacity-60 pointer-events-none select-none" />
           <motion.div className="grid grid-cols-1 lg:grid-cols-5 gap-2 items-center">
             <div className="content lg:col-span-3">
               <SubHeading
@@ -235,14 +235,14 @@ const Features2 = () => {
             </div>
             <div className="relative flex justify-end items-center lg:col-span-2">
               {/* Artifacts to fill space */}
-              <img src={grnstr} alt="" className="absolute -top-12 -right-14 w-12 opacity-70 pointer-events-none select-none" />
+              <img src={grnstr} alt="" className="hidden lg:block absolute -top-12 -right-14 w-12 opacity-70 pointer-events-none select-none" />
               {/* <img src={bluestr} alt="" className="absolute -top-10 left-12 w-6 opacity-50 pointer-events-none select-none" />
               <img src={grystr} alt="" className="absolute top-1/4 -right-10 w-7 opacity-40 pointer-events-none select-none" />
               <img src={grnstr} alt="" className="absolute -bottom-16 left-16 w-12 opacity-60 pointer-events-none select-none" />
               <img src={bluestr} alt="" className="absolute -bottom-10 right-12 w-6 opacity-40 pointer-events-none select-none" />
               <img src={grystr} alt="" className="absolute bottom-1/4 -left-8 w-6 opacity-30 pointer-events-none select-none" /> */}
 
-              <div className="rounded-2xl w-full md:w-[90%] overflow-hidden">
+              <div className="rounded-2xl w-full lg:w-[90%] overflow-hidden">
                 <img
                   src={riskfree}
                   alt="Drive & Earn"

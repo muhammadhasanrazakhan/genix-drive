@@ -36,13 +36,13 @@ const SignupFlow = () => {
             alt="circle"
             className="absolute left-1/2 top-[62%] signdoodle -translate-1/2 w-[241px] h-[112px] rotate-[-5deg]"
           />
-          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+          <img src={grnstr} alt="" className="hidden md:block absolute pointer-events-none select-none"
             style={{ top: 15, left: -345, width: 38, opacity: 1 }} />
-          <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
+          <img src={bluestr} alt="" className="hidden md:block absolute pointer-events-none select-none"
             style={{ top: -5, left: -368, width: 18, opacity: 0.8 }} />
-          <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+          <img src={grnstr} alt="" className="hidden md:block absolute pointer-events-none select-none"
             style={{ top: 15, left: 275, width: 38, opacity: 1 }} />
-          <img src={grystr} alt="" className="absolute pointer-events-none select-none"
+          <img src={grystr} alt="" className="hidden md:block absolute pointer-events-none select-none"
             style={{ top: 55, left: 315, width: 18, opacity: 0.8 }} />
         </div>
       </SectionHeading>
@@ -100,12 +100,12 @@ const SignupFlow = () => {
                     weight="light"
                     className="leading-5 text"
                   >
-                    Once you have logged in to your account and provided required permissions you will be able to record trips, your driving score will be visible within 24 hours after your first trip. In the meantime, you can start adding connections and places to help monitor the safety of your loved ones.
+                    Once you have logged in to your account and provided required permissions you will be able to record trips, your driving score will be visible within 24 hours after your first trip. In meantime, you can start adding connections and places to help monitor the safety of your loved ones.
                   </Paragraph>
                   <img
                     src={step4}
                     alt="step 4"
-                    className="w-full h-[200px]  mt-[50px] object-contain"
+                    className="w-full h-[200px]  mt-[20px] object-contain"
                   />
                 </div>
               </div>

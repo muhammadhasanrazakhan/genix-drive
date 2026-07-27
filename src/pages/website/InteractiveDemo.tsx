@@ -42,7 +42,6 @@ import flow5screen11Img from '../../assets/demo/flow5screen11.webp';
 import flow5screen12Img from '../../assets/demo/flow5screen12.webp';
 import flow6screen1Img from '../../assets/demo/flow6screen1.webp';
 import flow6screen2Img from '../../assets/demo/flow6screen2.webp';
-import flow1screen12Img from '../../assets/demo/flow1screen12.webp';
 import headerImg from '../../assets/demo/top-header.webp';
 import navbarImg from '../../assets/demo/bottom-navbar.webp';
 
@@ -60,7 +59,7 @@ function InteractiveDemo() {
   useEffect(() => {
     const imagesToPreload = [
       flow1screen1Img, flow1screen2Img, flow1screen3Img, flow1screen4Img,
-      flow1screen6Img, flow1screen8Img, flow1screen10Img, flow1screen12Img,
+      flow1screen6Img, flow1screen8Img, flow1screen10Img,
       flow2screen1Img, flow2screen2Img, flow2screen3Img, flow2screen4Img,
       flow2screen5Img, flow2screen6Img,
       flow3screen1Img, flow3screen2Img, flow3screen3Img, flow3screen4Img,
@@ -84,10 +83,31 @@ function InteractiveDemo() {
   }, []);
 
   const handleNext = () => {
+    if (currentScreen.customNext !== undefined) {
+      setCurrentStep(currentScreen.customNext);
+      return;
+    }
     setCurrentStep((prev) => Math.min(prev + 1, lastIndexInFlow));
   };
 
+  const handleJumpTo = (stepIndex: number) => {
+    setCurrentStep(stepIndex);
+  };
+
+  useEffect(() => {
+    if (currentScreen.autoAdvanceAfter) {
+      const timer = setTimeout(() => {
+        handleNext();
+      }, currentScreen.autoAdvanceAfter);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep, currentScreen]);
+
   const handlePrevious = () => {
+    if (currentScreen.customPrev !== undefined) {
+      setCurrentStep(currentScreen.customPrev);
+      return;
+    }
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
 
@@ -102,7 +122,7 @@ function InteractiveDemo() {
     }
   };
 
-  const uniqueFlows: string[] = Array.from(new Set(screens.map((s: any) => s.flowName)));
+  const uniqueFlows: string[] = Array.from(new Set(screens.filter((s: any) => !s.isHiddenFlow).map((s: any) => s.flowName)));
 
   const handleFlowChange = (flowName: string) => {
     const firstStepIndex = screens.findIndex((s: any) => s.flowName === flowName);
@@ -121,7 +141,7 @@ function InteractiveDemo() {
         <div className="interactive-demo-content">
           <section className="interactive-emulator-section">
             <DemoContext.Provider value={{ onFlowChange: handleFlowChange }}>
-              <MobileEmulator onNext={handleNext} currentStep={currentStep}>
+              <MobileEmulator onNext={handleNext} currentStep={currentStep} onJumpTo={handleJumpTo}>
                 <EmulatorContent />
               </MobileEmulator>
             </DemoContext.Provider>
@@ -144,11 +164,11 @@ function InteractiveDemo() {
               onFlowChange={handleFlowChange}
             />
           </section>
-          
+
         </div>
       </main>
 
-      
+
     </div>
   );
 }

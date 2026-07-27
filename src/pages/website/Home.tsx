@@ -73,11 +73,11 @@ const Home = () => {
               <img
                 src={cric}
                 alt="circle"
-                className="absolute left-[70px] blogdoodle top-65/100 -translate-1/2 max-w-[173px] h-[112px]"
+                className="absolute left-[50px] md:left-[70px] blogdoodle top-65/100 -translate-1/2 max-w-[173px] h-[112px]"
               />
-              <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              <img src={grnstr} alt="" className="hidden md:block absolute pointer-events-none select-none"
                 style={{ top: 0, left: 175, width: 48, opacity: 1 }} />
-              <img src={grnstr} alt="" className="absolute pointer-events-none select-none"
+              <img src={grnstr} alt="" className="hidden md:block absolute pointer-events-none select-none"
                 style={{ top: 0, left: -575, width: 48, opacity: 1 }} />
               {/* <img src={bluestr} alt="" className="absolute pointer-events-none select-none"
                 style={{ top: -30, left: -535, width: 28, opacity: 0.3 }} /> */}

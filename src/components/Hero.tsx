@@ -26,7 +26,7 @@ const Hero = () => {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Center Image (Absolute Positioned) */}
-      <div className="absolute -left-[5%] xl:-left-[150px] -bottom-2 sm:-bottom-6 inset-0 z-0 hidden md:flex items-center justify-center pointer-events-none">
+      <div className="absolute -left-[5%] xl:-left-[150px] -bottom-2 sm:-bottom-6 inset-0 z-0 hidden lg:flex items-center justify-center pointer-events-none">
         <motion.img
           src={centerMobile}
           alt="App Mockup"
@@ -36,24 +36,24 @@ const Hero = () => {
       </div>
 
       <motion.div
-        className="w-full max-w-[1450px] mx-auto px-6 md:px-[100px] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 md:items-center relative z-30"
+        className="w-full max-w-[1450px] mx-auto px-6 md:px-10 lg:px-[100px] grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-8 lg:items-center relative z-30"
         variants={container}
         initial="hidden"
         animate="visible"
       >
         {/* Left Content */}
         <motion.div
-          className="md:col-span-4 flex flex-col gap-5 relative z-10 left-0 md:left-0"
+          className="lg:col-span-4 flex flex-col gap-5 relative z-10 left-0 lg:left-0"
           variants={item}
         >
           <motion.h1
-            className="text-4xl sm:text-4xl lg:text-5xl xl:text-[48px] font-bold leading-tight md:leading-[1.1] text-center md:text-left main-heading"
+            className="text-4xl sm:text-4xl lg:text-5xl xl:text-[48px] font-bold leading-tight lg:leading-[1.1] text-center lg:text-left main-heading"
             variants={item}
           >
             <p className="relative inline-block text-white/60">
               Drive Smart
               <img
-                className="absolute left-[-30px] md:left-[300px] bottom-[-180px] md:bottom-[20px] xl:bottom-[20px] "
+                className="absolute left-[-30px] lg:left-[300px] bottom-[-180px] lg:bottom-[20px] xl:bottom-[20px] "
                 src={grnstr}
                 alt=""
               />
@@ -65,7 +65,7 @@ const Hero = () => {
           </motion.h1>
 
           <motion.div
-            className="hidden md:flex flex-wrap gap-4 mt-4 justify-center md:justify-start"
+            className="hidden lg:flex flex-wrap gap-4 mt-4 justify-center lg:justify-start"
             variants={item}
           >
             <Button
@@ -80,7 +80,7 @@ const Hero = () => {
           {/* <div className="w-12 h-[1px] bg-white rotate-90 absolute -left-0 -bottom-[45px]"></div> */}
           {/* <div className="w-12 h-[1px] bg-white rotate-90 absolute -left-0 -bottom-[55px]"></div> */}
           <motion.div
-            className="hidden md:flex scroll-indication  gap-5 mt-5"
+            className="hidden lg:flex scroll-indication  gap-5 mt-5"
             variants={item}
           >
             <motion.div
@@ -99,7 +99,7 @@ const Hero = () => {
         </motion.div>
 
         {/* Mobile Center Image (Inline) */}
-        <motion.div className="md:hidden relative z-10 mt-6" variants={item}>
+        <motion.div className="lg:hidden relative z-10 mt-6" variants={item}>
           <div className="flex justify-center">
             <motion.img
               src={centerMobile}
@@ -112,15 +112,15 @@ const Hero = () => {
         </motion.div>
 
         {/* Spacer for Center Image */}
-        <div className="hidden lg:block md:col-span-4 -left-[20px]"></div>
+        <div className="hidden lg:block lg:col-span-4 -left-[20px]"></div>
 
         {/* Right Content */}
         <motion.div
-          className="md:col-span-4 text-center md:text-left md:flex flex-col items-center md:items-start gap-5 mt-12 md:mt-0 md:pl-[50px]"
+          className="lg:col-span-4 lg:col-start-9 text-center lg:text-left lg:flex flex-col items-center lg:items-start gap-5 mt-12 lg:mt-0 lg:pl-[50px]"
           variants={item}
         >
           <motion.div
-            className="flex items-center hero-banner-right justify-center md:justify-start gap-8 lg:gap-12 xl:gap-16"
+            className="flex items-center hero-banner-right justify-center lg:justify-start gap-8 lg:gap-12 xl:gap-16"
             variants={item}
           >
             <div>
@@ -147,7 +147,7 @@ const Hero = () => {
             From driving insights and real-time location sharing to family safety features and exciting rewards, GenixDrive is your complete companion for safer and smarter journeys.
           </motion.p>
 
-          <motion.div className="mb-[24px] md:mb-auto" variants={item}>
+          <motion.div className="mb-[24px] lg:mb-auto" variants={item}>
             <p className="text-xs lg:text-sm xl:text-[22px] font-bold uppercase mb-4 tracking-widest text-white">
               Download Now On:
             </p>

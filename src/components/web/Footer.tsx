@@ -1,29 +1,29 @@
 import SubHeading from "../sharedui/SubHeading";
 import Paragraph from "../sharedui/Paragraph";
 import { Linkedin, Facebook, Instagram } from "lucide-react";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/genixdrive_logo/GenixDrive Logo (White) - SVG.svg";
 import StoreActionsButtons from "./StoreActionsButtons";
 import { useNavigate } from "react-router-dom";
 
 const Footer = () => {
   const navigate = useNavigate();
   return (
-    <footer className="font-cairo foooter text-center md:text-left bg-primary text-white pt-12 pb-5 rounded-t-[50px]">
-      <div className="max-w-[1450px] mx-auto px-[10px] md:px-[100px] grid grid-cols-1 md:grid-cols-5 gap-10 justify-between">
-        <div className="space-y-4 md:col-span-2">
-          <div className="rounded flex items-center ">
-            <img src={logo} alt="Genix Drive Logo" className="md:w-[50%] w-[50%]" />
+    <footer className="font-cairo foooter text-center lg:text-left bg-primary text-white pt-12 pb-5 rounded-t-[50px]">
+      <div className="max-w-[1450px] mx-auto px-[10px] md:px-[100px] grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 justify-between">
+        <div className="space-y-4 md:col-span-3 lg:col-span-2">
+          <div className="rounded flex justify-center lg:justify-start items-center ">
+            <img src={logo} alt="Genix Drive Logo" className="md:w-[50%] w-[50%] drop-shadow-[0_4px_10px_rgba(0,0,0,0.5)] transition-all duration-300 hover:drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)]" />
           </div>
           <Paragraph
             size="base"
             color="white"
-            className="max-w-xs"
+            className="max-w-xs mx-auto lg:mx-0"
           >
             GenixDrive is your trusted driving companion — built to keep you,
             your family, and your vehicle safe on every journey. Stay connected,
             drive smarter, and enjoy the peace of mind you deserve.
           </Paragraph>
-          <div className="flex items-center gap-4">
+          <div className="flex justify-center lg:justify-start items-center gap-4">
             <a
               href="https://www.linkedin.com/company/aigenixofficial/posts/?feedView=all"
               className="p-2 rounded-full bg-white/10 hover:bg-white/20 transition"
@@ -45,7 +45,7 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="footerdivs lg:px-[15px]">
+        <div className="footerdivs md:pl-16 lg:px-[15px]">
           <SubHeading
             color="white"
             weight="medium"
@@ -62,22 +62,25 @@ const Footer = () => {
                 Home
               </a>
             </li>
-            <li>
+            {/* <li>
               <a
                 onClick={() => { navigate("../about"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="hover:opacity-90 cursor-pointer"
               >
                 About
               </a>
-            </li>
+            </li> */}
             <li>
-              <a className="hover:opacity-90" href="#">
-                Contact
+              <a
+                onClick={() => { navigate("interactive-demo"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className="hover:opacity-90 cursor-pointer"
+              >
+                Experience The Demo
               </a>
             </li>
             <li>
               <a
-                onClick={() => { navigate("../pricing"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                // onClick={() => { navigate("../pricing"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="hover:opacity-90 cursor-pointer"
               >
                 Pricing
@@ -94,7 +97,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="footerdivs lg:px-[15px]">
+        <div className="footerdivs md:pl-6 lg:px-[15px]">
           <SubHeading
             color="white"
             weight="medium"
@@ -138,7 +141,7 @@ const Footer = () => {
           </ul>
         </div>
 
-        <div className="footerdivs lg:px-[15px]">
+        <div className="footerdivs md:pl-6 lg:px-[15px]">
           <SubHeading
             color="white"
             weight="medium"

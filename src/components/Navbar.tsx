@@ -1,7 +1,7 @@
 import Button from "./Button";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import logo from "../assets/logo.png";
-import logo2 from "../assets/logo2.png";
+import logo from "../assets/genixdrive_logo/GenixDrive Logo (White) - SVG.svg";
+import logo2 from "../assets/genixdrive_logo/GenixDrive Logo (Black) - SVG.svg";
 import { Menu, X, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -40,7 +40,7 @@ const Navbar = () => {
     >
       <div className="w-full max-w-[1450px] mx-auto px-[10px] md:px-[100px] flex items-center justify-between font-cairo">
         {/* Logo Placeholder */}
-        <div className="flex items-center gap-2">
+        {/* <div className="flex items-center gap-2">
           <div
             onClick={() => navigate("/")}
             className=" rounded flex items-center justify-center text-sm font-bold tracking-wider"
@@ -51,10 +51,21 @@ const Navbar = () => {
               alt="Genix Drive Logo"
             />
           </div>
+        </div> */}
+        <div className="flex items-center gap-2">
+          <div onClick={() => navigate("/")} className="rounded flex items-center justify-center text-sm font-bold tracking-wider cursor-pointer">
+            <img
+              className={`max-w-[118px] md:max-w-[208px] transition-all duration-300 ${isHome ? "drop-shadow-[0_8px_16px_rgba(0,0,0,0.7)] hover:drop-shadow-[0_10px_24px_rgba(0,0,0,0.8)]" : ""}`}
+              src={isHome ? logo : logo2}
+              alt="Genix Drive Logo"
+            />
+          </div>
         </div>
 
+
+
         {/* Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 text-sm">
+        <div className="hidden lg:flex items-center gap-8 text-sm">
           <NavLink to="/" className={({ isActive }) => getLinkClasses(isActive)}>
             Home
           </NavLink>
@@ -128,7 +139,7 @@ const Navbar = () => {
         </div>
 
         {/* Auth Button */}
-        <div className="action-butto hidden md:flex gap-2">
+        <div className="action-butto hidden lg:flex gap-2">
           <Button
             // onClick={() => navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login")
             onClick={() => navigate("interactive-demo")}
@@ -147,7 +158,7 @@ const Navbar = () => {
         </div>
         <button
           aria-label="Open menu"
-          className={`md:hidden inline-flex items-center justify-center rounded-lg p-2 ${isHome ? "text-white" : "text-black"
+          className={`lg:hidden inline-flex items-center justify-center rounded-lg p-2 ${isHome ? "text-white" : "text-black"
             }`}
           onClick={() => setOpen(true)}
         >
@@ -193,13 +204,13 @@ const Navbar = () => {
                 >
                   Home
                 </NavLink>
-                <NavLink
+                {/* <NavLink
                   to="/about"
                   className={({ isActive }) => getLinkClasses(isActive)}
                   onClick={() => setOpen(false)}
                 >
                   About us
-                </NavLink>
+                </NavLink> */}
 
                 <button
                   className={`transition-colors !text-base flex items-center justify-between ${isHome ? "text-white" : "text-black"
@@ -213,7 +224,7 @@ const Navbar = () => {
                   />
                 </button>
                 {featuresOpen && (
-                  <div className="mobileMenu pl-3 border-l border-black/10 space-y-2">
+                  <div className="mobileMenu pl-3 border-l border-black/10 space-y-2 flex flex-col">
                     <NavLink
                       to="/features-social"
                       className={({ isActive }) => getLinkClasses(isActive)}
@@ -266,7 +277,7 @@ const Navbar = () => {
                   Blogs
                 </NavLink>
               </div>
-              <div className="mt-8 flex flex-col items-stretch gap-4">
+              <div className="mt-8 flex flex-col items-start gap-4">
                 <Button
                   // onClick={() => navigate(isLoggedIn ? "/admin/dashboard" : "/admin/login")
                   onClick={() => navigate("interactive-demo")}
@@ -277,8 +288,13 @@ const Navbar = () => {
                   {isLoggedIn ? "Experience the Demo" : isHome ? "Experience the Demo" : isSignup ? "Experience the Demo" : "Experience the Demo"}
                   {/* {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"} */}
                 </Button>
-                {!isAbout && !isHome && (
-                  <Button size="lg" variant={"secondary"}>
+                {!isAbout && (
+                  <Button
+                    size="lg"
+                    variant="secondary"
+                    className={isHome ? "!bg-white !text-primary hover:!bg-gray-100" : ""}
+                    onClick={() => window.open("https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en", "_blank")}
+                  >
                     Download Now
                   </Button>
                 )}

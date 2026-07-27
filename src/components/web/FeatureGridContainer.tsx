@@ -25,7 +25,7 @@ const FeatureSplitCard: React.FC<FeatureSplitCardProps> = ({
 }) => {
   return (
     <motion.div
-      className="grid grid-cols-1 md:grid-cols-6 gap-5 mt-5"
+      className="grid grid-cols-1 lg:grid-cols-6 gap-5 mt-5"
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
@@ -34,8 +34,8 @@ const FeatureSplitCard: React.FC<FeatureSplitCardProps> = ({
     >
       {/* Text Section */}
       <div
-        className={`${reverse ? "md:col-span-2" : "md:col-span-2 md:order-2"
-          } p-5 md:p-10 ${containerBg} rounded-2xl flex items-center justify-center`}
+        className={`${reverse ? "lg:col-span-2" : "lg:col-span-2 lg:order-2"
+          } p-5 lg:p-10 ${containerBg} rounded-2xl flex items-center justify-center`}
       >
         <div>
           <h3 className={`text-3xl font-medium  mb-4 ${textColor}`}>{title}</h3>
@@ -47,8 +47,8 @@ const FeatureSplitCard: React.FC<FeatureSplitCardProps> = ({
 
       {/* Image Section */}
       <div
-        className={`${reverse ? "md:col-span-4 md:order-2" : "md:col-span-4 md:order-1"
-          } min-h-[364px] md:h-auto p-5 ${containerBg} rounded-2xl relative overflow-hidden`}
+        className={`${reverse ? "lg:col-span-4 lg:order-2" : "lg:col-span-4 lg:order-1"
+          } min-h-[364px] lg:h-auto p-5 ${containerBg} rounded-2xl relative overflow-hidden`}
       >
         <motion.img
           className={`absolute top-0 left-0 w-full object-cover ${image === "/src/assets/features/ak47.png" ? "" : "h-full"}`}

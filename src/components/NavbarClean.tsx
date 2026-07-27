@@ -210,7 +210,7 @@ const NavbarClean = () => {
                 />
               </button>
               {featuresOpen && (
-                <div className="pl-3 border-l border-black/10 space-y-2">
+                <div className="pl-3 border-l border-black/10 space-y-2 flex flex-col">
                   <NavLink
                     to="/features-social"
                     className={({ isActive }) => getLinkClasses(isActive)}
