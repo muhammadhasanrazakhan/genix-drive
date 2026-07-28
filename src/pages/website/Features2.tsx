@@ -116,6 +116,7 @@ const Features2 = () => {
             image={kf1}
             description="GenixDrive transforms telematics data into practical safety insights. By analyzing speed, braking, acceleration, and cornering, it reveals patterns that affect your safety on the road. These insights help you make smarter driving choices and create a habit of safer mobility every day."
             overlay
+            desktopImgMinHeight="lg:min-h-[500px]"
           />
 
           {/* .............. */}

@@ -12,6 +12,7 @@ interface FeatureSplitCardProps {
   textColor?: string; // text-white / text-dark
   overlay?: boolean; // dark overlay on image
   id?: string;
+  desktopImgMinHeight?: string;
 }
 const FeatureSplitCard: React.FC<FeatureSplitCardProps> = ({
   title,
@@ -22,6 +23,7 @@ const FeatureSplitCard: React.FC<FeatureSplitCardProps> = ({
   textColor = "text-white",
   overlay = false,
   id,
+  desktopImgMinHeight = "lg:min-h-[450px]",
 }) => {
   return (
     <motion.div
@@ -48,7 +50,7 @@ const FeatureSplitCard: React.FC<FeatureSplitCardProps> = ({
       {/* Image Section */}
       <div
         className={`${reverse ? "lg:col-span-4 lg:order-2" : "lg:col-span-4 lg:order-1"
-          } min-h-[364px] lg:h-auto p-5 ${containerBg} rounded-2xl relative overflow-hidden`}
+          } min-h-[364px] ${desktopImgMinHeight} p-5 ${containerBg} rounded-2xl relative overflow-hidden`}
       >
         <motion.img
           className={`absolute top-0 left-0 w-full object-cover ${image === "/src/assets/features/ak47.png" ? "" : "h-full"}`}
