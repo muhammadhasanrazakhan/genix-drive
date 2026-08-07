@@ -128,7 +128,7 @@ const Navbar = () => {
             to="/demo"
             className={({ isActive }) => getLinkClasses(isActive)}
           >
-            Demo
+            Explore Us
           </NavLink>
           <NavLink
             to="/blogs"
@@ -147,7 +147,7 @@ const Navbar = () => {
             variant={"primary"}
             className="!px-4 !max-w-none whitespace-nowrap"
           >
-            {isLoggedIn ? "Experience the Demo" : isHome ? "Experience the Demo" : isSignup ? "Experience the Demo" : "Experience the Demo"}
+            {isLoggedIn ? "Demo" : isHome ? "Demo" : isSignup ? "Demo" : "Demo"}
             {/* {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"} */}
           </Button>
           {!isHome && (
@@ -267,7 +267,7 @@ const Navbar = () => {
                   className={({ isActive }) => getLinkClasses(isActive)}
                   onClick={() => setOpen(false)}
                 >
-                  Demo
+                  Explore Us
                 </NavLink>
                 <NavLink
                   to="/blogs"
@@ -285,7 +285,7 @@ const Navbar = () => {
                   variant={"primary"}
                   className="!px-4 !max-w-none whitespace-nowrap"
                 >
-                  {isLoggedIn ? "Experience the Demo" : isHome ? "Experience the Demo" : isSignup ? "Experience the Demo" : "Experience the Demo"}
+                  {isLoggedIn ? "Demo" : isHome ? "Demo" : isSignup ? "Demo" : "Demo"}
                   {/* {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"} */}
                 </Button>
                 {!isAbout && (

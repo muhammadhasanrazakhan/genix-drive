@@ -6,7 +6,7 @@ interface StoreActionsButtonsProps {
   small?: boolean;
 }
 const StoreActionsButtons = ({ className = "", small = false }: StoreActionsButtonsProps) => {
-  const widthClass = small ? "w-[120px] lg:w-[140px]" : "w-[150px] md:w-[130px] lg:w-[190px]";
+  const widthClass = small ? "w-[100px] lg:w-[120px]" : "w-[120px] md:w-[110px] lg:w-[170px]";
   return (
     <div
       className={`actions flex items-center justify-center lg:justify-start gap-3 mt-5 ${className}`}
