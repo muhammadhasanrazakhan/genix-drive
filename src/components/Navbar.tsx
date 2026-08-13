@@ -119,7 +119,6 @@ const Navbar = () => {
           </div>
           <NavLink
             to="/pricing"
-            onClick={(e) => e.preventDefault()}
             className={({ isActive }) => getLinkClasses(isActive)}
           >
             Pricing
@@ -145,7 +144,7 @@ const Navbar = () => {
             onClick={() => navigate("interactive-demo")}
             size="lg"
             variant={"primary"}
-            className="!px-4 !max-w-none whitespace-nowrap"
+            className={`!max-w-none whitespace-nowrap ${isHome ? "w-[180px] !px-0" : "!px-4"}`}
           >
             {isLoggedIn ? "Demo" : isHome ? "Demo" : isSignup ? "Demo" : "Demo"}
             {/* {isLoggedIn ? "Dashboard" : isHome ? "Sign Up / Login" : isSignup ? "Login" : "Login"} */}
@@ -258,7 +257,7 @@ const Navbar = () => {
                 <NavLink
                   to="/pricing"
                   className={({ isActive }) => getLinkClasses(isActive)}
-                  onClick={(e) => e.preventDefault()}
+                  onClick={() => setOpen(false)}
                 >
                   Pricing
                 </NavLink>

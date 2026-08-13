@@ -7,7 +7,7 @@ import Paragraph from "../sharedui/Paragraph";
 import Button from "../Button";
 import { useNavigate } from "react-router-dom";
 
-const ReadytoDrive = () => {
+const ReadytoDrive = ({ isPricingPage }: { isPricingPage?: boolean }) => {
   const navigate = useNavigate();
   return (
     <section className="bg-white text-black font-cairo pt-16 py-0 px-6 md:py-24 md:px-12 lg:py-32 lg:px-[100px] lg:pt-40 padding-50">
@@ -29,28 +29,47 @@ const ReadytoDrive = () => {
         />
         <div className="content w-full md:w-1/2 p-5 z-10 text-center md:text-left md:px-12 lg:px-20 xl:px-[80px] py-[25%] md:py-5">
           <SubHeading className="mb-4" weight="medium" size="4xl" color="white">
-            Ready to Drive <p>Smarter?</p>
+            {isPricingPage ? (
+              "Want to order a device?"
+            ) : (
+              <>Ready to Drive <p>Smarter?</p></>
+            )}
           </SubHeading>
           <Paragraph color="white">
-            Experience the demo and see smarter driving in action. Discover our exclusive features designed to improve every journey and keep your loved ones safe.
+            {isPricingPage 
+              ? "Log in using your Genix Drive credentials and choose your preferred plan, or simply order a device to get more precise data analytics and more accurate location sharing." 
+              : "Experience the demo and see smarter driving in action. Discover our exclusive features designed to improve every journey and keep your loved ones safe."}
           </Paragraph>
           <div className="flex flex-wrap gap-2 mt-10 justify-center md:justify-start items-center">
-            <Button
-              size="sm"
-              variant="outline"
-              className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
-              onClick={() => navigate("/interactive-demo")}
-            >
-              VISIT Demo Now
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
-              onClick={() => window.open("https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en")}
-            >
-              Download Now
-            </Button>
+            {isPricingPage ? (
+              <Button
+                size="sm"
+                variant="outline"
+                className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
+                onClick={() => navigate("/admin/login")}
+              >
+                LOG IN
+              </Button>
+            ) : (
+              <>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
+                  onClick={() => navigate("/interactive-demo")}
+                >
+                  VISIT Demo Now
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="!rounded-full !max-w-[170px] w-full sm:w-auto bg-white !text-gray-800 hover:bg-white/90 !text-[12px]"
+                  onClick={() => window.open("https://play.google.com/store/apps/details?id=com.GenixDrive&hl=en")}
+                >
+                  Download Now
+                </Button>
+              </>
+            )}
           </div>
         </div>
         <img

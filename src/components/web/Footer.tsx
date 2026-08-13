@@ -80,7 +80,7 @@ const Footer = () => {
             </li>
             <li>
               <a
-                // onClick={() => { navigate("../pricing"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                onClick={() => { navigate("../pricing"); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 className="hover:opacity-90 cursor-pointer"
               >
                 Pricing

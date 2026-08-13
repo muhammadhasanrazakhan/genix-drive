@@ -89,10 +89,10 @@ const BlogsRecords = [
   },
   {
     blogImg: blog6,
-    category: "Gamification & Rewards",
-    title: "Maximizing EV Battery Life with Smart Monitoring Tools",
+    category: "Safety & Technology",
+    title: "GenixDrive and the Future of Vehicle Safety: What Punjab's QR SOS System Gets Right",
     description:
-      "Learn how monitoring tools help optimize battery usage and performance in modern electric vehicles.",
+      "Punjab's QR panic button is making public transport safer with a single scan. GenixDrive brings that same connected-safety mindset to private vehicles, giving owners real visibility into their vehicles and the people who matter to them.",
     user: {
       userName: "Kinza Tariq",
       userImg:

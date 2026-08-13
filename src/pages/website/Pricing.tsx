@@ -307,7 +307,7 @@ const Pricing = () => {
       </section>
 
       {/* READY TO DRIVE */}
-      <ReadytoDrive />
+      <ReadytoDrive isPricingPage={true} />
     </div>
   );
 };

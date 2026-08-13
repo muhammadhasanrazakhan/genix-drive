@@ -23,23 +23,82 @@ import icon2 from "../../assets/icons/1.png";
 import icon3 from "../../assets/icons/3.png";
 import icon4 from "../../assets/icons/4.png";
 const Features2 = () => {
+  /*
+  const faqs = [
+      {
+        q: "How does the driving score improve safety?",
+        a: "The score reflects safe or risky behaviors, showing you where small changes can make driving much safer.",
+      },
+      {
+        q: "Can I see risky events from my past trips?",
+        a: "Yes. Your driving behavior is analyzed to generate a safety score with insights such as speed, braking, and cornering.",
+      },
+      {
+        q: "Does it work for motorcycles?",
+        a: "Yes. You can download GenixDrive from the Play Store and App Store.",
+      },
+      {
+        q: "Do I need extra devices for safety insights?",
+        a: "Core features require internet for live tracking and syncing. Some data is cached and updates when connectivity is restored.",
+      },
+    ];
+  */
   const faqs = [
     {
-      q: "How does the driving score improve safety?",
-      a: "The score reflects safe or risky behaviors, showing you where small changes can make driving much safer.",
+      q: "How to I download and set up your account on the Genix Drive application?",
+      a: (
+        <>
+          <p className="mb-4">Getting started is simple. Download the Genix Drive application from the Google Play Store or Apple App Store and create your account by following the registration process. Once registered, grant the required permissions to enable accurate trip tracking and driving analysis.</p>
+          <p className="mb-4">After completing the setup, you can start using the application immediately. Your driving score will begin to appear within 24 hours after completing a trip. Remember to confirm your trips through the Mark Trips section available on the dashboard, it helps us in identifying if the the trip was driven by you or not.</p>
+          <p>Once you have registered, you can invite connections to monitor their trips and driving behaviour and use our social features such as GenixMeet.</p>
+        </>
+      ),
     },
     {
-      q: "Can I see risky events from my past trips?",
-      a: "Yes. Your driving behavior is analyzed to generate a safety score with insights such as speed, braking, and cornering.",
+      q: "How is my driving score calculated, and why is it not showing yet?",
+      a: (
+        <>
+          <p className="mb-4">Your driving score is calculated by analyzing your driving behavior during each trip, including speeding, harsh braking, rapid acceleration, and sharp cornering. The time of day you drive also affects your score, with driving during rush hours or at night having a negative impact.</p>
+          <p>If you're a new user, your driving score will be available within 24 hours after completing your first three trips in the dashboard.</p>
+        </>
+      ),
     },
     {
-      q: "Does it work for motorcycles?",
-      a: "Yes. You can download GenixDrive from the Play Store and App Store.",
+      q: "How do I select a plan or order a device from the website?",
+      a: (
+        <>
+          <p className="mb-4">Once you log in to your account on the website using your credentials, you will be directed to your dashboard. From there, select the <strong>Activate Plan</strong> option to view and choose your preferred plan. Proceed to checkout and complete the payment to activate your plan. Your plan will be activated as soon as the payment is successfully processed.</p>
+          <p>You can choose between the <strong>mobile application</strong> or a <strong>device-based</strong> solution. If you select the device option, you will be asked to choose your preferred date and time for installation. After the request is submitted, you will be asked to make the payment. Once payment is confirmed a customer service representative will contact you to confirm the time for installation of the device, you can track the status from the dashboard.</p>
+        </>
+      ),
     },
     {
-      q: "Do I need extra devices for safety insights?",
-      a: "Core features require internet for live tracking and syncing. Some data is cached and updates when connectivity is restored.",
+      q: "What should I do if the app feels \"stuck\" or is acting glitchy?",
+      a: (
+        <>
+          <p className="mb-2"><strong>A:</strong> Try these three quick steps:</p>
+          <ol className="list-decimal pl-5 space-y-1">
+            <li><strong>Update:</strong> Make sure you have the newest version from the App Store or Play Store.</li>
+            <li><strong>Refresh:</strong> Close the app completely and reopen it.</li>
+            <li><strong>Restart:</strong> Restarting your phone is the fastest way to fix small technical "hiccups" and get background tracking running again.</li>
+          </ol>
+        </>
+      ),
     },
+    {
+      q: "What app permissions are required for Genix Drive to function properly?",
+      a: (
+        <>
+          <p className="mb-2">The following settings are essential for the app's core functionality:</p>
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Location Services:</strong> This must be set to "Always" for both Android and iOS devices. Setting this to "Only while using the app" will prevent the app from tracking journeys in the background or providing updates to your Companions once the app is closed.</li>
+            <li><strong>Physical Motion/Activity:</strong> You must "Allow" this permission. This enables the app to automatically detect when you are in a moving vehicle so it can start and end trip recordings without manual intervention.</li>
+            <li><strong>Battery Optimization (Android):</strong> This should be set to "Not optimized". Disabling battery saving restrictions for GenixDrive ensures the operating system does not "kill" the app while it is running in the background during a trip.</li>
+            <li><strong>Background App Refresh:</strong> Ensure this is enabled so the app can sync data and update your driving score even when it isn't the active window on your screen.</li>
+          </ul>
+        </>
+      ),
+    }
   ];
   const [open, setOpen] = useState<number | null>(0);
   return (
